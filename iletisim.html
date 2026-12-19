@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim | Kalkan Limon Turizm &amp; Seyahat</title>
+<meta name="description" content="Villa kiralama talebinizi yazın ya da WhatsApp, telefon ve e-posta ile ulaşın. Kalkan Limon Turizm &amp; Seyahat, Kalkan, Kaş / Antalya.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C2344">
+<link rel="icon" href="medya/ikon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="ortak.css?v=21">
+<link rel="stylesheet" href="kabuk.css?v=8">
+<style>
+main.kap{display:flex;flex-direction:column;padding-bottom:clamp(56px,6vw,88px)}
+.bas{padding:16px 0 clamp(24px,2.6vw,36px)}
+.bas h1{font-weight:800;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.03em}
+.bas p{font-size:20px;line-height:1.5;color:#34505F;margin-top:12px;max-width:600px}
+
+/* Kartpostalın arka yüzü: solda mesaj, sağda adres çizgileri */
+.kart{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:clamp(24px,3.4vw,52px);border-radius:8px;background:#FFFDF8;box-shadow:0 2px 4px rgba(12,35,68,.16),0 34px 60px -28px rgba(12,35,68,.55);scroll-margin-top:90px}
+.mesaj{display:flex;flex-direction:column;padding-right:clamp(24px,3.4vw,52px)}
+.mesaj h2{font-weight:800;font-size:clamp(25px,2.4vw,34px);line-height:1.12;letter-spacing:-.02em}
+.mesaj label{display:flex;flex-direction:column;flex:1;margin-top:18px;font-size:16px;color:var(--gri)}
+.mesaj textarea{flex:1;min-height:240px;margin-top:4px;padding:0 4px;border:0;border-radius:0;resize:vertical;background:linear-gradient(transparent 38px,#DDD6C6 38px) 0 0/100% 40px local;font:400 19px/40px Figtree,sans-serif;color:var(--lacivert)}
+.mesaj textarea::placeholder{color:#5F7480;opacity:1}
+.adres{padding-left:clamp(24px,3.4vw,52px);border-left:1px solid #D9D2C2}
+.adres .kp-pul{width:100px;height:110px;margin:0 0 8px auto;background-size:88px 98px,10px 10px}
+.adres .kp-pul img{width:66px;height:68px}
+.adres .kp-damga{right:80px;top:18px;width:76px;height:76px}
+.cizgiler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.cizgi{display:flex;flex-direction:column;font-size:15px;color:var(--gri)}
+.cizgi.tam{grid-column:1/-1}
+.cizgi input,.cizgi select{width:100%;box-sizing:border-box;height:46px;padding:0 4px;border:0;border-bottom:2px solid #B9B09A;border-radius:0;background:transparent;font:600 18px/1.2 Figtree,sans-serif;color:var(--lacivert)}
+.cizgi input:hover,.cizgi select:hover{border-color:var(--deniz)}
+.kart :is(input,select,textarea):focus-visible{outline:3px solid var(--deniz);outline-offset:2px;border-radius:4px}
+.cizgi [aria-invalid]{border-color:#B3261E}
+.hata{margin:14px 0 0;color:#9C1F16;font-weight:600;font-size:16px}
+.hata:empty{display:none}
+.gonder{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:24px}
+.gonder p{flex:1 1 220px;font-size:15px;line-height:1.45;color:var(--gri)}
+/* Gönderilince */
+.damga{width:max-content;max-width:100%;box-sizing:border-box;margin:clamp(28px,5vw,64px) auto;padding:18px 30px;border:5px double #B3261E;border-radius:14px;color:#B3261E;font:800 clamp(24px,2.6vw,36px)/1.15 Montserrat,sans-serif;text-align:center;transform:rotate(-7deg);animation:vur .45s cubic-bezier(.2,.9,.3,1.2)}
+.damga small{display:block;margin-top:6px;font:600 15px/1.3 Figtree,sans-serif}
+.damga:focus{outline:none}
+@keyframes vur{from{opacity:0;transform:rotate(-7deg) scale(1.8)}}
+.gitti{text-align:center}.gitti p{font-size:18px;margin-bottom:20px}
+
+/* Doğrudan ulaşma yolları */
+.yollar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,64px);margin:clamp(48px,5vw,72px) 0 0;padding:0;list-style:none}
+.yollar li{padding-top:18px;background:radial-gradient(circle,var(--deniz) 1.6px,transparent 2.1px) 0 0/10px 4px repeat-x;font-size:17px;line-height:1.5}
+.yollar b{display:block;font:700 22px/1.25 Montserrat,sans-serif;margin-bottom:4px}
+.yollar a{font-weight:600}
+
+.ofis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin-top:clamp(64px,7vw,104px);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -26px rgba(12,35,68,.5)}
+.ofis-metin{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.ofis dl{margin:0;display:grid;gap:12px;font-size:17px}
+.ofis dt{color:var(--gri);font-size:15px}.ofis dd{margin:0;font-weight:600}
+.ofis p{font-size:17px}
+#harita{min-height:400px;background:#DCEBEE;isolation:isolate;font:inherit}
+.soru{margin-top:36px;font-size:18px}
+.soru a{font-weight:600}
+
+/* Bu sayfada kartpostal zaten yukarıda, kumsalda tekrar etmez */
+.alt .kartpostal{display:none}
+.alt-ic{grid-template-columns:minmax(0,1fr) !important}
+
+@media (max-width:900px){
+  .kart{grid-template-columns:minmax(0,1fr)}
+  .mesaj{padding:0 0 28px;order:2}
+  .adres{padding:0;border:0}
+  .mesaj textarea{min-height:160px}
+  .kart{display:flex;flex-direction:column}
+  .mesaj h2{padding-right:120px}
+  .adres{display:contents}
+  .adres .kp-pul{position:absolute;right:20px;top:20px;width:76px;height:86px;background-size:64px 74px,10px 10px}
+  .adres .kp-pul img{width:50px;height:52px}
+  .adres .kp-damga{right:54px;top:14px;width:62px;height:62px}
+  .mesaj{order:0;padding:0}.mesaj label{margin-top:34px}
+  .cizgiler{margin-top:24px}
+  .ofis{grid-template-columns:minmax(0,1fr)}
+  #harita{min-height:300px}
+}
+@media (max-width:700px){
+  .bas p{font-size:18px}
+  .mesaj h2{font-size:22px;padding-right:70px}.mesaj label{margin-top:26px}
+  .adres .kp-pul{right:14px;top:14px;width:60px;height:70px;background-size:48px 58px,10px 10px}.adres .kp-pul img{width:38px;height:39px}.adres .kp-damga{display:none}
+  .cizgiler{gap:14px 18px}
+  .cizgi input,.cizgi select{font-size:17px}
+  .gonder .dugme{width:100%}
+  .gonder p{flex-basis:100%}
+  .yollar{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.damga{animation:none}}
+</style>
+<script src="ortak.js?v=27"></script>
+</head>
+<body data-sayfa="iletisim">
+<div class="sayfa">
+<div id="ust"></div>
+<div class="zemin">
+<img class="b1" src="medya/bulut-a.webp" alt=""><img class="b2" src="medya/bulut-b.webp" alt=""><img class="b3" src="medya/bulut-c.webp" alt="">
+<main class="kap">
+  <nav class="yol" aria-label="Sayfa yolu"><a href="./">Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">İletişim</span></nav>
+  <div class="bas"><h1>İletişim</h1><p>Tarihinizi yazın, size uygun villalar önerilsin.</p></div>
+
+  <form class="kart" id="form" novalidate aria-labelledby="form-b">
+    <div class="mesaj">
+      <h2 id="form-b">Nasıl bir tatil istiyorsunuz?</h2>
+      <label>Mesajınız, isteğe bağlı<textarea name="mesaj" placeholder="Örneğin: havuz dışarıdan görünmesin, denize yürüyebilelim"></textarea></label>
+    </div>
+    <div class="adres">
+      <div class="kp-pul" aria-hidden="true"><img src="medya/amblem.webp" alt=""><span class="kp-damga">KALKAN</span></div>
+      <div class="cizgiler">
+        <label class="cizgi">Ad soyad<input name="ad" autocomplete="name"></label>
+        <label class="cizgi">Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel"></label>
+        <label class="cizgi">Giriş<input name="giris" type="date"></label>
+        <label class="cizgi">Çıkış<input name="cikis" type="date"></label>
+        <label class="cizgi">Bölge<select name="bolge"><option>Fark etmez</option></select></label>
+        <label class="cizgi">Kişi<select name="kisi"></select></label>
+      </div>
+      <p class="hata" id="hata" role="alert"></p>
+      <div class="gonder"><button type="submit" class="dugme limon">Talebi gönder</button><p>Bilgileriniz yalnız bu talep için kullanılır. <a href="#yakinda">KVKK metni</a></p></div>
+    </div>
+  </form>
+
+  <ul class="yollar">
+    <li><b>WhatsApp</b><a href="#whatsapp">Hemen yazın</a>, en hızlı cevap buradan.</li>
+    <li><b>Telefon</b>Numara eklenecek</li>
+    <li><b>E-posta</b>Adres eklenecek</li>
+  </ul>
+
+  <section class="ofis" aria-labelledby="ofis-b">
+    <div class="ofis-metin"><h2 class="bas2" id="ofis-b">Kalkan ofisi</h2>
+      <p>Villaları yerinde görmek isterseniz önceden haber verip uğrayabilirsiniz.</p>
+      <dl><div><dt>Adres</dt><dd>Kalkan, Kaş / Antalya</dd></div><div><dt>Çalışma saatleri</dt><dd>Eklenecek</dd></div><div><dt>TÜRSAB belge no</dt><dd>Eklenecek</dd></div></dl></div>
+    <div id="harita" role="region" aria-label="Ofisin haritadaki yeri"></div>
+  </section>
+  <p class="soru">Ön ödeme, iptal ve depozito için <a href="./#sss">sık sorulan sorulara bakın</a>.</p>
+</main>
+</div>
+<div id="alt"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var f = document.getElementById('form'), a = f.elements, hata = document.getElementById('hata');
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function gun(x) { var p = x.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+  a.bolge.insertAdjacentHTML('beforeend', KL.bolgeler.map(function (b) { return '<option>' + b.ad + '</option>'; }).join(''));
+  for (var i = 1; i <= 12; i++) a.kisi.insertAdjacentHTML('beforeend', '<option value="' + i + '">' + i + (i === 12 ? ' ve üzeri' : '') + ' kişi</option>');
+
+  /* Önceki sayfalarda seçilen tarih ve kişi dolu gelir */
+  var s = KL.secim();
+  if (s) { a.giris.value = iso(s.giris); a.cikis.value = iso(s.cikis); }
+  a.kisi.value = Math.min(12, Math.max(1, parseInt(KL.param('kisi'), 10) || 2));
+  a.giris.min = a.cikis.min = iso(new Date());
+  a.giris.addEventListener('change', function () { a.cikis.min = a.giris.value || a.giris.min; });
+
+  function kontrol() {
+    if (!a.ad.value.trim()) return [a.ad, 'Adınızı yazın.'];
+    if (a.telefon.value.replace(/\D/g, '').length < 10) return [a.telefon, 'Telefon numaranızı başında alan koduyla yazın.'];
+    if (a.giris.value && a.giris.value < a.giris.min) return [a.giris, 'Giriş günü geçmişte kalmış.'];
+    if (!a.giris.value !== !a.cikis.value) return [a.giris.value ? a.cikis : a.giris, 'Giriş ve çıkış gününü birlikte seçin.'];
+    if (a.giris.value) {
+      var g = gun(a.giris.value), c = gun(a.cikis.value), az = KL.enAz(g, c);
+      if (c <= g) return [a.cikis, 'Çıkış günü girişten sonra olmalı.'];
+      if (Math.round((c - g) / 864e5) < az) return [a.cikis, az === 7 ? 'Temmuz ve ağustosta en az 7 gece kalınır.' : 'En az 3 gece kalınır.'];
+    }
+  }
+  function temizle() { hata.textContent = ''; f.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }); }
+  f.addEventListener('input', temizle);
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); temizle();
+    var h = kontrol();
+    if (h) { hata.textContent = h[1]; h[0].setAttribute('aria-invalid', 'true'); h[0].setAttribute('aria-describedby', 'hata'); h[0].focus(); return; }
+    var alanlar = [f.querySelector('.cizgiler'), f.querySelector('.gonder')], d = document.createElement('div');
+    alanlar.forEach(function (x) { x.hidden = true; x.style.display = 'none'; });
+    a.mesaj.readOnly = true;
+    d.className = 'gitti';
+    d.innerHTML = '<div class="damga" role="status" tabindex="-1">Talebiniz alındı<small>Örnek: panel kurulunca çalışacak</small></div><p>Uygun villalar telefonunuza gönderilecek.</p><button type="button" class="dugme cizgili">Yeni talep yazın</button>';
+    f.querySelector('.adres').appendChild(d);
+    d.querySelector('.damga').focus({ preventScroll: true });
+    var k = d.getBoundingClientRect(); if (k.top < 90 || k.bottom > innerHeight) d.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    d.querySelector('button').addEventListener('click', function () { d.remove(); a.mesaj.readOnly = false; a.mesaj.value = ''; alanlar.forEach(function (x) { x.hidden = false; x.style.display = ''; }); a.mesaj.focus(); });
+  });
+
+  var yer = document.getElementById('harita'), goz = new IntersectionObserver(function (g) {
+    if (!g[0].isIntersecting) return;
+    goz.disconnect();
+    KL.leaflet(function () {
+      var h = L.map(yer, { scrollWheelZoom: false, zoomControl: false }).setView([36.2655, 29.4140], 14);
+      L.control.zoom({ position: 'topright', zoomInTitle: 'Yakınlaştır', zoomOutTitle: 'Uzaklaştır' }).addTo(h);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap' }).addTo(h);
+      L.marker([36.2655, 29.4140], { interactive: false, keyboard: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<span class="ev-pin"><img src="medya/amblem.webp" alt="">Kalkan Limon</span>' }) }).addTo(h);
+    });
+  }, { rootMargin: '600px' });
+  goz.observe(yer);
+});
+</script>
+</body>
+</html>
