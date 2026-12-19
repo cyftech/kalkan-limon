@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiralık villalar | Kalkan Limon Turizm &amp; Seyahat</title>
+<meta name="description" content="Kalkan, Kaş, Fethiye ve Marmaris’te özel havuzlu kiralık villalar. Tarihinizi seçin, müsait villaları ve toplam fiyatı görün.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C2344">
+<link rel="icon" href="medya/ikon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="ortak.css?v=21">
+<link rel="stylesheet" href="kabuk.css?v=2">
+<link rel="stylesheet" href="villalar.css?v=3">
+<script src="ortak.js?v=19"></script>
+</head>
+<body data-sayfa="villalar">
+<div class="sayfa">
+<div id="ust"></div>
+<div class="zemin"><img class="b1" src="medya/bulut-a.webp" alt=""><img class="b2" src="medya/bulut-b.webp" alt=""><img class="b3" src="medya/bulut-c.webp" alt=""><main class="kap" id="liste"></main></div>
+<div id="alt"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  /* Az villa örneği: üç villa. Gerçekte yayındaki villaların hepsi gelir. */
+  var VILLALAR = ['zeytin', 'lavanta', 'begonvil'].map(KL.villa), KISI_EN = 8;
+  var bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+  function tarih(x) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(x || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function ertesi(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); }
+  function gunYazi(d) { return d.getDate() + ' ' + KL.aylar[d.getMonth()]; }
+  function kisa(a, b) { return a.getDate() + (a.getMonth() === b.getMonth() ? '' : ' ' + KL.aylar[a.getMonth()]) + ' – ' + gunYazi(b); }
+
+  var g0 = tarih(KL.param('giris')), c0 = tarih(KL.param('cikis'));
+  if (g0 && g0 < bugun) g0 = null;
+  if (!g0 || !c0 || c0 <= g0) c0 = null;
+  var s = { giris: g0, cikis: c0, kisi: Math.min(KISI_EN, Math.max(1, parseInt(KL.param('kisi'), 10) || 2)) }, foto = {};
+  var ok = { sol: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>', sag: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>' };
+  var SERIT = '<section class="serit"><img src="medya/rehber-kanyon-plaj.webp" alt="" loading="lazy"><div><h2>Villanızdan günübirlik</h2><p>Kalkan’da kalırsanız plajlar, antik kentler ve Kaş kısa bir yol uzağınızda.</p>' +
+    '<ul class="rota"><li>Kaputaş<small>7 km</small></li><li>Patara<small>15 km</small></li><li>Xanthos<small>20 km</small></li><li>Kaş<small>27 km</small></li></ul><a class="dugme koyu" href="rehber-yazi.html">Gezilecek 8 yeri gör</a></div></section>';
+  var ISTEK = '<div class="istek"><img class="limon-dilim" src="medya/cark.webp" alt=""><img class="kutu-bulut" src="medya/bulut-a.webp" alt=""><div><h2>Aradığınız villayı bulamadınız mı?</h2><p>Tarihinizi ve ne aradığınızı yazın; size uygun villalar aynı gün gönderilir.</p></div>' +
+    '<div class="istek-dugmeler"><a class="dugme limon" href="./#talep">Talep oluştur</a><a class="dugme cizgili" href="#whatsapp">WhatsApp’tan yazın</a></div></div>';
+
+  var kisiSec = ''; for (var k = 1; k <= KISI_EN; k++) kisiSec += '<option value="' + k + '">' + k + ' kişi</option>';
+  document.getElementById('liste').innerHTML =
+    '<div class="yol-satir"><nav class="yol" aria-label="Sayfa yolu"><a href="./">Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">Villalar</span></nav><div class="sunum" role="group" aria-label="Tasarım seçeneği"><span>Tasarım:</span><a href="villalar-az.html" aria-current="page">Az villa</a><a href="villalar.html">Çok villa</a></div></div>' +
+    '<div class="bas"><div><h1>Kiralık villalar</h1><div class="ozet"><span id="ozet" aria-live="polite"></span><button type="button" class="temizle" id="temizle" hidden>Tarihi temizle</button></div></div></div>' +
+    '<div class="cubuk az" role="search" aria-label="Tarih ve kişi seç">' +
+      '<label class="alan">Giriş<input type="date" id="f-giris" min="' + iso(bugun) + '"></label>' +
+      '<label class="alan">Çıkış<input type="date" id="f-cikis"></label>' +
+      '<label class="alan">Kişi<select id="f-kisi">' + kisiSec + '</select></label>' +
+    '</div><div class="tanitimlar" id="sonuc"></div>' + ISTEK;
+  var el = function (id) { return document.getElementById(id); };
+
+  /* Bugünden sonraki ilk boş hafta (cumartesiden cumartesiye) */
+  function ilkBos(v) {
+    var d = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() + ((6 - bugun.getDay() + 7) % 7 || 7));
+    for (var h = 0; h < 52; h++, d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7)) {
+      var bos = true;
+      for (var g = 0; g < 7; g++) if (KL.dolu(v, new Date(d.getFullYear(), d.getMonth(), d.getDate() + g))) { bos = false; break; }
+      if (bos) return [d, new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7)];
+    }
+    return null;
+  }
+  function durum(v) {
+    var t = 0, n = 0, dolu = false;
+    if (s.giris && s.cikis) for (var d = new Date(s.giris); d < s.cikis; d = ertesi(d)) { if (KL.dolu(v, d)) dolu = true; t += KL.ayFiyat(v, d.getMonth()); n++; }
+    return { toplam: t, gece: n, dolu: dolu, kucuk: v.kisi < s.kisi };
+  }
+  function bag(v, a, b) { return 'villa.html?v=' + v.id + (a && b ? '&giris=' + iso(a) + '&cikis=' + iso(b) : ''); }
+
+  function tanitim(v) {
+    var d = durum(v), i = foto[v.id] || 0, olmaz = d.dolu || d.kucuk, h = ilkBos(v), link = olmaz ? bag(v) : bag(v, s.giris, s.cikis);
+    var bosluk = h ? 'İlk boş hafta: <a href="' + bag(v, h[0], h[1]) + '">' + kisa(h[0], h[1]) + '</a>' : '';
+    return '<article class="tanitim' + (olmaz ? ' olmaz' : '') + '" data-id="' + v.id + '">' +
+      '<div class="foto"><a href="' + link + '" aria-label="' + v.ad + ' detayları"><img src="' + v.foto[i] + '" alt="' + v.ad + ' fotoğrafı"></a>' +
+        '<button type="button" class="ok geri" data-f="-1" aria-label="Önceki fotoğraf"><span>' + ok.sol + '</span></button><button type="button" class="ok ileri" data-f="1" aria-label="Sonraki fotoğraf"><span>' + ok.sag + '</span></button>' +
+        (olmaz ? '<span class="rozet">' + (d.dolu ? 'Bu tarihlerde dolu' : 'En fazla ' + v.kisi + ' kişi') + '</span>' : '') + '</div>' +
+      '<div class="bilgi"><h2><a href="' + link + '">' + v.ad + '</a></h2><div class="yer">' + v.bolge + ' · ' + v.oda + ' yatak odası · ' + v.kisi + ' kişi</div>' +
+        '<p class="yazi">' + v.tanitim + '</p>' +
+        '<dl><div><dt>Havuz</dt><dd>' + v.havuz + '</dd></div><div><dt>Denize</dt><dd>' + v.deniz + '</dd></div><div><dt>Merkeze</dt><dd>' + v.merkez + '</dd></div><div><dt>Havalimanı</dt><dd>' + v.havalimani + '</dd></div></dl>' +
+        (d.gece && !d.dolu ? '<p class="ucret">' + KL.tl(d.toplam) + ' ₺ <small>' + d.gece + ' gece toplam</small></p>' : '<p class="ucret">' + KL.tl(v.fiyat) + ' ₺ <small>gecelik başlangıç</small></p>') +
+        '<p class="bosluk">' + (d.gece && !olmaz ? 'Seçtiğiniz tarihlerde müsait' : bosluk) + '</p>' +
+        '<a class="dugme ' + (olmaz ? 'cizgili' : 'limon') + '" href="' + link + '">' + (d.dolu ? 'Takvime bak' : 'Villayı gör') + '</a></div></article>';
+  }
+
+  function ciz() {
+    var l = VILLALAR.slice().sort(function (a, b) { var x = durum(a), y = durum(b); return (x.dolu || x.kucuk ? 1 : 0) - (y.dolu || y.kucuk ? 1 : 0); });
+    var uygun = l.filter(function (v) { var d = durum(v); return !d.dolu && !d.kucuk; }).length;
+    el('f-giris').value = s.giris ? iso(s.giris) : ''; el('f-cikis').value = s.cikis ? iso(s.cikis) : ''; el('f-cikis').min = iso(ertesi(s.giris || bugun)); el('f-kisi').value = s.kisi;
+    el('ozet').textContent = s.giris && s.cikis ? gunYazi(s.giris) + ' – ' + gunYazi(s.cikis) + ' arası ' + (uygun ? uygun + ' villa müsait' : 'uygun villa yok, başka tarih deneyin')
+      : s.giris ? 'Çıkış gününü de seçince toplam fiyat görünür' : 'Her biri yerinde görülmüş, özel havuzlu ' + l.length + ' villa';
+    el('temizle').hidden = !s.giris;
+    var p = l.map(tanitim); p.splice(2, 0, SERIT); el('sonuc').innerHTML = p.join('');
+    var q = new URLSearchParams();
+    if (s.giris) q.set('giris', iso(s.giris));
+    if (s.cikis) q.set('cikis', iso(s.cikis));
+    if (s.kisi !== 2) q.set('kisi', s.kisi);
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+  }
+
+  el('f-giris').addEventListener('change', function (e) { s.giris = tarih(e.target.value); if (!s.giris || (s.cikis && s.cikis <= s.giris)) s.cikis = null; ciz(); });
+  el('f-cikis').addEventListener('change', function (e) { var c = tarih(e.target.value); s.cikis = c && s.giris && c > s.giris ? c : null; if (c && !s.giris) KL.bilgi('Önce giriş gününü seçin.'); ciz(); });
+  el('f-kisi').addEventListener('change', function (e) { s.kisi = +e.target.value; ciz(); });
+  el('temizle').addEventListener('click', function () { s.giris = s.cikis = null; ciz(); });
+  el('sonuc').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-f]'); if (!b) return;
+    var k = b.closest('.tanitim'), v = KL.villa(k.getAttribute('data-id')), n = v.foto.length;
+    k.querySelector('img').src = v.foto[foto[v.id] = ((foto[v.id] || 0) + +b.getAttribute('data-f') + n) % n];
+  });
+  ciz();
+});
+</script>
+</body>
+</html>

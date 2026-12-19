@@ -1,0 +1,96 @@
+/* Kalkan Limon - iç sayfaların ortak stili (ana sayfanın diliyle aynı) */
+:root{
+  --lacivert:#0C2344;--deniz:#00708F;--deniz-koyu:#005A73;--link:#00617C;--turkuaz:#00A39A;
+  --limon:#FFCB05;--acik-mavi:#E4F2F6;--buz:#EEF6F7;--gri:#4A6172;--cizgi:#D5E3E8;--kum:#ECCC9F;
+  --yuvarlak:14px;--genislik:1440px;--kenar:clamp(20px,3.5vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important;animation:none !important}}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:var(--lacivert);background:#fff;font-size:17px;line-height:1.5}
+a{color:var(--link)}a:hover{color:var(--lacivert)}
+h1,h2,h3,h4{font-family:Montserrat,'Segoe UI',sans-serif;text-wrap:balance;margin:0}
+p{margin:0}
+img{display:block;max-width:100%}
+input,select,textarea,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--turkuaz);outline-offset:2px}
+.kap{max-width:var(--genislik);margin:0 auto;padding:0 var(--kenar)}
+
+/* Üst menü */
+/* İnerken yukarı süzülür, çıkmaya başlayınca geri gelir (sınıfları ortak.js koyar) */
+.ust{background:var(--lacivert);color:#fff;position:sticky;top:0;z-index:20;transition:transform .85s cubic-bezier(.45,.05,.2,1),box-shadow .6s}
+.ust-gizli .ust{transform:translateY(-102%)}
+html:not(.ust-tepe):not(.ust-gizli) .ust{box-shadow:0 12px 30px -12px rgba(6,20,44,.5)}
+.ust-ic{max-width:var(--genislik);margin:0 auto;padding:16px var(--kenar);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.logo img{width:54px;height:56px}
+.logo b{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:19px;line-height:1.1}
+.logo span span{font-size:15px;font-weight:500}
+.logo:hover{color:#fff}
+.menu{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.menu a{padding:12px 13px;color:#fff;text-decoration:none;font-weight:500;border-radius:8px}
+.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
+.menu a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--limon);border-radius:0}
+.dil{display:flex;gap:2px;margin-left:6px;padding:3px;border:1px solid rgba(255,255,255,.35);border-radius:10px}
+.dil a{padding:8px 9px;font-size:14px;font-weight:600;border-radius:7px}
+.dil a[aria-current=true]{background:rgba(255,255,255,.16);box-shadow:none}
+.menu-dugme{display:none;height:44px;padding:0 18px;align-items:center;border:1px solid #fff;border-radius:10px;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+@media (max-width:900px){
+  .menu-dugme{display:flex}
+  .ust-ic{gap:0 12px;padding:12px 16px}
+  .logo img{width:44px;height:46px}
+  .logo b{font-size:17px}
+  .menu{width:100%;flex-direction:column;flex-wrap:nowrap;align-items:stretch;max-height:0;margin-top:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .75s cubic-bezier(.45,.05,.2,1),margin-top .75s cubic-bezier(.45,.05,.2,1),opacity .4s,visibility 0s .75s}
+  .menu.acik{max-height:280px;margin-top:12px;opacity:1;visibility:visible;transition:max-height .75s cubic-bezier(.45,.05,.2,1),margin-top .75s cubic-bezier(.45,.05,.2,1),opacity .5s .08s}
+  .dil{margin:8px 0 12px;align-self:flex-start}
+}
+
+/* Sayfa yolu */
+.yol{font-size:15px;color:var(--gri);padding:20px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.yol a{color:var(--gri)}
+.yol span[aria-hidden]{opacity:.5}
+
+/* Düğmeler */
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border:0;border-radius:10px;font-weight:600;font-size:18px;text-decoration:none;cursor:pointer}
+.dugme.limon{background:var(--limon);color:var(--lacivert)}
+.dugme.limon:hover{filter:brightness(1.05);color:var(--lacivert)}
+.dugme.koyu{background:var(--lacivert);color:#fff}
+.dugme.koyu:hover{background:var(--deniz);color:#fff}
+.dugme.cizgili{background:#fff;color:var(--lacivert);border:1px solid #8AA3AF}
+.dugme.cizgili:hover{border-color:var(--deniz);color:var(--deniz)}
+
+/* Başlıklar */
+.bas2{font-weight:700;font-size:clamp(26px,2.8vw,36px);line-height:1.15;letter-spacing:-.015em}
+.bas3{font-weight:700;font-size:22px;line-height:1.25}
+
+/* Seçim düğmeleri (ana sayfadaki "Nasıl bir villa" ile aynı) */
+.cip{min-height:46px;padding:0 18px;border-radius:10px;cursor:pointer;font-weight:500;font-size:16px;border:1px solid #8AA3AF;background:#fff;color:var(--lacivert)}
+.cip[aria-pressed=true]{border-color:var(--deniz);background:var(--deniz);color:#fff}
+
+/* Villa kartı */
+.villa-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:36px 24px}
+.vkart{display:flex;flex-direction:column;gap:12px;color:var(--lacivert);text-decoration:none}
+.vkart:hover{color:var(--lacivert)}
+.vkart .foto{aspect-ratio:4/3;border-radius:var(--yuvarlak);overflow:hidden;background:#DCEBEE}
+.vkart .foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.9,.28,1)}
+.vkart:hover .foto img{transform:scale(1.04)}
+.vkart h3{font-size:19px;line-height:1.25}
+.vkart .yer{color:var(--gri);font-size:16px}
+.vkart .oz{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vkart .oz span{padding:4px 10px;border-radius:999px;background:var(--buz);font-size:14px;font-weight:500}
+.vkart .fiyat{font-weight:600;font-size:19px;margin-top:12px}
+.vkart .fiyat small{font-weight:400;font-size:15px;color:var(--gri)}
+
+/* Alt bölüm (kum) */
+.kiyi{position:relative;z-index:1;aspect-ratio:3.65/1;max-height:600px;margin:calc(-1 * clamp(24px,3vw,48px)) 0 -60px;pointer-events:none;background:url(medya/kiyi.webp) 50% 100%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 8%,#000 22%,#000 calc(100% - 60px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 8%,#000 22%,#000 calc(100% - 60px),transparent 100%)}
+.kiyi+.alt{margin-top:0}
+@media (max-width:700px){.kiyi{aspect-ratio:auto;height:200px;background-image:url(medya/kiyi-kucuk.webp);background-position:12% 100%}}
+
+/* Bilgi kutusu */
+#bilgi{position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,20px);opacity:0;visibility:hidden;max-width:calc(100vw - 48px);padding:14px 22px;border-radius:12px;background:var(--lacivert);color:#fff;font:600 16px/1.4 Figtree,system-ui,sans-serif;box-shadow:0 12px 30px rgba(12,35,68,.35);transition:opacity .3s,transform .3s,visibility .3s}
+#bilgi.acik{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+.sayfa{min-height:100vh;display:flex;flex-direction:column}
+.sayfa>main{width:100%;min-width:0}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
