@@ -41,6 +41,17 @@
       return { v: v, t: t };
     }).filter(Boolean).sort(function (x, y) { return x.t - y.t; });
   };
+  /* Bugünden sonraki ilk boş hafta (cumartesiden cumartesiye) */
+  KL.ilkBos = function (v) {
+    var bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+    var d = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() + ((6 - bugun.getDay() + 7) % 7 || 7));
+    for (var h = 0; h < 52; h++, d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7)) {
+      var bos = true;
+      for (var g = 0; g < 7; g++) if (KL.dolu(v, new Date(d.getFullYear(), d.getMonth(), d.getDate() + g))) { bos = false; break; }
+      if (bos) return [d, new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7)];
+    }
+    return null;
+  };
   KL.villa = function (id) { return KL.villalar.filter(function (v) { return v.id === id; })[0]; };
 
   KL.bolgeler = [
@@ -98,6 +109,37 @@
   };
 
   KL.param = function (ad) { return new URLSearchParams(location.search).get(ad); };
+
+  /* Harita kütüphanesi ancak gerekince yüklenir */
+  KL.leaflet = function (hazir, hata) {
+    if (window.L) return hazir();
+    var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; c.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; c.crossOrigin = ''; document.head.appendChild(c);
+    var j = document.createElement('script'); j.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; j.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; j.crossOrigin = ''; j.onload = hazir;
+    j.onerror = function () { j.remove(); if (hata) hata(); }; document.head.appendChild(j);
+  };
+
+  /* Bölgeye göre günübirlik duraklar. Uzaklıklar bölge merkezinden, yaklaşık karayolu. y: rehber yazısındaki bölüm */
+  KL.duraklar = {
+    Kalkan: [
+      { ad: 'Kaputaş Plajı', km: 7, konum: [36.2291, 29.4489], foto: 'medya/rehber-kanyon-plaj.webp', y: 'kaputas', yazi: 'Kanyonun denize açıldığı yerde, merdivenle inilen küçük turkuaz bir plaj.' },
+      { ad: 'Patara', km: 15, konum: [36.2560, 29.3140], foto: 'medya/durak-patara.webp', y: 'patara', yazi: 'Yaklaşık 18 kilometrelik kumsal ve hemen arkasında bir Likya kenti.' },
+      { ad: 'Xanthos', km: 20, konum: [36.3560, 29.3180], foto: 'medya/durak-xanthos.webp', y: 'xanthos', yazi: 'Likya’nın eski başkenti: kule mezarlar, tiyatro ve ova manzarası.' },
+      { ad: 'Kaş', km: 27, konum: [36.1995, 29.6390], foto: 'medya/bolge-kas.webp', y: 'kas', yazi: 'Sahil yolundan gidilir. Çarşı, dalış tekneleri ve akşam yemeği için.' }],
+    'Kaş': [
+      { ad: 'Kaputaş Plajı', km: 20, konum: [36.2291, 29.4489], foto: 'medya/rehber-kanyon-plaj.webp', y: 'kaputas', yazi: 'Kalkan yolu üstünde, kanyonun denize açıldığı küçük turkuaz bir plaj.' },
+      { ad: 'Kalkan', km: 27, konum: [36.2640, 29.4140], foto: 'medya/bolge-kalkan.webp', y: 'eski-kasaba', yazi: 'Begonvilli sokaklar, küçük marina ve gün batımına bakan teraslar.' },
+      { ad: 'Kekova', km: 33, konum: [36.1970, 29.8470], foto: 'medya/durak-kekova.webp', yazi: 'Üçağız’dan tekneyle batık kente ve suyun içindeki lahitlere gidilir.' },
+      { ad: 'Patara', km: 42, konum: [36.2560, 29.3140], foto: 'medya/durak-patara.webp', y: 'patara', yazi: 'Yaklaşık 18 kilometrelik kumsal ve hemen arkasında bir Likya kenti.' }],
+    Fethiye: [
+      { ad: 'Kayaköy', km: 8, konum: [36.5760, 29.0900], foto: 'medya/durak-kayakoy.webp', yazi: 'Yamaca dizilmiş, terk edilmiş taş evler. İkindi serinliğinde gezilir.' },
+      { ad: 'Ölüdeniz', km: 14, konum: [36.5500, 29.1150], foto: 'medya/bolge-fethiye.webp', yazi: 'Sakin sulu lagün; çocuklarla yüzmek için sabah erken gidin.' },
+      { ad: 'Kelebekler Vadisi', km: 25, konum: [36.4970, 29.1270], foto: 'medya/durak-kelebekler.webp', yazi: 'Yukarıdan yoldan seyredilir, aşağıdaki kumsala Ölüdeniz’den tekneyle inilir.' },
+      { ad: 'Saklıkent', km: 45, konum: [36.4730, 29.4030], foto: 'medya/durak-saklikent.webp', y: 'saklikent', yazi: 'Dar kanyonda buz gibi suyun içinde yürünür; yazın en serin durak.' }],
+    Marmaris: [
+      { ad: 'İçmeler', km: 8, konum: [36.8050, 28.2330], foto: 'medya/bolge-marmaris.webp', yazi: 'Uzun sahil yürüyüş yolu ve sığ, temiz bir plaj.' },
+      { ad: 'Kızkumu', km: 30, konum: [36.7560, 28.1290], foto: 'medya/durak-kizkumu.webp', yazi: 'Denizin ortasına uzanan kum şeridinde, dize kadar suda yürünür.' },
+      { ad: 'Selimiye', km: 45, konum: [36.7120, 28.0890], foto: 'medya/durak-selimiye.webp', yazi: 'Sakin bir koy, ahşap iskeleler ve deniz kıyısında balık lokantaları.' }]
+  };
 
   /* Üst menü: aşağı inerken gizlenir, yukarı çıkmaya başlayınca gelir */
   (function () {

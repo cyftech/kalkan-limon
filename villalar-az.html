@@ -10,9 +10,9 @@
 <link rel="icon" href="medya/ikon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
 <link rel="stylesheet" href="ortak.css?v=21">
-<link rel="stylesheet" href="kabuk.css?v=2">
-<link rel="stylesheet" href="villalar.css?v=3">
-<script src="ortak.js?v=19"></script>
+<link rel="stylesheet" href="kabuk.css?v=4">
+<link rel="stylesheet" href="villalar.css?v=4">
+<script src="ortak.js?v=21"></script>
 </head>
 <body data-sayfa="villalar">
 <div class="sayfa">
@@ -53,16 +53,6 @@ document.addEventListener('DOMContentLoaded', function () {
     '</div><div class="tanitimlar" id="sonuc"></div>' + ISTEK;
   var el = function (id) { return document.getElementById(id); };
 
-  /* Bugünden sonraki ilk boş hafta (cumartesiden cumartesiye) */
-  function ilkBos(v) {
-    var d = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() + ((6 - bugun.getDay() + 7) % 7 || 7));
-    for (var h = 0; h < 52; h++, d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7)) {
-      var bos = true;
-      for (var g = 0; g < 7; g++) if (KL.dolu(v, new Date(d.getFullYear(), d.getMonth(), d.getDate() + g))) { bos = false; break; }
-      if (bos) return [d, new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7)];
-    }
-    return null;
-  }
   function durum(v) {
     var t = 0, n = 0, dolu = false;
     if (s.giris && s.cikis) for (var d = new Date(s.giris); d < s.cikis; d = ertesi(d)) { if (KL.dolu(v, d)) dolu = true; t += KL.ayFiyat(v, d.getMonth()); n++; }
@@ -71,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function bag(v, a, b) { return 'villa.html?v=' + v.id + (a && b ? '&giris=' + iso(a) + '&cikis=' + iso(b) : ''); }
 
   function tanitim(v) {
-    var d = durum(v), i = foto[v.id] || 0, olmaz = d.dolu || d.kucuk, h = ilkBos(v), link = olmaz ? bag(v) : bag(v, s.giris, s.cikis);
+    var d = durum(v), i = foto[v.id] || 0, olmaz = d.dolu || d.kucuk, h = KL.ilkBos(v), link = olmaz ? bag(v) : bag(v, s.giris, s.cikis);
     var bosluk = h ? 'İlk boş hafta: <a href="' + bag(v, h[0], h[1]) + '">' + kisa(h[0], h[1]) + '</a>' : '';
     return '<article class="tanitim' + (olmaz ? ' olmaz' : '') + '" data-id="' + v.id + '">' +
       '<div class="foto"><a href="' + link + '" aria-label="' + v.ad + ' detayları"><img src="' + v.foto[i] + '" alt="' + v.ad + ' fotoğrafı"></a>' +

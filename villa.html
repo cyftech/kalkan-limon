@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa | Kalkan Limon Turizm &amp; Seyahat</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C2344">
+<link rel="icon" href="medya/ikon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="ortak.css?v=21">
+<link rel="stylesheet" href="kabuk.css?v=4">
+<style>
+/* Üst: ad, fiyat, galeri */
+.bas{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding:10px 0 22px}
+.bas h1{font-weight:800;font-size:clamp(34px,4.2vw,56px);line-height:1.04;letter-spacing:-.025em}
+.bas .alt-satir{font-size:18px;color:#34505F;margin-top:8px}
+.bas-fiyat{display:flex;align-items:center;gap:20px}
+.bas-fiyat div{text-align:right;line-height:1.2}
+.bas-fiyat b{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:28px;letter-spacing:-.02em}
+.bas-fiyat span{font-size:15px;color:#34505F}
+
+.galeri{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(340px,40vw,600px);position:relative}
+.galeri button{padding:0;border:0;border-radius:var(--yuvarlak);overflow:hidden;cursor:zoom-in;background:#DCEBEE}
+.galeri button:first-child{grid-row:1/3}
+.galeri button:nth-child(4){display:none}
+.galeri img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.9,.28,1)}
+.galeri button:hover img{transform:scale(1.03)}
+.galeri-kap{position:relative}
+.galeri-kap .tumu{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#fff;color:var(--lacivert);font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(12,35,68,.2)}
+
+/* Kutusuz özet şeridi */
+.serit{display:flex;flex-wrap:wrap;gap:16px 0;padding:26px 0;border-bottom:1px solid var(--cizgi)}
+.serit div{display:flex;align-items:center;gap:12px;padding:0 clamp(16px,2.4vw,36px);border-left:1px solid #B9D3DE;font-size:17px;color:#34505F}
+.serit div:first-child{padding-left:0;border-left:0}
+.serit svg{flex:none;color:var(--deniz)}
+.serit b{font-family:Montserrat,sans-serif;font-weight:700;font-size:21px;color:var(--lacivert);margin-right:4px}
+
+/* Sizi ne bekliyor */
+.bekleyen{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(44px,5vw,80px) 0}
+.bekleyen>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.bekleyen .yazi{display:flex;flex-direction:column;gap:22px}
+.tanitim{font-size:19px;line-height:1.6}
+.one{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:20px}
+.one li{display:flex;gap:16px}
+.one i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--limon);font:800 18px/40px Montserrat,sans-serif;text-align:center;font-style:normal}
+.one b{display:block;font-family:Montserrat,sans-serif;font-size:19px;line-height:1.3}
+.one span{color:var(--gri)}
+
+.icerik{display:flex;flex-direction:column;gap:clamp(48px,5vw,72px);padding-bottom:clamp(48px,6vw,80px)}
+.bolum{display:flex;flex-direction:column;gap:20px}
+.genis{padding-bottom:clamp(48px,6vw,80px)}
+
+.odalar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.oda{padding:18px;background:#fff;border:1px solid var(--cizgi);border-radius:var(--yuvarlak);display:flex;flex-direction:column;gap:4px}
+.oda svg{color:var(--deniz);margin-bottom:6px}
+.oda b{font-family:Montserrat,sans-serif;font-size:17px}
+.oda span{font-size:16px;color:var(--gri)}
+.donanim{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.donanim li{padding:8px 14px;border-radius:999px;background:var(--buz);font-size:16px}
+
+/* Takvim: büyük hücre, fiyat ay başlığında */
+.takvim-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.takvim-ok{display:flex;gap:8px}
+.takvim-ok button{width:44px;height:44px;border-radius:10px;border:1px solid #8AA3AF;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.takvim-ok button:disabled{opacity:.35;cursor:default}
+.aylar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.ay-bas{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.ay-bas h3{font-size:20px}
+.ay-bas span{font-size:15px;color:var(--gri)}
+.ay-bas span b{color:var(--lacivert);font-weight:600}
+.gunler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 0}
+.gunler .gb{font-size:14px;font-weight:600;color:var(--gri);text-align:center;padding:6px 0}
+.gun{aspect-ratio:1;max-height:56px;width:100%;border:0;border-radius:10px;background:transparent;cursor:pointer;font-weight:600;font-size:17px}
+.gun:hover:not(:disabled){background:var(--buz)}
+.gun:disabled{cursor:default;color:#B5C5CD;font-weight:400}
+.gun.dolu{color:#B5C5CD;font-weight:400;text-decoration:line-through;background:#F3F6F7;border-radius:0}
+.gun.aralik{background:var(--acik-mavi);border-radius:0}
+.gun.bas-gun,.gun.son-gun{background:var(--deniz);color:#fff}
+.gun.bas-gun{border-radius:10px 0 0 10px}.gun.son-gun{border-radius:0 10px 10px 0}
+.gun.bas-gun.son-gun{border-radius:10px}
+.lejant{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--gri)}
+.lejant i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px}
+
+.kurallar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:0}
+.kurallar div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--cizgi)}
+.kurallar dt{color:var(--gri)}.kurallar dd{margin:0;font-weight:600;text-align:right}
+.iptal{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.iptal li{padding:16px 18px;border-radius:var(--yuvarlak);background:var(--buz)}
+.iptal b{display:block;font-family:Montserrat,sans-serif;font-size:17px;margin-bottom:2px}
+.iptal span{font-size:16px;color:var(--gri)}
+
+/* Villanın çevresi: harita ve duraklar birlikte çalışır */
+.gunubirlik{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -26px rgba(12,35,68,.5)}
+.gezi-harita{position:relative;min-height:600px;background:#DCEBEE;isolation:isolate}
+#gezi{position:absolute;inset:0;font:inherit}
+.gezi-harita p{position:absolute;left:12px;bottom:12px;z-index:800;background:#fff;padding:8px 12px;border-radius:8px;font-size:14px}
+.ev-pin{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:7px;padding:6px 13px 6px 6px;border-radius:999px;background:var(--lacivert);color:#fff;font:700 15px/1.2 Montserrat,sans-serif;white-space:nowrap;box-shadow:0 4px 12px rgba(12,35,68,.45)}
+.ev-pin img{width:28px;height:28px}
+.duraklar{margin:0;padding:clamp(18px,2vw,30px);list-style:none;display:flex;flex-direction:column;justify-content:center}
+.durak{position:relative;padding-left:44px}
+.durak:before{content:"";position:absolute;left:13px;top:0;bottom:0;border-left:4px dotted rgba(0,112,143,.5)}
+.durak:first-child:before{top:28px}.durak:last-child:before{bottom:auto;height:28px}
+.durak>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:0;border:0;background:none;color:var(--lacivert);font:700 20px/1.25 Montserrat,sans-serif;text-align:left;cursor:pointer}
+.durak>button:hover{color:var(--deniz)}
+.durak>button i{position:absolute;left:0;top:13px;width:30px;height:30px;border-radius:50%;box-sizing:border-box;border:3px solid var(--lacivert);background:#fff;font:700 14px/24px Montserrat,sans-serif;text-align:center;transition:background-color .3s}
+.durak.acik>button i{background:var(--limon)}
+.durak>button small{flex:none;font:500 16px/1 Figtree,sans-serif;color:var(--gri)}
+.durak-ic{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .6s cubic-bezier(.45,.05,.2,1),visibility 0s .6s}
+.durak.acik .durak-ic{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .6s cubic-bezier(.45,.05,.2,1)}
+.durak-ic>div{overflow:hidden}
+.durak-ic img{width:100%;height:clamp(150px,12vw,210px);object-fit:cover;border-radius:12px}
+.durak-ic p{margin:12px 0 4px;font-size:17px}
+.durak-ic a{display:inline-block;padding:6px 0 14px;font-weight:600}
+.yakinlik{display:flex;flex-wrap:wrap;gap:10px 40px;margin:4px 0 0;padding:0;list-style:none;font-size:17px;color:#34505F}
+.yakinlik b{color:var(--lacivert);font-family:Montserrat,sans-serif;font-size:20px;margin-right:4px}
+.pin.no{min-width:32px;box-sizing:border-box;text-align:center}
+
+/* Yorumlar */
+.yorum-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.yorum-bas span{font-size:15px;color:var(--gri)}
+.yorumlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.yorum{margin:0;padding:24px;background:#fff;border:1px solid var(--cizgi);border-radius:var(--yuvarlak);display:flex;flex-direction:column;gap:14px}
+.yorum p{font-size:18px;line-height:1.55}
+.yorum footer{font-size:15px;color:var(--gri);margin-top:auto}
+.yorum footer b{color:var(--lacivert)}
+.yildiz{color:#E8A900;letter-spacing:2px;font-size:18px}
+
+.genis .villa-izgara{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px}
+
+/* Tatil bileti */
+.bilet{border-radius:18px;background:#fff;box-shadow:0 24px 50px -18px rgba(12,35,68,.35),0 2px 8px rgba(12,35,68,.08)}
+.bilet-ust{background:var(--lacivert);color:#fff;padding:18px 22px;border-radius:18px 18px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bilet-ust span{font-size:13px;letter-spacing:.14em;font-weight:600;opacity:.75}
+.bilet-ust b{font-family:Montserrat,sans-serif;font-size:18px}
+.yolculuk{display:grid;grid-template-columns:1fr 104px 1fr;align-items:center;padding:22px 22px 18px}
+.yolculuk .uc{display:flex;flex-direction:column;gap:2px}
+.yolculuk .uc:last-child{text-align:right}
+.yolculuk small{font-size:13px;letter-spacing:.12em;font-weight:600;color:var(--gri)}
+.yolculuk strong{font-family:Montserrat,sans-serif;font-weight:800;font-size:34px;line-height:1;letter-spacing:-.03em}
+.yolculuk em{font-style:normal;font-size:15px;color:var(--gri)}
+.yolculuk .bos strong{font-size:22px;line-height:34px;letter-spacing:0;color:#9FB3BD}
+.ucus{position:relative;height:56px}
+.ucus:before{content:"";position:absolute;left:4px;right:4px;top:30px;border-top:3px dotted rgba(0,112,143,.6)}
+.ucus img{position:absolute;left:50%;top:-6px;width:78px;transform:translateX(-50%) rotate(8deg);filter:drop-shadow(0 3px 3px rgba(0,30,45,.3))}
+.ucus span{position:absolute;left:0;right:0;top:40px;text-align:center;font-size:13px;font-weight:600;color:var(--deniz-koyu)}
+.delik{position:relative;height:24px}
+.delik:before{content:"";position:absolute;left:22px;right:22px;top:11px;border-top:2px dashed var(--cizgi)}
+.delik i{position:absolute;top:0;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(12,35,68,.08)}
+.delik i:first-child{left:-12px}.delik i:last-child{right:-12px}
+.bilet-alt{padding:14px 22px 22px;display:flex;flex-direction:column;gap:14px}
+.kisi{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sayac{display:flex;align-items:center;gap:4px}
+.sayac button{width:40px;height:40px;border-radius:50%;border:1px solid #8AA3AF;background:#fff;font-size:20px;cursor:pointer;line-height:1}
+.sayac button:disabled{opacity:.35;cursor:default}
+.sayac output{min-width:36px;text-align:center;font-weight:600;font-size:18px}
+.dokum{display:flex;flex-direction:column;gap:6px;font-size:16px;margin:0}
+.dokum div{display:flex;justify-content:space-between;gap:12px}
+.dokum dt{color:var(--gri)}.dokum dd{margin:0}
+.toplam{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;border-top:1px solid var(--cizgi)}
+.toplam span{font-weight:600}
+.toplam b{font-family:Montserrat,sans-serif;font-size:28px;letter-spacing:-.02em}
+.bilet-not{font-size:14px;color:var(--gri);text-align:center}
+.talep-alan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.talep-alan .dugme,.talep-hata{grid-column:1/-1}
+.talep-alan label{font-size:14px;font-weight:600;color:var(--gri)}
+.talep-alan input{display:block;box-sizing:border-box;width:100%;height:46px;margin-top:4px;padding:0 14px;border:1px solid #8AA3AF;border-radius:10px;background:#fff;color:var(--lacivert);font-size:17px}
+.talep-alan input[aria-invalid=true]{border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
+.talep-hata{font-size:15px;font-weight:600;color:#B3261E}
+/* Gönderilince biletin üstüne vurulan damga */
+.damga{align-self:center;margin:10px 0 4px;padding:14px 22px;border:4px double #B3261E;border-radius:12px;color:#B3261E;font:800 22px/1.15 Montserrat,sans-serif;text-align:center;transform:rotate(-7deg);animation:vur .45s cubic-bezier(.2,.9,.3,1.2)}
+.damga small{display:block;margin-top:4px;font:600 14px/1.2 Figtree,sans-serif}
+.damga:focus{outline:none}
+@keyframes vur{from{transform:rotate(-16deg) scale(2);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.damga{animation:none}.durak-ic{transition:none !important}}
+.ipucu{font-size:16px;color:var(--gri)}
+.ipucu b{color:var(--lacivert)}
+
+/* İlk boş hafta: takvimi açmadan müsaitlik ipucu */
+.ilk-bos{align-self:flex-start;display:flex;align-items:center;gap:14px;padding:14px 22px 14px 18px;border:0;border-radius:var(--yuvarlak);background:var(--acik-mavi);color:var(--lacivert);font-size:18px;text-align:left;cursor:pointer}
+.ilk-bos:hover{background:#D3EAF1}
+.ilk-bos svg{flex:none;color:var(--deniz)}
+.ilk-bos b{font-family:Montserrat,sans-serif;font-weight:700}
+.ilk-bos u{text-underline-offset:3px;color:var(--deniz-koyu);font-weight:600}
+
+/* Takip eden çubuk: üstteki "Tarih seç" ekrandan çıkınca gelir */
+.cubuk-alt{position:fixed;left:50%;bottom:20px;z-index:30;box-sizing:border-box;width:min(760px,calc(100vw - 250px));display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 12px 12px 26px;border-radius:18px;background:var(--lacivert);color:#fff;box-shadow:0 18px 40px -10px rgba(12,35,68,.6);transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .85s cubic-bezier(.45,.05,.2,1),visibility 0s .85s}
+.cubuk-alt.acik{transform:translate(-50%,0);visibility:visible;transition:transform .85s cubic-bezier(.45,.05,.2,1)}
+.cubuk-alt div{min-width:0;line-height:1.3}
+.cubuk-alt b{display:block;font:700 19px/1.3 Montserrat,sans-serif}
+.cubuk-alt span{font-size:16px;color:#C9DCE6}
+.cubuk-alt .dugme{flex:none}
+body .wa-sabit{transition:bottom .85s cubic-bezier(.45,.05,.2,1)}
+
+/* Tarih penceresi: solda takvim, sağda bilet */
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
+dialog.secim{box-sizing:border-box;width:min(1180px,96vw);max-width:none;max-height:92vh;margin:5vh auto auto;padding:0;border:0;border-radius:22px;background:#fff;color:var(--lacivert);overflow:auto;overscroll-behavior:contain;opacity:0;transform:translateY(40px);transition:opacity .45s,transform .6s cubic-bezier(.45,.05,.2,1),overlay .6s allow-discrete,display .6s allow-discrete}
+dialog.secim[open]{opacity:1;transform:none}
+@starting-style{dialog.secim[open]{opacity:0;transform:translateY(40px)}}
+dialog.secim::backdrop{background:rgba(6,18,36,.6)}
+.secim-ust{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 32px 14px;background:#fff}
+.secim-ust h2{font-size:26px}
+.secim-ust button{flex:none;min-height:44px;padding:0 18px;border:1px solid #8AA3AF;border-radius:10px;background:#fff;color:var(--lacivert);font-weight:600;cursor:pointer}
+.secim-ic{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start;padding:8px 32px 36px}
+.takvim{position:sticky;top:84px;display:flex;flex-direction:column;gap:20px}
+.takvim .uyari{min-height:24px;color:var(--gri)}
+.takvim .uyari.hata{color:#B3261E;font-weight:600}
+
+@media (max-width:1000px){
+  .bekleyen,.gunubirlik{grid-template-columns:minmax(0,1fr)}
+  .bas-fiyat{display:none}
+  .gezi-harita{min-height:380px}
+  .genis .villa-izgara{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .secim-ic{grid-template-columns:minmax(0,1fr);gap:28px}
+  .takvim{position:static}.bilet{scroll-margin-top:84px}
+  .bilet{width:100%;max-width:460px;justify-self:center}
+}
+@media (max-width:700px){
+  .cubuk-alt{left:0;bottom:0;width:100%;border-radius:18px 18px 0 0;padding:12px 12px 12px 18px;gap:12px;transform:translateY(calc(100% + 20px))}
+  .cubuk-alt.acik{transform:none}
+  .cubuk-alt b{font-size:17px}.cubuk-alt span{font-size:14px}
+  .cubuk-alt .dugme{min-height:48px;padding:0 16px;font-size:16px}
+  body.cubuklu .wa-sabit{bottom:90px}body.cubuklu #bilgi{bottom:162px !important}
+  dialog.secim{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
+  .talep-alan{grid-template-columns:minmax(0,1fr)}
+  .secim-ust{padding:14px 16px}.secim-ust h2{font-size:21px}
+  .secim-ic{padding:4px 16px 28px}
+  .genis .villa-izgara{grid-template-columns:minmax(0,1fr)}
+  .galeri{display:flex;height:300px;margin:0 calc(-1*var(--kenar));padding:0 var(--kenar);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 var(--kenar)}
+  .galeri button:nth-child(n){display:block;flex:0 0 90%;scroll-snap-align:start}
+  .serit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .serit div{padding:0;border:0;font-size:16px}
+  .aylar{grid-template-columns:1fr}
+  .aylar .ay:nth-child(2){display:none}
+  .kurallar,.iptal{grid-template-columns:1fr}
+  .odalar{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .oda{padding:14px}
+  .serit div:nth-child(n+4){grid-column:1/-1}
+}
+
+/* Fotoğraf penceresi */
+dialog.isik{width:min(1100px,94vw);max-height:92vh;padding:0;border:0;border-radius:16px;background:#0C2344;color:#fff}
+dialog.isik::backdrop{background:rgba(6,18,36,.8)}
+.isik-ic{position:relative}
+.isik-ic img{width:100%;max-height:80vh;object-fit:contain}
+.isik-ic button{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--lacivert);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.isik-ic .geri{left:12px}.isik-ic .ileri{right:12px}
+.isik-alt{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.isik-alt button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:600;cursor:pointer}
+</style>
+<script src="ortak.js?v=21"></script>
+</head>
+<body data-sayfa="villalar">
+<div class="sayfa">
+<div id="ust"></div>
+<div class="zemin"><img class="b1" src="medya/bulut-a.webp" alt=""><img class="b2" src="medya/bulut-b.webp" alt=""><img class="b3" src="medya/bulut-c.webp" alt=""><main class="kap" id="villa"></main></div>
+<div id="alt"></div>
+</div>
+<div class="cubuk-alt" id="cubuk" role="region" aria-label="Rezervasyon"></div>
+<dialog class="secim" id="secim" aria-labelledby="secim-baslik"></dialog>
+<dialog class="isik" id="isik" aria-label="Fotoğraflar"></dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var v = KL.villa(KL.param('v')) || KL.villa('zeytin');
+  document.title = v.ad + ', ' + v.bolge + ' | Kalkan Limon Turizm & Seyahat';
+  var bolgeId = KL.bolgeler.filter(function (b) { return b.ad === v.bolge; })[0].id;
+  function svg(d, n) { return '<svg aria-hidden="true" width="' + (n || 26) + '" height="' + (n || 26) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>'; }
+  var ikon = {
+    oda: svg('M3 18V8M21 18v-5a3 3 0 0 0-3-3H9v8M3 14h18M6.5 10.5a1.5 1.5 0 1 0 0-.01'),
+    banyo: svg('M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 3.5-1.3M7 19l-1 2M17 19l1 2'),
+    kisi: svg('M12 8a3.2 3.2 0 1 0-6.4 0 3.2 3.2 0 0 0 6.400 0M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6'),
+    havuz: svg('M2 17c2 0 2-1.500 4-1.500S8 17 10 17s2-1.500 4-1.500 2 1.500 4 1.500 2-1.500 4-1.500M2 21c2 0 2-1.500 4-1.500S8 21 10 21s2-1.500 4-1.500 2 1.500 4 1.500 2-1.500 4-1.500M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 8h8M8 11h8'),
+    deniz: svg('M2 9c2.500 0 2.500-2 5-2s2.500 2 5 2 2.500-2 5-2 2.500 2 5 2M2 15c2.500 0 2.500-2 5-2s2.500 2 5 2 2.500-2 5-2 2.500 2 5 2'),
+    sol: svg('M15 18l-6-6 6-6', 18), sag: svg('M9 18l6-6-6-6', 18)
+  };
+
+  var ONE = {
+    'Isıtmalı havuzlu': ['Isıtmalı özel havuz', 'Havuz ' + v.havuz + '. Nisan ve ekim serinliğinde de yüzülebilir.'],
+    'Deniz manzaralı': ['Kesintisiz deniz manzarası', 'Teras ve havuz koya bakar; gün batımı evin önünden izlenir.'],
+    'Balayı': ['Baş başa bir tatil', 'Küçük ve sakin bir ev; komşu görmeyen bir bahçe ve iki kişilik akşam yemekleri için teras.'],
+    'Muhafazakar': ['Dışarıdan görünmeyen havuz', 'Havuz ve bahçe yüksek duvarlarla çevrili; çevreden görülmeden rahatça kullanılır.'],
+    'Kalabalık aileler': ['Herkese yetecek kadar yer', v.oda + ' yatak odası, ' + v.banyo + ' banyo ve uzun bir yemek masası; ' + v.kisi + ' kişi rahatça kalır.'],
+    'Denize yakın': ['Denize yürüyerek', 'Sahil ' + v.deniz + ' uzakta; arabaya binmeden denize inilir.']
+  };
+  var one = v.oz.map(function (o) { return ONE[o]; }).concat([[v.bolge + ' merkezine yakın', 'Merkez ' + v.merkez + ' uzakta; market, restoran ve çarşı kısa bir yol.']]);
+  var odalar = []; for (var o = 0; o < v.oda; o++) odalar.push([o ? (o + 1) + '. yatak odası' : 'Ebeveyn yatak odası', o % 2 ? 'İki tek kişilik yatak' : 'Çift kişilik yatak', o < v.banyo ? 'Kendi banyosu' : 'Ortak banyo']);
+  var donanim = ['Klima her odada', 'Hızlı Wi-Fi', 'Tam donanımlı mutfak', 'Bulaşık makinesi', 'Çamaşır makinesi', 'Barbekü', 'Kapalı otopark', 'Bebek yatağı (istek üzerine)'];
+  var yorumlar = [
+    ['Fotoğraflarda ne gördüysek o. Havuz tertemizdi, girişte her şey hazırdı. Sorduğumuz her soruya aynı gün cevap aldık.', 'A. K.', 'İstanbul, temmuz'],
+    ['Çocuklarla çok rahat ettik. Merkeze yakın ama akşamları sessiz. Seneye aynı haftayı şimdiden ayırttık.', 'S. D.', 'Ankara, ağustos'],
+    ['Rezervasyondan anahtar teslimine kadar her adım anlatıldı. Depozito çıkış günü iade edildi.', 'M. T.', 'İzmir, eylül']
+  ];
+  /* "Villa Zeytin’in", "Villa Lavanta’nın", "Villa Mavi Koy’un" */
+  var kucuk = v.ad.toLocaleLowerCase('tr'), sonUnlu = kucuk.replace(/[^aeıioöuü]/g, '').slice(-1);
+  var nin = '’' + (kucuk.slice(-1) === sonUnlu ? 'n' : '') + { a: 'ı', 'ı': 'ı', o: 'u', u: 'u', e: 'i', i: 'i', 'ö': 'ü', 'ü': 'ü' }[sonUnlu] + 'n';
+  var duraklar = KL.duraklar[v.bolge];
+  var benzer = KL.villalar.filter(function (x) { return x.id !== v.id && (x.bolge === v.bolge || x.oz.some(function (o) { return v.oz.indexOf(o) >= 0; })); });
+  KL.villalar.forEach(function (x) { if (x.id !== v.id && benzer.indexOf(x) < 0) benzer.push(x); });
+  benzer = benzer.slice(0, 3);
+  var hv = v.havalimani.split(' ');
+
+  var bosHafta = KL.ilkBos(v);
+  function aralik(a, b) { return a.getDate() + (a.getMonth() === b.getMonth() ? '' : ' ' + KL.aylar[a.getMonth()]) + '–' + b.getDate() + ' ' + KL.aylar[b.getMonth()]; }
+  document.getElementById('secim').innerHTML =
+    '<div class="secim-ust"><h2 class="bas2" id="secim-baslik">' + v.ad + ': tarih seçin</h2><button type="button" data-kapat>Kapat</button></div>' +
+    '<div class="secim-ic"><div class="takvim"><div class="takvim-ust"><p class="uyari" id="uyari" role="status"></p><div class="takvim-ok"><button type="button" id="ay-geri" aria-label="Önceki ay">' + ikon.sol + '</button><button type="button" id="ay-ileri" aria-label="Sonraki ay">' + ikon.sag + '</button></div></div>' +
+      '<div class="aylar" id="aylar"></div>' +
+      '<div class="lejant"><span><i style="background:var(--deniz)"></i>Seçtiğiniz günler</span><span><i style="background:#F3F6F7;box-shadow:inset 0 0 0 1px #D5E3E8"></i>Dolu</span></div></div>' +
+    '<aside class="bilet" id="bilet" aria-label="Rezervasyon talebi"></aside></div>';
+
+  document.getElementById('villa').innerHTML =
+    '<nav class="yol" aria-label="Sayfa yolu"><a href="./">Ana sayfa</a><span aria-hidden="true">/</span><a href="villalar.html">Villalar</a><span aria-hidden="true">/</span><a href="bolge.html?b=' + bolgeId + '">' + v.bolge + '</a><span aria-hidden="true">/</span><span aria-current="page">' + v.ad + '</span></nav>' +
+    '<div class="bas"><div><h1>' + v.ad + '</h1><p class="alt-satir">' + v.bolge + ' · ' + v.oz.join(' · ') + '</p></div>' +
+      '<div class="bas-fiyat"><div><b>' + KL.tl(v.fiyat) + ' ₺</b><span>gecelik başlangıç</span></div><button type="button" class="dugme limon" data-tarih>Tarih seç</button></div></div>' +
+    '<div class="galeri-kap"><div class="galeri">' + v.foto.slice(0, 4).map(function (f, k) { return '<button type="button" data-foto="' + k + '" aria-label="Fotoğraf ' + (k + 1) + '’i büyüt"><img src="' + f + '" alt="' + v.ad + ' fotoğrafı ' + (k + 1) + '"></button>'; }).join('') +
+      '</div><button type="button" class="tumu" data-foto="0">Tüm fotoğraflar (' + v.foto.length + ')</button></div>' +
+    '<div class="serit">' +
+      '<div>' + ikon.oda + '<span><b>' + v.oda + '</b>yatak odası</span></div>' +
+      '<div>' + ikon.banyo + '<span><b>' + v.banyo + '</b>banyo</span></div>' +
+      '<div>' + ikon.kisi + '<span><b>' + v.kisi + '</b>kişiye kadar</span></div>' +
+      '<div>' + ikon.havuz + '<span>Havuz ' + v.havuz + '</span></div>' +
+      '<div>' + ikon.deniz + '<span>Denize <b style="margin:0">' + v.deniz + '</b></span></div></div>' +
+
+    '<section class="bekleyen"><img src="' + v.foto[3] + '" alt="' + v.ad + ' fotoğrafı 4" loading="lazy">' +
+      '<div class="yazi"><h2 class="bas2">Bu villada sizi ne bekliyor</h2><p class="tanitim">' + v.tanitim + '</p>' +
+      '<ol class="one">' + one.map(function (x, k) { return '<li><i aria-hidden="true">' + (k + 1) + '</i><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></li>'; }).join('') + '</ol></div></section>' +
+
+    '<div class="icerik">' +
+      '<section class="bolum"><h2 class="bas2">Odalar</h2><div class="odalar">' + odalar.map(function (x) { return '<div class="oda">' + ikon.oda + '<b>' + x[0] + '</b><span>' + x[1] + '</span><span>' + x[2] + '</span></div>'; }).join('') + '</div>' +
+        '<ul class="donanim" aria-label="Donanım">' + donanim.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul>' +
+        (bosHafta ? '<button type="button" class="ilk-bos" data-ilk>' + svg('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', 28) + '<span>İlk boş hafta: <b>' + aralik(bosHafta[0], bosHafta[1]) + '</b><br><u>Tüm boş günlere bakın</u></span></button>' : '') + '</section>' +
+    '</div>' +
+
+    '<section class="bolum genis" aria-labelledby="gezi-baslik"><h2 class="bas2" id="gezi-baslik">' + v.ad + nin + ' çevresi</h2>' +
+      '<div class="gunubirlik"><div class="gezi-harita"><div id="gezi" role="region" aria-label="Villa ve çevredeki durakların haritası"></div><p>Yaklaşık konum. Tam adres onaydan sonra paylaşılır.</p></div>' +
+      '<ol class="duraklar" id="duraklar">' + duraklar.map(function (d, k) { return '<li class="durak' + (k ? '' : ' acik') + '"><button type="button" data-durak="' + k + '" aria-expanded="' + !k + '"><i aria-hidden="true">' + (k + 1) + '</i>' + d.ad + '<small>' + d.km + ' km</small></button>' +
+        '<div class="durak-ic"><div><img src="' + d.foto + '" alt="" loading="lazy"><p>' + d.yazi + '</p><a href="' + (d.y ? 'rehber-yazi.html#' + d.y : 'rehber.html') + '">' + (d.y ? 'Rehberde okuyun' : 'Gezi rehberine bakın') + '</a></div></div></li>'; }).join('') + '</ol></div>' +
+      '<ul class="yakinlik" aria-label="Uzaklıklar"><li><b>' + v.deniz + '</b> denize</li><li><b>' + v.merkez + '</b> ' + v.bolge + ' merkezine</li><li><b>' + hv.slice(1).join(' ') + '</b> ' + hv[0] + ' Havalimanı’na</li></ul></section>' +
+
+    '<section class="bolum genis"><div class="yorum-bas"><h2 class="bas2">Misafirler ne dedi</h2><span>Örnek yorumlardır; gerçek misafir yorumları eklenecek.</span></div><div class="yorumlar">' +
+      yorumlar.map(function (y) { return '<figure class="yorum"><div class="yildiz" aria-label="5 üzerinden 5">★★★★★</div><p>' + y[0] + '</p><footer><b>' + y[1] + '</b> · ' + y[2] + '</footer></figure>'; }).join('') + '</div></section>' +
+
+    '<section class="bolum genis"><h2 class="bas2">Kurallar ve iptal</h2><dl class="kurallar">' +
+        [['Giriş', '16.00’dan sonra'], ['Çıkış', '10.00’a kadar'], ['En kısa konaklama', '3 gece'], ['Temmuz ve ağustos', 'en az 7 gece'], ['Hasar depozitosu', '5.000 ₺, çıkışta iade'], ['Temizlik ücreti', '2.500 ₺, bir kez'], ['Evcil hayvan', 'Kabul edilmiyor'], ['Sigara', 'Yalnızca dışarıda'], ['Tek başına gençler', 'Kabul edilmiyor'], ['İzin belgesi no', 'Eklenecek']].map(function (k) { return '<div><dt>' + k[0] + '</dt><dd>' + k[1] + '</dd></div>'; }).join('') +
+        '</dl><ul class="iptal"><li><b>30 gün öncesine kadar</b><span>Ön ödemenin tamamı iade edilir.</span></li><li><b>30–15 gün arası</b><span>Ön ödemenin yarısı iade edilir.</span></li><li><b>Son 15 gün</b><span>İade yapılmaz, tarih değişikliği sorulabilir.</span></li></ul></section>' +
+
+    '<section class="bolum genis"><h2 class="bas2">Bunlara da bakabilirsiniz</h2><div class="villa-izgara">' + benzer.map(function (x) { return KL.kart(x); }).join('') + '</div></section>';
+
+  /* --- Takvim --- */
+  var bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+  var gorunen = new Date(bugun.getFullYear(), bugun.getMonth(), 1);
+  var giris = null, cikis = null, kisi = Math.min(4, v.kisi), talep = { ad: '', tel: '', hata: '', gitti: false };
+  function dolu(d) { return KL.dolu(v, d); }
+  function gecelik(d) { return KL.ayFiyat(v, d.getMonth()); }
+  function ayniGun(a, b) { return a && b && a.getTime() === b.getTime(); }
+  function arayaDoluGiriyor(a, b) { for (var d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (dolu(d)) return true; return false; }
+  /* Temmuz ve ağustosa denk gelen konaklama en az 7 gece */
+  function enAz(a, b) { for (var d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (d.getMonth() === 6 || d.getMonth() === 7) return 7; return 3; }
+  function ayCiz(ilk) {
+    var y = ilk.getFullYear(), m = ilk.getMonth(), bas = (ilk.getDay() + 6) % 7, son = new Date(y, m + 1, 0).getDate();
+    var h = '<div class="ay"><div class="ay-bas"><h3>' + KL.aylar[m] + ' ' + y + '</h3><span>gecelik <b>' + KL.tl(KL.ayFiyat(v, m)) + ' ₺</b></span></div><div class="gunler">' + ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pa'].map(function (g) { return '<span class="gb">' + g + '</span>'; }).join('');
+    for (var i = 0; i < bas; i++) h += '<span></span>';
+    for (var g = 1; g <= son; g++) {
+      var d = new Date(y, m, g), gecti = d < bugun, isDolu = !gecti && dolu(d), s = 'gun';
+      if (isDolu) s += ' dolu';
+      if (ayniGun(d, giris)) s += ' bas-gun'; if (ayniGun(d, cikis)) s += ' son-gun';
+      if (giris && cikis && d > giris && d < cikis) s += ' aralik';
+      h += '<button type="button" class="' + s + '" data-t="' + d.getTime() + '"' + (gecti || (isDolu && !(giris && !cikis && d > giris)) ? ' disabled' : '') + ' aria-label="' + g + ' ' + KL.aylar[m] + (isDolu ? ', dolu' : '') + '">' + g + '</button>';
+    }
+    return h + '</div></div>';
+  }
+  function takvimCiz() {
+    document.getElementById('aylar').innerHTML = ayCiz(gorunen) + ayCiz(new Date(gorunen.getFullYear(), gorunen.getMonth() + 1, 1));
+    document.getElementById('ay-geri').disabled = gorunen <= new Date(bugun.getFullYear(), bugun.getMonth(), 1);
+  }
+  /* Uyarılar pencerenin içinde yazılır; sayfadaki bilgi kutusu pencerenin arkasında kalır */
+  function uyar(hata) {
+    var u = document.getElementById('uyari'); u.classList.toggle('hata', !!hata);
+    u.textContent = hata || (!giris ? 'Giriş gününüzü seçin. En az 3, temmuz ve ağustosta 7 gece.' : !cikis ? 'Şimdi çıkış gününüzü seçin. En az ' + enAz(giris, new Date(giris.getTime() + 864e5)) + ' gece.' : 'Tarihi değiştirmek için yeni bir giriş günü seçin.');
+  }
+  document.getElementById('aylar').addEventListener('click', function (e) {
+    var b = e.target.closest('.gun'); if (!b || b.disabled) return;
+    var d = new Date(+b.getAttribute('data-t')), hata = '';
+    if (!giris || cikis || d <= giris) { if (dolu(d)) return; giris = d; cikis = null; }
+    else {
+      var gece = Math.round((d - giris) / 864e5);
+      if (arayaDoluGiriyor(giris, d)) { hata = 'Seçtiğiniz aralıkta dolu günler var.'; giris = dolu(d) ? null : d; cikis = null; }
+      else if (gece < enAz(giris, d)) { uyar(enAz(giris, d) === 7 ? 'Temmuz ve ağustosta en az 7 gece gerekiyor.' : 'En az 3 gece konaklama gerekiyor.'); return; }
+      else cikis = d;
+    }
+    talep.gitti = false; takvimCiz(); biletCiz(); uyar(hata);
+    var y = document.querySelector('.gun[data-t="' + d.getTime() + '"]'); if (y) y.focus({ preventScroll: true });
+    if (cikis && innerWidth <= 1000) biletEl.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  });
+  document.getElementById('ay-geri').addEventListener('click', function () { gorunen = new Date(gorunen.getFullYear(), gorunen.getMonth() - 1, 1); takvimCiz(); });
+  document.getElementById('ay-ileri').addEventListener('click', function () { gorunen = new Date(gorunen.getFullYear(), gorunen.getMonth() + 1, 1); takvimCiz(); });
+
+  /* --- Tatil bileti --- */
+  function kisaTarih(d) { return d ? String(d.getDate()).padStart(2, '0') : 'Seçin'; }
+  function ayYazi(d) { return d ? KL.aylar[d.getMonth()] + ' ' + d.getFullYear() : 'takvimden'; }
+  function hesap() {
+    if (!giris || !cikis) return null;
+    var t = 0, n = 0; for (var d = new Date(giris); d < cikis; d.setDate(d.getDate() + 1)) { t += gecelik(d); n++; }
+    return { gece: n, konak: t, temizlik: 2500, toplam: t + 2500 };
+  }
+  function biletCiz() {
+    var h = hesap();
+    document.getElementById('bilet').innerHTML =
+      '<div class="bilet-ust"><span>TATİL BİLETİ</span><b>' + v.ad + '</b></div>' +
+      '<div class="yolculuk"><div class="uc' + (giris ? '' : ' bos') + '"><small>GİRİŞ</small><strong>' + kisaTarih(giris) + '</strong><em>' + ayYazi(giris) + '</em></div>' +
+      '<div class="ucus" aria-hidden="true"><img src="medya/ucak.webp" alt=""><span>' + (h ? h.gece + ' gece' : '') + '</span></div>' +
+      '<div class="uc' + (cikis ? '' : ' bos') + '"><small>ÇIKIŞ</small><strong>' + kisaTarih(cikis) + '</strong><em>' + ayYazi(cikis) + '</em></div></div>' +
+      '<div class="delik" aria-hidden="true"><i></i><i></i></div>' +
+      '<div class="bilet-alt">' +
+        '<div class="kisi"><span style="font-weight:600">Kişi sayısı</span><div class="sayac"><button type="button" data-k="-1" aria-label="Bir kişi azalt"' + (kisi <= 1 ? ' disabled' : '') + '>−</button><output aria-live="polite">' + kisi + '</output><button type="button" data-k="1" aria-label="Bir kişi ekle"' + (kisi >= v.kisi ? ' disabled' : '') + '>+</button></div></div>' +
+        (h ? '<dl class="dokum"><div><dt>' + h.gece + ' gece konaklama</dt><dd>' + KL.tl(h.konak) + ' ₺</dd></div><div><dt>Temizlik ücreti</dt><dd>' + KL.tl(h.temizlik) + ' ₺</dd></div><div><dt>Hasar depozitosu</dt><dd>çıkışta iade</dd></div></dl>' +
+             '<div class="toplam"><span>Toplam</span><b>' + KL.tl(h.toplam) + ' ₺</b></div>'
+           : '<p class="ipucu">' + (giris ? 'Şimdi takvimden <b>çıkış gününüzü</b> seçin.' : 'Gecelik fiyat <b>' + KL.tl(v.fiyat) + ' ₺</b>’den başlıyor. Toplam tutar tarih seçince görünür.') + '</p>') +
+        (h && talep.gitti ? '<div class="damga" role="status" tabindex="-1">Talebiniz alındı<small>Örnek: panel kurulunca çalışacak</small></div><button type="button" class="dugme cizgili" data-yeni>Tarihi değiştir</button>'
+         : h ? '<form class="talep-alan" id="talep-form" novalidate><label>Adınız<input name="ad" autocomplete="name" value="' + kacis(talep.ad) + '"' + (talep.hata && !talep.ad.trim() ? ' aria-invalid="true"' : '') + '></label><label>Telefon<input name="tel" type="tel" inputmode="tel" autocomplete="tel" value="' + kacis(talep.tel) + '"' + (talep.hata && !telOlur() ? ' aria-invalid="true"' : '') + '></label>' +
+               (talep.hata ? '<p class="talep-hata" role="alert">' + talep.hata + '</p>' : '') + '<button type="submit" class="dugme limon">Talep gönder</button></form>'
+         : '') +
+        (talep.gitti && h ? '' : '<p class="bilet-not">Bu aşamada ödeme alınmaz. Müsaitlik teyit edilip size dönülür.</p>') +
+      '</div>';
+    document.getElementById('cubuk').innerHTML = h
+      ? '<div><b>' + aralik(giris, cikis) + '</b><span>' + (talep.gitti ? 'Talebiniz alındı' : h.gece + ' gece · ' + KL.tl(h.toplam) + ' ₺') + '</span></div><button type="button" class="dugme limon" data-tarih>' + (talep.gitti ? 'Bileti gör' : 'Talebi tamamla') + '</button>'
+      : '<div><b>' + v.ad + '</b><span>' + KL.tl(v.fiyat) + ' ₺ gecelik başlangıç</span></div><button type="button" class="dugme limon" data-tarih>Tarih seç</button>';
+  }
+  function kacis(x) { return x.replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function telOlur() { return talep.tel.replace(/\D/g, '').length >= 10; }
+  var biletEl = document.getElementById('bilet');
+  biletEl.addEventListener('input', function (e) { if (e.target.name) talep[e.target.name] = e.target.value; });
+  biletEl.addEventListener('submit', function (e) {
+    e.preventDefault();
+    talep.hata = !talep.ad.trim() ? 'Adınızı yazın.' : !telOlur() ? 'Telefonu alan koduyla yazın.' : '';
+    talep.gitti = !talep.hata; biletCiz();
+    var f = biletEl.querySelector(talep.gitti ? '.damga' : '[aria-invalid]'); if (f) f.focus({ preventScroll: talep.gitti });
+  });
+  biletEl.addEventListener('click', function (e) {
+    if (e.target.closest('[data-yeni]')) { talep.gitti = false; giris = cikis = null; takvimCiz(); biletCiz(); uyar(); secim.scrollTo(0, 0); return; }
+    var b = e.target.closest('[data-k]'); if (!b) return;
+    kisi = Math.max(1, Math.min(v.kisi, kisi + +b.getAttribute('data-k'))); biletCiz();
+    var y = biletEl.querySelector('[data-k="' + b.getAttribute('data-k') + '"]'); if (y && !y.disabled) y.focus();
+  });
+
+  /* --- Tarih penceresi ve takip eden çubuk --- */
+  var secim = document.getElementById('secim'), cubuk = document.getElementById('cubuk');
+  document.addEventListener('click', function (e) {
+    var ilk = e.target.closest('[data-ilk]');
+    if (!ilk && !e.target.closest('[data-tarih]')) return;
+    if (ilk && !cikis) { giris = bosHafta[0]; cikis = bosHafta[1]; gorunen = new Date(giris.getFullYear(), giris.getMonth(), 1); takvimCiz(); biletCiz(); }
+    uyar(); secim.showModal(); secim.scrollTo(0, 0);
+  });
+  secim.addEventListener('click', function (e) { if (e.target === secim || e.target.closest('[data-kapat]')) secim.close(); });
+  /* Üstteki düğme ya da sayfa sonu görünürken çubuk çekilir */
+  var gorunur = new Set(), cubukGoz = new IntersectionObserver(function (g) {
+    g.forEach(function (x) { gorunur[x.isIntersecting ? 'add' : 'delete'](x.target); });
+    cubuk.classList.toggle('acik', !gorunur.size); document.body.classList.toggle('cubuklu', !gorunur.size);
+  }, { rootMargin: '0px 0px -110px' });
+  cubukGoz.observe(document.querySelector('.bas-fiyat')); cubukGoz.observe(document.querySelector('.alt'));
+
+  /* --- Çevre haritası: ekrana yaklaşınca yüklenir --- */
+  var gezi = null, secili = 0, pinler = [], yolCizgi = null;
+  function durakGoster(oyna) {
+    if (!gezi) return;
+    var d = duraklar[secili];
+    pinler.forEach(function (p, k) { var e = p.getElement().querySelector('.pin'); e.classList.toggle('on', k === secili); p.setZIndexOffset(k === secili ? 500 : 0); });
+    if (yolCizgi) yolCizgi.remove();
+    yolCizgi = L.polyline([v.konum, d.konum], { color: '#00708F', weight: 4, dashArray: '1 10', lineCap: 'round' }).addTo(gezi);
+    gezi.flyToBounds([v.konum, d.konum], { paddingTopLeft: [70, 90], paddingBottomRight: [70, innerWidth < 700 ? 110 : 70], maxZoom: 13, duration: 1.1, animate: oyna && !matchMedia('(prefers-reduced-motion:reduce)').matches });
+  }
+  function geziKur() {
+    gezi = L.map('gezi', { scrollWheelZoom: false, zoomSnap: .25, zoomControl: false }).setView(v.konum, 10);
+    L.control.zoom({ position: 'topright', zoomInTitle: 'Yakınlaştır', zoomOutTitle: 'Uzaklaştır' }).addTo(gezi);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap' }).addTo(gezi);
+    L.marker(v.konum, { interactive: false, keyboard: false, zIndexOffset: 800, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<span class="ev-pin"><img src="medya/amblem.webp" alt="">' + v.ad + '</span>' }) }).addTo(gezi);
+    pinler = duraklar.map(function (d, k) {
+      return L.marker(d.konum, { title: d.ad, alt: d.ad, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<span class="pin no">' + (k + 1) + '</span>' }) }).addTo(gezi).on('click', function () { durakSec(k); });
+    });
+    durakGoster(false);
+  }
+  function durakSec(k) {
+    secili = k;
+    document.querySelectorAll('.durak').forEach(function (x, n) { x.classList.toggle('acik', n === k); x.querySelector('button').setAttribute('aria-expanded', n === k); });
+    durakGoster(true);
+  }
+  document.getElementById('duraklar').addEventListener('click', function (e) { var b = e.target.closest('[data-durak]'); if (b) durakSec(+b.getAttribute('data-durak')); });
+  var goz = new IntersectionObserver(function (g) { if (g[0].isIntersecting) { goz.disconnect(); KL.leaflet(geziKur); } }, { rootMargin: '600px' });
+  goz.observe(document.getElementById('gezi'));
+
+  /* --- Fotoğraf penceresi --- */
+  var isik = document.getElementById('isik'), sira = 0;
+  function isikCiz() {
+    isik.innerHTML = '<div class="isik-ic"><img src="' + v.foto[sira] + '" alt="' + v.ad + ' fotoğrafı ' + (sira + 1) + '"><button type="button" class="geri" aria-label="Önceki fotoğraf">' + ikon.sol + '</button><button type="button" class="ileri" aria-label="Sonraki fotoğraf">' + ikon.sag + '</button></div>' +
+      '<div class="isik-alt"><span>' + (sira + 1) + ' / ' + v.foto.length + '</span><button type="button" class="kapat">Kapat</button></div>';
+  }
+  document.querySelector('.galeri-kap').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-foto]'); if (!b) return; sira = +b.getAttribute('data-foto'); isikCiz(); isik.showModal();
+  });
+  isik.addEventListener('click', function (e) {
+    if (e.target === isik || e.target.closest('.kapat')) return isik.close();
+    if (e.target.closest('.geri')) { sira = (sira + v.foto.length - 1) % v.foto.length; isikCiz(); }
+    if (e.target.closest('.ileri')) { sira = (sira + 1) % v.foto.length; isikCiz(); }
+  });
+  isik.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { sira = (sira + v.foto.length - 1) % v.foto.length; isikCiz(); }
+    if (e.key === 'ArrowRight') { sira = (sira + 1) % v.foto.length; isikCiz(); }
+  });
+
+  /* Villa listesinden tarihle gelindiyse seçili açılsın */
+  (function () {
+    function t(x) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(x || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+    var g = t(KL.param('giris')), c = t(KL.param('cikis'));
+    if (g && c && c > g && g >= bugun && !arayaDoluGiriyor(g, c)) { giris = g; cikis = Math.round((c - g) / 864e5) < enAz(g, c) ? null : c; gorunen = new Date(g.getFullYear(), g.getMonth(), 1); }
+  })();
+  takvimCiz(); biletCiz();
+});
+</script>
+</body>
+</html>
