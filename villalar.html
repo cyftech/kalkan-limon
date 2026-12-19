@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="ortak.css?v=21">
 <link rel="stylesheet" href="kabuk.css?v=8">
 <link rel="stylesheet" href="villalar.css?v=5">
-<script src="ortak.js?v=27"></script>
+<script src="ortak.js?v=28"></script>
 </head>
 <body data-sayfa="villalar">
 <div class="sayfa">
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function kart(v, d) {
     var i = foto[v.id] || 0, link = baglanti(v, d);
     return '<article class="vk' + (d.dolu ? ' dolu' : '') + '" data-id="' + v.id + '">' +
-      '<div class="foto"><a href="' + link + '" aria-label="' + v.ad + ' detayları"><img src="' + v.foto[i] + '" alt="' + v.ad + ' fotoğrafı" loading="lazy"></a>' +
+      '<div class="foto"><a href="' + link + '" aria-label="' + v.ad + ' detayları"><img src="' + KL.kucuk(v.foto[i]) + '" alt="' + v.ad + ' fotoğrafı" loading="lazy"></a>' +
         '<button type="button" class="ok geri" data-f="-1" aria-label="Önceki fotoğraf"><span>' + ok.sol + '</span></button><button type="button" class="ok ileri" data-f="1" aria-label="Sonraki fotoğraf"><span>' + ok.sag + '</span></button>' +
         '<div class="noktalar" aria-hidden="true">' + v.foto.map(function (x, n) { return '<i' + (n === i ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
         (d.dolu ? '<span class="rozet">Bu tarihlerde dolu</span>' : '') + '</div>' +
@@ -86,9 +86,9 @@ document.addEventListener('DOMContentLoaded', function () {
         '<div class="fiyat">' + (d.dolu ? '<small>Başka tarihler için takvime bakın</small>' : d.yazi) + '</div></div></article>';
   }
 
-  var SERIT = '<section class="serit"><img src="medya/rehber-kanyon-plaj.webp" alt="" loading="lazy"><div><h2>Villanızdan günübirlik</h2><p>Kalkan’da kalırsanız plajlar, antik kentler ve Kaş kısa bir yol uzağınızda.</p>' +
+  var SERIT = '<section class="serit"><img src="medya/k/rehber-kanyon-plaj.webp" alt="" loading="lazy"><div><h2>Villanızdan günübirlik</h2><p>Kalkan’da kalırsanız plajlar, antik kentler ve Kaş kısa bir yol uzağınızda.</p>' +
     '<ul class="rota"><li>Kaputaş<small>7 km</small></li><li>Patara<small>15 km</small></li><li>Xanthos<small>20 km</small></li><li>Kaş<small>27 km</small></li></ul><a class="dugme koyu" href="rehber-yazi.html">Gezilecek 8 yeri gör</a></div></section>';
-  var YOL = '<a class="yol-kart" href="rehber.html"><img src="medya/rehber-sahil-yolu.webp" alt="" loading="lazy"><span><b>Dalaman’dan Kalkan’a nasıl gidilir?</b>Transfer, otobüs ve araç kiralama seçenekleri</span></a>';
+  var YOL = '<a class="yol-kart" href="rehber.html"><img src="medya/k/rehber-sahil-yolu.webp" alt="" loading="lazy"><span><b>Dalaman’dan Kalkan’a nasıl gidilir?</b>Transfer, otobüs ve araç kiralama seçenekleri</span></a>';
   var ISTEK = '<div class="istek"><img class="limon-dilim" src="medya/cark.webp" alt=""><img class="kutu-bulut" src="medya/bulut-a.webp" alt=""><div><h2>Aradığınız villayı bulamadınız mı?</h2><p>Tarihinizi ve ne aradığınızı yazın; size uygun villalar aynı gün gönderilir.</p></div>' +
     '<div class="istek-dugmeler"><a class="dugme limon" href="iletisim.html#form">Talep oluştur</a><a class="dugme cizgili" href="#whatsapp">WhatsApp’tan yazın</a></div></div>';
 
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
       while (yer.some(function (q) { return Math.abs(q[0] - p.x) < 88 && Math.abs(q[1] - p.y - dy) < 38; })) dy -= 39;   /* üst üste binen fiyatlar yukarı kayar */
       yer.push([p.x, p.y + dy]);
       var m = L.marker(x.v.konum, { title: x.v.ad, alt: x.v.ad, icon: L.divIcon({ className: '', iconSize: [0, 0], iconAnchor: [0, -dy], popupAnchor: [0, dy - 36], html: '<span class="pin' + (x.d.dolu ? ' dolu' : '') + '" data-pin="' + x.v.id + '">' + (x.d.dolu ? 'Dolu' : KL.tl(x.d.fiyat) + ' ₺') + '</span>' }) }).addTo(harita);
-      m.bindPopup('<a class="balon" href="' + baglanti(x.v, x.d) + '"><img src="' + x.v.foto[0] + '" alt=""><span><b>' + x.v.ad + '</b>' + x.v.bolge + ' · ' + x.v.oda + ' yatak odası · ' + x.v.kisi + ' kişi</span></a>', { minWidth: 230, maxWidth: 230 });
+      m.bindPopup('<a class="balon" href="' + baglanti(x.v, x.d) + '"><img src="' + KL.kucuk(x.v.foto[0]) + '" alt=""><span><b>' + x.v.ad + '</b>' + x.v.bolge + ' · ' + x.v.oda + ' yatak odası · ' + x.v.kisi + ' kişi</span></a>', { minWidth: 230, maxWidth: 230 });
       pinler.push(m);
     });
   }
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var b = e.target.closest('[data-f]'); if (!b) return;
     var k = b.closest('.vk'), v = KL.villa(k.getAttribute('data-id')), n = v.foto.length;
     var i = foto[v.id] = ((foto[v.id] || 0) + +b.getAttribute('data-f') + n) % n;
-    k.querySelector('img').src = v.foto[i];
+    k.querySelector('img').src = KL.kucuk(v.foto[i]);
     k.querySelectorAll('.noktalar i').forEach(function (x, j) { x.className = j === i ? 'on' : ''; });
   });
 

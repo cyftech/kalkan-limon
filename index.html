@@ -12,12 +12,14 @@
 <meta property="og:description" content="Kaş, Kalkan, Fethiye ve Marmaris’te elle seçilmiş kiralık villalar. Ayınızı seçin, müsait villaları görün.">
 <meta property="og:locale" content="tr_TR">
 <link rel="icon" href="medya/ikon.png">
+<link rel="preload" as="image" href="medya/acilis.webp" media="(min-width:700.02px)">
+<link rel="preload" as="image" href="medya/acilis-dikey.webp" media="(max-width:700px)">
 <link rel="apple-touch-icon" href="medya/ikon.png">
 <style>html{scroll-behavior:smooth;scroll-padding-top:90px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #bilgi{position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,20px);opacity:0;visibility:hidden;max-width:calc(100vw - 48px);box-sizing:border-box;padding:14px 22px;border-radius:12px;background:#0C2344;color:#fff;font:600 16px/1.4 Figtree,system-ui,sans-serif;box-shadow:0 12px 30px rgba(12,35,68,.35);transition:opacity .3s,transform .3s,visibility .3s}
 #bilgi.acik{opacity:1;visibility:visible;transform:translate(-50%,0)}</style>
 <script src="./support.js"></script>
-<script src="ortak.js?v=27"></script>
+<script src="ortak.js?v=28"></script>
 </head>
 <body>
 <x-dc>
@@ -340,7 +342,7 @@ html:not(.ust-tepe) .ust-ana{background:#0C2344;box-shadow:0 12px 30px -12px rgb
 <sc-for list="{{ villas }}" as="v" hint-placeholder-count="8">
 <article class="vcard" style="display: flex; flex-direction: column; gap: 12px">
 <div style="position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #DCEBEE">
-<a href="{{ v.link }}" aria-label="{{ v.ad }} detayları" style="position: absolute; inset: 0"><img src="{{ v.img }}" alt="{{ v.alt }}" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<a href="{{ v.link }}" aria-label="{{ v.ad }} detayları" style="position: absolute; inset: 0"><img loading="lazy" src="{{ v.img }}" alt="{{ v.alt }}" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
 <button type="button" class="vnav" aria-label="Önceki fotoğraf" onClick="{{ v.prev }}" style="position: absolute; left: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 32px; height: 32px; border-radius: 999px; background: #ffffff; color: #0C2344; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></span></button>
 <button type="button" class="vnav" aria-label="Sonraki fotoğraf" onClick="{{ v.next }}" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 32px; height: 32px; border-radius: 999px; background: #ffffff; color: #0C2344; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></span></button>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 6px; pointer-events: none"><sc-for list="{{ v.noktalar }}" as="n" hint-placeholder-count="4"><span style="{{ n.stil }}"></span></sc-for></div>
@@ -358,7 +360,7 @@ html:not(.ust-tepe) .ust-ana{background:#0C2344;box-shadow:0 12px 30px -12px rgb
 
 <section id="hakkimizda" class="hakkinda">
 <div class="hakkinda-foto" style="position: relative">
-<img src="medya/villa-begonvil-4.webp" alt="Taş avlulu, begonvilli bir villa bahçesi" style="position: relative; width: 100%; height: clamp(320px, 36vw, 640px); object-fit: cover; object-position: 50% 78%; border-radius: 0 18px 0 0; display: block; background: #DCEBEE">
+<img loading="lazy" src="medya/villa-begonvil-4.webp" srcset="medya/k/villa-begonvil-4.webp 800w, medya/villa-begonvil-4.webp 1500w" sizes="60vw" alt="Taş avlulu, begonvilli bir villa bahçesi" style="position: relative; width: 100%; height: clamp(320px, 36vw, 640px); object-fit: cover; object-position: 50% 78%; border-radius: 0 18px 0 0; display: block; background: #DCEBEE">
 <span style="position: absolute; right: 16px; top: 16px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #0C2344; font-size: 15px; font-weight: 600">Ofis fotoğrafı eklenecek</span><div class="foto-bulut" aria-hidden="true"></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px">
@@ -380,10 +382,10 @@ html:not(.ust-tepe) .ust-ana{background:#0C2344;box-shadow:0 12px 30px -12px rgb
 
 <section class="aralik bolgeler" aria-labelledby="bolgeler">
 <div class="bolge-serit">
-<a href="villalar.html?bolge=kalkan" class="bolge bolge-kalkan"><img src="medya/bolge-kalkan.webp" alt="Kalkan bölgesinden bir manzara" loading="lazy"><span>Kalkan</span></a>
-<a href="villalar.html?bolge=kas" class="bolge bolge-kas"><img src="medya/bolge-kas.webp" alt="Kaş bölgesinden bir manzara" loading="lazy"><span>Kaş</span></a>
-<a href="villalar.html?bolge=fethiye" class="bolge bolge-fethiye"><img src="medya/bolge-fethiye.webp" alt="Fethiye bölgesinden bir manzara" loading="lazy"><span>Fethiye</span></a>
-<a href="villalar.html?bolge=marmaris" class="bolge bolge-marmaris"><img src="medya/bolge-marmaris.webp" alt="Marmaris bölgesinden bir manzara" loading="lazy"><span>Marmaris</span></a>
+<a href="villalar.html?bolge=kalkan" class="bolge bolge-kalkan"><img src="medya/bolge-kalkan.webp" srcset="medya/k/bolge-kalkan.webp 800w, medya/bolge-kalkan.webp 1500w" sizes="(max-width:700px) 50vw, 60vw" alt="Kalkan bölgesinden bir manzara" loading="lazy"><span>Kalkan</span></a>
+<a href="villalar.html?bolge=kas" class="bolge bolge-kas"><img src="medya/bolge-kas.webp" srcset="medya/k/bolge-kas.webp 800w, medya/bolge-kas.webp 1500w" sizes="(max-width:700px) 50vw, 60vw" alt="Kaş bölgesinden bir manzara" loading="lazy"><span>Kaş</span></a>
+<a href="villalar.html?bolge=fethiye" class="bolge bolge-fethiye"><img src="medya/bolge-fethiye.webp" srcset="medya/k/bolge-fethiye.webp 800w, medya/bolge-fethiye.webp 1500w" sizes="(max-width:700px) 50vw, 60vw" alt="Fethiye bölgesinden bir manzara" loading="lazy"><span>Fethiye</span></a>
+<a href="villalar.html?bolge=marmaris" class="bolge bolge-marmaris"><img src="medya/bolge-marmaris.webp" srcset="medya/k/bolge-marmaris.webp 800w, medya/bolge-marmaris.webp 1500w" sizes="(max-width:700px) 50vw, 60vw" alt="Marmaris bölgesinden bir manzara" loading="lazy"><span>Marmaris</span></a>
 </div>
 <img class="kenar ust" src="medya/bulut-kenar.webp" alt="" aria-hidden="true"><img class="kenar dip" src="medya/bulut-kenar.webp" alt="" aria-hidden="true">
 </section>
@@ -399,18 +401,18 @@ html:not(.ust-tepe) .ust-ana{background:#0C2344;box-shadow:0 12px 30px -12px rgb
 </div>
 <div class="rehber-izgara">
 <a href="rehber.html?b=kalkan&amp;yer=Kaputa%C5%9F%20Plaj%C4%B1" class="rkart" style="display: flex; flex-direction: column; gap: 10px">
-<div class="rfoto" style="aspect-ratio: 16 / 10"><img src="medya/rehber-kanyon-plaj.webp" alt="" loading="lazy"></div>
+<div class="rfoto" style="aspect-ratio: 16 / 10"><img src="medya/k/rehber-kanyon-plaj.webp" alt="" loading="lazy"></div>
 <span class="rmeta" style="margin-top: 6px">Kalkan’a 7 km</span>
 <h3 style="font-weight: 700; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.01em">Kaputaş Plajı</h3>
 <span style="font-size: 17px; line-height: 1.5; color: #4A6172">Kanyonun denize açıldığı yerde, merdivenle inilen küçük turkuaz bir plaj.</span>
 </a>
 <div class="rehber-yan">
 <a href="rehber.html?b=kas&amp;yer=Kekova" class="rkart rkucuk">
-<div class="rfoto"><img src="medya/durak-kekova.webp" alt="" loading="lazy"></div>
+<div class="rfoto"><img src="medya/k/durak-kekova.webp" alt="" loading="lazy"></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><span class="rmeta">Kaş’a 33 km</span><h3 style="font-weight: 700; font-size: 20px; line-height: 1.25">Kekova</h3><span style="font-size: 16px; line-height: 1.5; color: #4A6172">Üçağız’dan tekneyle batık kente ve suyun içindeki lahitlere gidilir.</span></div>
 </a>
 <a href="rehber.html?b=fethiye&amp;yer=Kayak%C3%B6y" class="rkart rkucuk">
-<div class="rfoto"><img src="medya/durak-kayakoy.webp" alt="" loading="lazy"></div>
+<div class="rfoto"><img src="medya/k/durak-kayakoy.webp" alt="" loading="lazy"></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><span class="rmeta">Fethiye’ye 8 km</span><h3 style="font-weight: 700; font-size: 20px; line-height: 1.25">Kayaköy</h3><span style="font-size: 16px; line-height: 1.5; color: #4A6172">Yamaca dizilmiş, terk edilmiş taş evler. İkindi serinliğinde gezilir.</span></div>
 </a>
 </div>
@@ -508,7 +510,7 @@ var self = this, f = (this.state.foto || {})[v.ad] || 0, n = v.foto.length;
 var git = function (d) { var o = Object.assign({}, self.state.foto); o[v.ad] = ((o[v.ad] || 0) + d + n) % n; self.setState({ foto: o }); };
 return { link: 'villa.html?v=' + v.foto[0].split('villa-')[1].replace(/-1\.webp$/, ''), ad: v.ad, yer: v.bolge + ', ' + v.oda + ' yatak odası, ' + v.kisi + ' kişi', oz: v.oz.join(', '),
 fiyatYazi: this.tl(ay == null ? v.fiyat : this.ayFiyat(v, ay)), fiyatNot: ay == null ? 'gecelik başlangıç' : 'gecelik, ' + this.aylar()[ay].toLowerCase(),
-img: v.foto[f], alt: v.ad + ' fotoğrafı ' + (f + 1), prev: function () { git(-1); }, next: function () { git(1); },
+img: KL.kucuk(v.foto[f]), alt: v.ad + ' fotoğrafı ' + (f + 1), prev: function () { git(-1); }, next: function () { git(1); },
 noktalar: v.foto.map(function (x, k) { return { stil: 'display:block;width:7px;height:7px;border-radius:999px;background:' + (k === f ? '#ffffff' : 'rgba(255,255,255,0.55)') }; }) };
 }
 iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -637,7 +639,7 @@ ayOzet: ucuz < Infinity ? 'Bir haftalık konaklama ' + this.tl(ucuz) + ' ₺ ile
 haftalar: H.map(function (h, n) { var b = h.villa.length; return { ad: h.ad, on: n === secili, yok: !b, bos: b ? b + ' villa boş' : 'Dolu', fiyat: b ? self.tl(h.villa[0].t) + ' ₺’den' : '', sec: function () { self.setState({ hafta: n }, function () { var el = (self.yumusak || [])[2]; if (el && el.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{ opacity: 0.35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,.8,.3,1)' }); }); } }; }),
 ayDugme: hf ? hf.uzun + ': ' + hf.villa.length + ' villayı gör' : 'Tüm villaları gör',
 ayLink: 'villalar.html' + (hf ? '?giris=' + hf.giris + '&cikis=' + hf.cikis : ''),
-ayVillalar: hf ? hf.villa.slice(0, 3).map(function (x) { return { link: 'villa.html?v=' + x.v.id + '&giris=' + hf.giris + '&cikis=' + hf.cikis, ad: x.v.ad, yer: x.v.bolge + ', ' + x.v.kisi + ' kişi', img: x.v.foto[0], fiyat: self.tl(x.t) }; }) : [],
+ayVillalar: hf ? hf.villa.slice(0, 3).map(function (x) { return { link: 'villa.html?v=' + x.v.id + '&giris=' + hf.giris + '&cikis=' + hf.cikis, ad: x.v.ad, yer: x.v.bolge + ', ' + x.v.kisi + ' kişi', img: KL.kucuk(x.v.foto[0]), fiyat: self.tl(x.t) }; }) : [],
 secenekler: ['Muhafazakar', 'Balayı', 'Deniz manzaralı', 'Isıtmalı havuzlu', 'Kalabalık aileler', 'Denize yakın'].map(function (t) {
 var on = s.tip === t;
 return { ad: t, on: on, sec: function () { self.setState({ tip: on ? '' : t }); }, stil: 'min-height:46px;padding:0 18px;border-radius:10px;cursor:pointer;font-weight:500;font-size:16px;border:1px solid ' + (on ? '#00708F' : '#8AA3AF') + ';background:' + (on ? '#00708F' : '#ffffff') + ';color:' + (on ? '#ffffff' : '#0C2344') };
@@ -702,7 +704,7 @@ villas: V.filter(function (v) { return !s.tip || v.oz.indexOf(s.tip) >= 0; }).ma
   function ciz2() {
     var l = liste(), x = l[s.sira];
     if (!x) { el(2).innerHTML = '<div class="a4"><b>Bu tarihlerde boş villa kalmamış</b><p>Tarihi ya da kişi sayısını değiştirin. Dilerseniz talep bırakın, size uygun villalar gönderilsin.</p><div style="grid-template-columns:1fr"><a class="adugme" href="iletisim.html#form">Talep bırak</a></div></div>'; return; }
-    el(2).innerHTML = '<div class="a2-foto"><img src="' + x.v.foto[0] + '" alt="' + x.v.ad + '">' +
+    el(2).innerHTML = '<div class="a2-foto"><img src="' + KL.kucuk(x.v.foto[0]) + '" alt="' + x.v.ad + '">' +
       (l.length > 1 ? '<button type="button" class="a2-ok g" data-git="-1" aria-label="Önceki villa">' + ok('M15 18l-6-6 6-6') + '</button><button type="button" class="a2-ok i" data-git="1" aria-label="Sonraki villa">' + ok('M9 18l6-6-6-6') + '</button>' : '') +
       '<span class="a2-sayi" aria-live="polite">' + (s.sira + 1) + ' / ' + l.length + ' boş villa</span></div>' +
       '<div class="a2-alt"><div class="a2-satir"><span><b>' + x.v.ad + '</b><small>' + x.v.bolge + ', ' + x.v.kisi + ' kişilik</small></span><span><b>' + KL.tl(x.t) + ' ₺</b><small>' + gece() + ' gece</small></span></div>' +

@@ -55,7 +55,7 @@
   /* Kartpostal görünümlü yazı kartı */
   KL.posta = function (r) {
     var d = r.bolge === 'Tüm bölgeler' ? 'LİMON' : r.bolge.toLocaleUpperCase('tr');
-    return '<a class="posta" href="rehber-yazi.html?y=' + r.id + '"><img src="' + r.foto + '" alt="" loading="lazy"><div class="arka"><h3>' + r.baslik + '</h3><p>' + r.ozet + '</p><small>' + r.tur + ', ' + r.sure + ' okuma</small>' +
+    return '<a class="posta" href="rehber-yazi.html?y=' + r.id + '"><img src="' + KL.kucuk(r.foto) + '" alt="" loading="lazy"><div class="arka"><h3>' + r.baslik + '</h3><p>' + r.ozet + '</p><small>' + r.tur + ', ' + r.sure + ' okuma</small>' +
       '<div class="kp-pul" aria-hidden="true"><img src="medya/amblem.webp" alt=""><span class="kp-damga' + (d.length > 6 ? ' uzun' : '') + '">' + d + '</span></div></div></a>';
   };
   /* Bölgeye göre sıralı yazılar: önce bölgenin, sonra genel, sonra diğerleri */

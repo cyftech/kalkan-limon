@@ -99,6 +99,10 @@
       '<nav aria-label="Sosyal medya ve yasal"><a href="#sosyal">Instagram</a><a href="#sosyal">Facebook</a><a href="#yakinda">Gizlilik ve KVKK</a></nav></div></div></footer>';
   };
 
+  /* Fotoğraflar iki boy: medya/x.webp (1500) ve kartlar için medya/k/x.webp (800) */
+  KL.kucuk = function (f) { return f.replace('medya/', 'medya/k/'); };
+  KL.kaynak = function (f, boy) { return ' src="' + f + '" srcset="' + KL.kucuk(f) + ' 800w, ' + f + ' 1500w" sizes="' + boy + '"'; };
+
   /* Temmuz ve ağustosa denk gelen konaklama en az 7 gece */
   KL.enAz = function (a, b) { for (var d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (d.getMonth() === 6 || d.getMonth() === 7) return 7; return 3; };
   /* Ziyaretçinin seçtiği geçerli tarih aralığı (yoksa null) */
@@ -113,7 +117,7 @@
   KL.kart = function (v, ay) {   /* tarih seçiliyse kart toplam fiyatı gösterir */
     var s = ay == null && KL.secim(), x = s && KL.musait(s.giris, s.cikis, 1).filter(function (y) { return y.v.id === v.id; })[0];
     var f = ay == null ? v.fiyat : KL.ayFiyat(v, ay);
-    return '<a class="vkart" href="villa.html?v=' + v.id + '"><div class="foto"><img src="' + v.foto[0] + '" alt="' + v.ad + '" loading="lazy"></div>' +
+    return '<a class="vkart" href="villa.html?v=' + v.id + '"><div class="foto"><img src="' + KL.kucuk(v.foto[0]) + '" alt="' + v.ad + '" loading="lazy"></div>' +
       '<div><h3>' + v.ad + '</h3><div class="yer">' + v.bolge + ' · ' + v.oda + ' yatak odası · ' + v.kisi + ' kişi</div><div class="oz">' + v.oz.map(function (o) { return '<span>' + o + '</span>'; }).join('') + '</div>' +
       '<div class="fiyat">' + KL.tl(x ? x.t : f) + ' ₺ <small>' + (x ? s.gece + ' gece toplam' : s ? 'gecelik başlangıç, seçtiğiniz tarihte dolu' : ay == null ? 'gecelik başlangıç' : 'gecelik, ' + KL.aylar[ay].toLowerCase()) + '</small></div></div></a>';
   };

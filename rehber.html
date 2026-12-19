@@ -96,9 +96,9 @@ main.kap{padding-bottom:clamp(56px,6vw,88px)}
 }
 @media (prefers-reduced-motion:reduce){.secici button,.takip,.takip.gor{transition:none}#icerik.gel,.secici em{animation:none !important}}
 </style>
-<script src="ortak.js?v=27"></script>
+<script src="ortak.js?v=28"></script>
 <script src="rehber-veri.js?v=3"></script>
-<script src="rehber-yazilar.js?v=1"></script>
+<script src="rehber-yazilar.js?v=2"></script>
 </head>
 <body data-sayfa="rehber">
 <div class="sayfa">
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<section class="bolum" aria-labelledby="p-b"><div class="bolum-ust"><div><h2 class="bas2" id="p-b">' + b.ad + x.ek + ' gün gün</h2><p class="alt-yazi">Güne basın, yolu haritada görün. Üç gün kalıyorsanız ilk üçü yeter.</p></div>' +
         '<a href="https://wa.me/?text=' + encodeURIComponent(mesaj) + '" target="_blank" rel="noopener">Planı WhatsApp’tan gönderin</a></div>' +
         KL.geziKutu('plan', gunler, 'Kilometreler gidiş dönüş, yaklaşık.', function (d) {
-          return '<div class="not"><img src="' + d.foto + '" alt="" loading="lazy">' + d.dur.map(function (y) { return '<p>' + (d.dur.length > 1 ? '<b>' + y.ad + ':</b> ' : '') + y.yazi + '</p>'; }).join('') + '<dl><div><dt>Sabah</dt><dd>' + d.g.s + '</dd></div><div><dt>Gündüz</dt><dd>' + d.g.o + '</dd></div><div><dt>Akşam</dt><dd>' + d.g.a + '</dd></div>' +
+          return '<div class="not"><img src="' + KL.kucuk(d.foto) + '" alt="" loading="lazy">' + d.dur.map(function (y) { return '<p>' + (d.dur.length > 1 ? '<b>' + y.ad + ':</b> ' : '') + y.yazi + '</p>'; }).join('') + '<dl><div><dt>Sabah</dt><dd>' + d.g.s + '</dd></div><div><dt>Gündüz</dt><dd>' + d.g.o + '</dd></div><div><dt>Akşam</dt><dd>' + d.g.a + '</dd></div>' +
             (d.ipucu ? '<div><dt>İpucu</dt><dd>' + d.ipucu + '</dd></div>' : '') + '</dl>' + '</div>';
         }) +
         '<dl class="bil">' + x.bil.map(function (s) { return '<div><dt>' + s[0] + '</dt><dd>' + s[1] + '</dd></div>'; }).join('') + '</dl></section>' +
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!ilk) { var i = el('icerik'); i.classList.remove('gel'); void i.offsetWidth; i.classList.add('gel'); }
   }
 
-  el('secici').innerHTML = KL.bolgeler.map(function (d) { return '<button type="button" data-bolge="' + d.id + '"><img src="' + d.foto + '" alt=""><span><b>' + d.ad + '</b><em>' + KL.gezi_rehberi[d.id].giris + '</em></span></button>'; }).join('');
+  el('secici').innerHTML = KL.bolgeler.map(function (d) { return '<button type="button" data-bolge="' + d.id + '"><img' + KL.kaynak(d.foto, '(max-width:700px) 60vw, 50vw') + ' alt=""><span><b>' + d.ad + '</b><em>' + KL.gezi_rehberi[d.id].giris + '</em></span></button>'; }).join('');
   el('takip').innerHTML = KL.bolgeler.map(function (d) { return '<button type="button" data-bolge="' + d.id + '">' + d.ad + '</button>'; }).join('');
   b = KL.bolge(KL.param('b')) || KL.bolge('kalkan');
   ciz(true);

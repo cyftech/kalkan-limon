@@ -224,7 +224,7 @@ dialog.isik::backdrop{background:rgba(6,18,36,.8)}
 .isik-alt{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
 .isik-alt button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:600;cursor:pointer}
 </style>
-<script src="ortak.js?v=27"></script>
+<script src="ortak.js?v=28"></script>
 </head>
 <body data-sayfa="villalar">
 <div class="sayfa">
@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<nav class="yol" aria-label="Sayfa yolu"><a href="./">Ana sayfa</a><span aria-hidden="true">/</span><a href="villalar.html">Villalar</a><span aria-hidden="true">/</span><a href="villalar.html?bolge=' + bolgeId + '">' + v.bolge + '</a><span aria-hidden="true">/</span><span aria-current="page">' + v.ad + '</span></nav>' +
     '<div class="bas"><div><h1>' + v.ad + '</h1><p class="alt-satir">' + v.bolge + ' · ' + v.oz.join(' · ') + '</p></div>' +
       '<div class="bas-fiyat"><div><b>' + KL.tl(v.fiyat) + ' ₺</b><span>gecelik başlangıç</span></div><button type="button" class="dugme limon" data-tarih>Tarih seç</button></div></div>' +
-    '<div class="galeri-kap"><div class="galeri">' + v.foto.slice(0, 4).map(function (f, k) { return '<button type="button" data-foto="' + k + '" aria-label="Fotoğraf ' + (k + 1) + '’i büyüt"><img src="' + f + '" alt="' + v.ad + ' fotoğrafı ' + (k + 1) + '"></button>'; }).join('') +
+    '<div class="galeri-kap"><div class="galeri">' + v.foto.slice(0, 4).map(function (f, k) { return '<button type="button" data-foto="' + k + '" aria-label="Fotoğraf ' + (k + 1) + '’i büyüt"><img' + KL.kaynak(f, k ? '(max-width:700px) 60vw, 30vw' : '60vw') + ' alt="' + v.ad + ' fotoğrafı ' + (k + 1) + '"' + (k ? '' : ' fetchpriority="high"') + '></button>'; }).join('') +
       '</div><button type="button" class="tumu" data-foto="0">Tüm fotoğraflar (' + v.foto.length + ')</button></div>' +
     '<div class="serit">' +
       '<div>' + ikon.oda + '<span><b>' + v.oda + '</b>yatak odası</span></div>' +
@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div>' + ikon.havuz + '<span>Havuz ' + v.havuz + '</span></div>' +
       '<div>' + ikon.deniz + '<span>Denize <b style="margin:0">' + v.deniz + '</b></span></div></div>' +
 
-    '<section class="bekleyen"><img src="' + v.foto[3] + '" alt="' + v.ad + ' fotoğrafı 4" loading="lazy">' +
+    '<section class="bekleyen"><img' + KL.kaynak(v.foto[3], '(max-width:700px) 60vw, 50vw') + ' alt="' + v.ad + ' fotoğrafı 4" loading="lazy">' +
       '<div class="yazi"><h2 class="bas2">Bu villada sizi ne bekliyor</h2><p class="tanitim">' + v.tanitim + '</p>' +
       '<ol class="one">' + one.map(function (x, k) { return '<li><i aria-hidden="true">' + (k + 1) + '</i><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></li>'; }).join('') + '</ol></div></section>' +
 
@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     '<section class="bolum genis" aria-labelledby="gezi-baslik"><h2 class="bas2" id="gezi-baslik">' + v.ad + nin + ' çevresi</h2>' +
       KL.geziKutu('cevre', duraklar, 'Yaklaşık konum. Tam adres onaydan sonra paylaşılır.', function (d) {
-        return '<img src="' + d.foto + '" alt="" loading="lazy"><p>' + d.yazi + '</p><a href="rehber.html?b=' + bolgeId + '&yer=' + encodeURIComponent(d.ad) + '">Gezi planında görün</a>';
+        return '<img src="' + KL.kucuk(d.foto) + '" alt="" loading="lazy"><p>' + d.yazi + '</p><a href="rehber.html?b=' + bolgeId + '&yer=' + encodeURIComponent(d.ad) + '">Gezi planında görün</a>';
       }) +
       '<ul class="yakinlik" aria-label="Uzaklıklar"><li><b>' + v.deniz + '</b> denize</li><li><b>' + v.merkez + '</b> ' + v.bolge + ' merkezine</li><li><b>' + hv.slice(1).join(' ') + '</b> ' + hv[0] + ' Havalimanı’na</li></ul></section>' +
 

@@ -62,8 +62,8 @@
 }
 @media (prefers-reduced-motion:reduce){.liste,.liste img{transition:none}}
 </style>
-<script src="ortak.js?v=27"></script>
-<script src="rehber-yazilar.js?v=1"></script>
+<script src="ortak.js?v=28"></script>
+<script src="rehber-yazilar.js?v=2"></script>
 </head>
 <body data-sayfa="rehber">
 <div class="sayfa">
@@ -87,10 +87,10 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('yazi').innerHTML =
     '<nav class="yol" aria-label="Sayfa yolu"><a href="./">Ana sayfa</a><span aria-hidden="true">/</span><a href="rehber.html' + (b ? '?b=' + b.id : '') + '">Rehber</a><span aria-hidden="true">/</span><span aria-current="page">' + r.tur + '</span></nav>' +
     '<article><header class="bas"><h1>' + r.baslik + '</h1><p>' + r.giris + '</p><small>' + r.sure + ' okuma, Aralık 2026’da güncellendi</small></header>' +
-    '<img class="kapak" src="' + r.foto + '" alt="">' +
+    '<img class="kapak"' + KL.kaynak(r.foto, '(max-width:700px) 60vw, (max-width:1440px) 100vw, 1330px') + ' fetchpriority="high" alt="">' +
     '<div class="duzen"><div class="rota">' + r.bolum.map(function (p, i) {
       return '<section class="parca" id="' + p.id + '" aria-labelledby="b-' + p.id + '"><span class="no" aria-hidden="true">' + (i + 1) + '</span><h2 id="b-' + p.id + '">' + p.ad + '</h2><span class="nerede">' + p.not + '</span>' +
-        (p.foto && p.foto !== r.foto ? '<img src="' + p.foto + '" alt="" loading="lazy">' : '') + p.p.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '<p class="ipucu"><b>İpucu:</b> ' + p.ipucu + '</p></section>';
+        (p.foto && p.foto !== r.foto ? '<img' + KL.kaynak(p.foto, '(max-width:700px) 60vw, 700px') + ' alt="" loading="lazy">' : '') + p.p.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '<p class="ipucu"><b>İpucu:</b> ' + p.ipucu + '</p></section>';
     }).join('') +
     '<div class="varis"><span>' + (b ? 'Bu yerleri güne bölmek için <a href="rehber.html?b=' + b.id + '">' + b.ad + ' gezi planına bakın</a>.' : 'Hazırsanız <a href="villalar.html?ozellik=Muhafazakar">muhafazakâr villalara bakın</a>.') + '</span></div></div>' +
     '<nav class="liste" aria-labelledby="l-b"><h2 id="l-b">Bu yazıda</h2><ol><img src="medya/ucak.webp" alt="" id="ucak">' + r.bolum.map(function (p) { return '<li><a href="#' + p.id + '">' + p.ad + '</a></li>'; }).join('') + '</ol></nav></div></article>' +
