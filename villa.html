@@ -9,7 +9,7 @@
 <link rel="icon" href="medya/ikon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
 <link rel="stylesheet" href="ortak.css?v=21">
-<link rel="stylesheet" href="kabuk.css?v=6">
+<link rel="stylesheet" href="kabuk.css?v=7">
 <style>
 /* Üst: ad, fiyat, galeri */
 .bas{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding:10px 0 22px}
@@ -224,7 +224,7 @@ dialog.isik::backdrop{background:rgba(6,18,36,.8)}
 .isik-alt{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
 .isik-alt button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:600;cursor:pointer}
 </style>
-<script src="ortak.js?v=23"></script>
+<script src="ortak.js?v=26"></script>
 </head>
 <body data-sayfa="villalar">
 <div class="sayfa">
@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     '<section class="bolum genis" aria-labelledby="gezi-baslik"><h2 class="bas2" id="gezi-baslik">' + v.ad + nin + ' çevresi</h2>' +
       KL.geziKutu('cevre', duraklar, 'Yaklaşık konum. Tam adres onaydan sonra paylaşılır.', function (d) {
-        return '<img src="' + d.foto + '" alt="" loading="lazy"><p>' + d.yazi + '</p><a href="' + (d.y ? 'rehber-yazi.html#' + d.y : 'rehber.html') + '">' + (d.y ? 'Rehberde okuyun' : 'Gezi rehberine bakın') + '</a>';
+        return '<img src="' + d.foto + '" alt="" loading="lazy"><p>' + d.yazi + '</p><a href="rehber.html?b=' + bolgeId + '&yer=' + encodeURIComponent(d.ad) + '">Gezi planında görün</a>';
       }) +
       '<ul class="yakinlik" aria-label="Uzaklıklar"><li><b>' + v.deniz + '</b> denize</li><li><b>' + v.merkez + '</b> ' + v.bolge + ' merkezine</li><li><b>' + hv.slice(1).join(' ') + '</b> ' + hv[0] + ' Havalimanı’na</li></ul></section>' +
 

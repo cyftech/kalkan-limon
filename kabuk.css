@@ -102,3 +102,4 @@
 .pin.no{min-width:32px;box-sizing:border-box;text-align:center}
 @media (max-width:1000px){.gunubirlik{grid-template-columns:minmax(0,1fr)}.gezi-harita{min-height:380px}}
 @media (prefers-reduced-motion:reduce){.durak-ic{transition:none !important}}
+.leaflet-tooltip.yer-adi{padding:4px 9px;color:var(--lacivert);font:600 14px/1.2 Figtree,sans-serif}
