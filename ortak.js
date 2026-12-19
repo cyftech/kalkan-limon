@@ -83,12 +83,19 @@
       '<span class="dil" role="group" aria-label="Dil">' + ['tr', 'en', 'ru'].map(function (d) { return '<a href="#dil-' + d + '" lang="' + d + '" aria-label="' + dilYazi[d] + '"' + (d === 'tr' ? ' aria-current="true"' : '') + '>' + d.toUpperCase() + '</a>'; }).join('') + '</span>' +
       '</nav></div></header>';
   };
+  /* Kartpostal hangi sayfadan gidiyorsa oradan selam söyler */
+  function selam() {
+    var v = /\/villa(\.html)?$/.test(location.pathname) && (KL.villa(KL.param('v')) || KL.villa('zeytin')), b = /\/bolge(\.html)?$/.test(location.pathname) && KL.bolge(KL.param('b'));
+    var ad = v ? v.ad : b ? b.ad : 'Kalkan', yer = v ? v.bolge : ad, unlu = ad.toLocaleLowerCase('tr').replace(/[^aeıioöuü]/g, '').slice(-1);
+    return { yazi: ad + '’' + (/[fstkçşhp]$/.test(ad) ? 't' : 'd') + ('aıou'.indexOf(unlu) >= 0 ? 'an' : 'en') + ' selamlar', damga: yer.toLocaleUpperCase('tr') };
+  }
   KL.alt = function (kiyisiz) {   /* ana sayfanın kendi kumsalı var, orada kıyı çizilmez */
+    var s = selam();
     function sutun(ad, l) { return '<div class="alt-sutun"><b>' + ad + '</b>' + l.map(function (x) { return '<a href="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</div>'; }
     function oz(o, ad) { return ['villalar.html?ozellik=' + encodeURIComponent(o), ad]; }
     return (kiyisiz ? '' : '<div class="kiyi" aria-hidden="true"></div>') + '<footer class="alt"><div class="alt-ic">' +
-      '<div class="kartpostal"><div class="kp-sol"><strong>Kalkan’dan selamlar</strong><p>Havuz hazır, deniz yakın. Tarihinizi yazın, size uygun villalar önerilsin.</p><a href="./#talep">Talep oluştur</a></div>' +
-      '<div class="kp-sag"><div class="kp-pul" aria-hidden="true"><img src="medya/amblem.webp" alt=""><span class="kp-damga">KALKAN</span></div>' +
+      '<div class="kartpostal"><div class="kp-sol"><strong>' + s.yazi + '</strong><p>Havuz hazır, deniz yakın. Tarihinizi yazın, size uygun villalar önerilsin.</p><a href="iletisim.html#form">Talep oluştur</a></div>' +
+      '<div class="kp-sag"><div class="kp-pul" aria-hidden="true"><img src="medya/amblem.webp" alt=""><span class="kp-damga' + (s.damga.length > 6 ? ' uzun' : '') + '">' + s.damga + '</span></div>' +
       '<dl><div><dt>Telefon</dt><dd>Eklenecek</dd></div><div><dt>E-posta</dt><dd>Eklenecek</dd></div><div><dt>Ofis</dt><dd>Kalkan, Kaş / Antalya</dd></div></dl></div></div>' +
       '<div class="alt-sutunlar">' +
       sutun('Bölgeler', KL.bolgeler.map(function (b) { return ['bolge.html?b=' + b.id, b.ad + ' villaları']; }).concat([['villalar.html', 'Tüm villalar']])) +
@@ -108,7 +115,14 @@
       '<div class="fiyat">' + KL.tl(f) + ' ₺ <small>' + (ay == null ? 'gecelik başlangıç' : 'gecelik, ' + KL.aylar[ay].toLowerCase()) + '</small></div></div></a>';
   };
 
-  KL.param = function (ad) { return new URLSearchParams(location.search).get(ad); };
+  /* Seçilen tarih ve kişi sayısı sekme açık kaldıkça sayfadan sayfaya taşınır; adresteki değer her zaman önce gelir */
+  var SECIM = ['giris', 'cikis', 'kisi'];
+  KL.hatirla = function (giris, cikis, kisi) { try { sessionStorage.setItem('kl-secim', JSON.stringify({ giris: giris || null, cikis: cikis || null, kisi: kisi || null })); } catch (e) {} };
+  KL.param = function (ad) {
+    var q = new URLSearchParams(location.search);
+    if (SECIM.indexOf(ad) < 0 || SECIM.some(function (x) { return q.has(x); })) return q.get(ad);
+    try { return (JSON.parse(sessionStorage.getItem('kl-secim')) || {})[ad] || null; } catch (e) { return null; }
+  };
 
   /* Harita kütüphanesi ancak gerekince yüklenir */
   KL.leaflet = function (hazir, hata) {

@@ -9,7 +9,7 @@
 <link rel="icon" href="medya/ikon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
 <link rel="stylesheet" href="ortak.css?v=21">
-<link rel="stylesheet" href="kabuk.css?v=4">
+<link rel="stylesheet" href="kabuk.css?v=5">
 <style>
 /* Üst: ad, fiyat, galeri */
 .bas{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding:10px 0 22px}
@@ -248,7 +248,7 @@ dialog.isik::backdrop{background:rgba(6,18,36,.8)}
 .isik-alt{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
 .isik-alt button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:600;cursor:pointer}
 </style>
-<script src="ortak.js?v=21"></script>
+<script src="ortak.js?v=22"></script>
 </head>
 <body data-sayfa="villalar">
 <div class="sayfa">
@@ -350,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* --- Takvim --- */
   var bugun = new Date(); bugun.setHours(0, 0, 0, 0);
   var gorunen = new Date(bugun.getFullYear(), bugun.getMonth(), 1);
-  var giris = null, cikis = null, kisi = Math.min(4, v.kisi), talep = { ad: '', tel: '', hata: '', gitti: false };
+  var giris = null, cikis = null, kisi = Math.max(1, Math.min(parseInt(KL.param('kisi'), 10) || 4, v.kisi)), talep = { ad: '', tel: '', hata: '', gitti: false };
   function dolu(d) { return KL.dolu(v, d); }
   function gecelik(d) { return KL.ayFiyat(v, d.getMonth()); }
   function ayniGun(a, b) { return a && b && a.getTime() === b.getTime(); }
@@ -397,6 +397,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('ay-ileri').addEventListener('click', function () { gorunen = new Date(gorunen.getFullYear(), gorunen.getMonth() + 1, 1); takvimCiz(); });
 
   /* --- Tatil bileti --- */
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function kisaTarih(d) { return d ? String(d.getDate()).padStart(2, '0') : 'Seçin'; }
   function ayYazi(d) { return d ? KL.aylar[d.getMonth()] + ' ' + d.getFullYear() : 'takvimden'; }
   function hesap() {
@@ -406,6 +407,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function biletCiz() {
     var h = hesap();
+    if (h) KL.hatirla(iso(giris), iso(cikis), kisi);
     document.getElementById('bilet').innerHTML =
       '<div class="bilet-ust"><span>TATİL BİLETİ</span><b>' + v.ad + '</b></div>' +
       '<div class="yolculuk"><div class="uc' + (giris ? '' : ' bos') + '"><small>GİRİŞ</small><strong>' + kisaTarih(giris) + '</strong><em>' + ayYazi(giris) + '</em></div>' +

@@ -10,9 +10,9 @@
 <link rel="icon" href="medya/ikon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
 <link rel="stylesheet" href="ortak.css?v=21">
-<link rel="stylesheet" href="kabuk.css?v=4">
+<link rel="stylesheet" href="kabuk.css?v=5">
 <link rel="stylesheet" href="villalar.css?v=4">
-<script src="ortak.js?v=21"></script>
+<script src="ortak.js?v=22"></script>
 </head>
 <body data-sayfa="villalar">
 <div class="sayfa">
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var SERIT = '<section class="serit"><img src="medya/rehber-kanyon-plaj.webp" alt="" loading="lazy"><div><h2>Villanızdan günübirlik</h2><p>Kalkan’da kalırsanız plajlar, antik kentler ve Kaş kısa bir yol uzağınızda.</p>' +
     '<ul class="rota"><li>Kaputaş<small>7 km</small></li><li>Patara<small>15 km</small></li><li>Xanthos<small>20 km</small></li><li>Kaş<small>27 km</small></li></ul><a class="dugme koyu" href="rehber-yazi.html">Gezilecek 8 yeri gör</a></div></section>';
   var ISTEK = '<div class="istek"><img class="limon-dilim" src="medya/cark.webp" alt=""><img class="kutu-bulut" src="medya/bulut-a.webp" alt=""><div><h2>Aradığınız villayı bulamadınız mı?</h2><p>Tarihinizi ve ne aradığınızı yazın; size uygun villalar aynı gün gönderilir.</p></div>' +
-    '<div class="istek-dugmeler"><a class="dugme limon" href="./#talep">Talep oluştur</a><a class="dugme cizgili" href="#whatsapp">WhatsApp’tan yazın</a></div></div>';
+    '<div class="istek-dugmeler"><a class="dugme limon" href="iletisim.html#form">Talep oluştur</a><a class="dugme cizgili" href="#whatsapp">WhatsApp’tan yazın</a></div></div>';
 
   var kisiSec = ''; for (var k = 1; k <= KISI_EN; k++) kisiSec += '<option value="' + k + '">' + k + ' kişi</option>';
   document.getElementById('liste').innerHTML =
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (s.giris && s.cikis) for (var d = new Date(s.giris); d < s.cikis; d = ertesi(d)) { if (KL.dolu(v, d)) dolu = true; t += KL.ayFiyat(v, d.getMonth()); n++; }
     return { toplam: t, gece: n, dolu: dolu, kucuk: v.kisi < s.kisi };
   }
-  function bag(v, a, b) { return 'villa.html?v=' + v.id + (a && b ? '&giris=' + iso(a) + '&cikis=' + iso(b) : ''); }
+  function bag(v, a, b) { return 'villa.html?v=' + v.id + (a && b ? '&giris=' + iso(a) + '&cikis=' + iso(b) : '') + '&kisi=' + s.kisi; }
 
   function tanitim(v) {
     var d = durum(v), i = foto[v.id] || 0, olmaz = d.dolu || d.kucuk, h = KL.ilkBos(v), link = olmaz ? bag(v) : bag(v, s.giris, s.cikis);
@@ -83,6 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
       : s.giris ? 'Çıkış gününü de seçince toplam fiyat görünür' : 'Her biri yerinde görülmüş, özel havuzlu ' + l.length + ' villa';
     el('temizle').hidden = !s.giris;
     var p = l.map(tanitim); p.splice(2, 0, SERIT); el('sonuc').innerHTML = p.join('');
+    KL.hatirla(s.giris && iso(s.giris), s.cikis && iso(s.cikis), s.kisi);
     var q = new URLSearchParams();
     if (s.giris) q.set('giris', iso(s.giris));
     if (s.cikis) q.set('cikis', iso(s.cikis));
