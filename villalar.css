@@ -1,6 +1,8 @@
 /* Villa listesi: villalar.html (çok villa) ve villalar-az.html (az villa) */
 .bas{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding:8px 0 18px}
 .bas h1{font-weight:800;font-size:clamp(30px,3.2vw,42px);line-height:1.08;letter-spacing:-.02em}
+.en-az{flex-basis:100%;font-weight:600;color:#9C1F16}
+.en-az:empty{display:none}
 .ozet{font-size:17px;color:#34505F;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 .temizle{min-height:32px;padding:0;border:0;background:none;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .temizle:hover{color:var(--lacivert)}

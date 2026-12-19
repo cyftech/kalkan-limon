@@ -65,7 +65,7 @@
   KL.rehber = [
     { id: 'kalkan-gezilecek-yerler', baslik: 'Kalkan’da gezilecek 8 yer', bolge: 'Kalkan', tur: 'Gezilecek yerler', sure: '9 dk', foto: 'medya/bolge-kalkan.webp', ozet: 'Kaputaş’tan Patara’ya, Kalkan’dan bir saatte ulaşabileceğiniz koylar, antik kentler ve köyler.' },
     { id: 'kas-koylar', baslik: 'Kaş’ta denize girilecek en güzel koylar', bolge: 'Kaş', tur: 'Koylar ve plajlar', sure: '7 dk', foto: 'medya/bolge-kas.webp', ozet: 'Kalabalıktan uzak, berrak sulu küçük koylar ve nasıl gidileceği.' },
-    { id: 'dalaman-kalkan-ulasim', baslik: 'Dalaman Havalimanı’ndan Kalkan’a nasıl gidilir?', bolge: 'Kalkan', tur: 'Ulaşım', sure: '4 dk', foto: 'medya/villa-zeytin-2.webp', ozet: 'Transfer, otobüs ve araç kiralama seçenekleri, yol süresi.' },
+    { id: 'dalaman-kalkan-ulasim', baslik: 'Dalaman Havalimanı’ndan Kalkan’a nasıl gidilir?', bolge: 'Kalkan', tur: 'Ulaşım', sure: '4 dk', foto: 'medya/rehber-sahil-yolu.webp', ozet: 'Transfer, otobüs ve araç kiralama seçenekleri, yol süresi.' },
     { id: 'fethiye-cocuklu-tatil', baslik: 'Fethiye’de çocuklu tatil rehberi', bolge: 'Fethiye', tur: 'Ailece', sure: '6 dk', foto: 'medya/bolge-fethiye.webp', ozet: 'Sığ plajlar, çocuklarla yapılabilecek tekne turları ve gezilecek yerler.' },
     { id: 'muhafazakar-villa', baslik: 'Muhafazakâr villa nedir, nelere dikkat edilmeli?', bolge: 'Tüm bölgeler', tur: 'Villa seçimi', sure: '5 dk', foto: 'medya/villa-sedir-1.webp', ozet: 'Korunaklı havuz, dışarıdan görünmeme ve villa seçerken sorulacak sorular.' },
     { id: 'marmaris-tekne-turu', baslik: 'Marmaris tekne turları: hangisi kime uygun?', bolge: 'Marmaris', tur: 'Turlar', sure: '6 dk', foto: 'medya/bolge-marmaris.webp', ozet: 'Günübirlik koy turları, özel tekne kiralama ve fiyat aralıkları.' }
@@ -74,7 +74,7 @@
   /* Üst menü ve alt bölüm */
   var dilYazi = { tr: 'Türkçe', en: 'English', ru: 'Русский' };
   KL.ust = function (aktif) {
-    var m = [['villalar.html', 'Villalar', 'villalar'], ['bolge.html?b=kalkan', 'Bölgeler', 'bolge'], ['rehber.html', 'Rehber', 'rehber'], ['iletisim.html', 'İletişim', 'iletisim']];
+    var m = [['villalar.html', 'Villalar', 'villalar'], ['rehber.html', 'Rehber', 'rehber'], ['iletisim.html', 'İletişim', 'iletisim']];
     return '<header class="ust"><div class="ust-ic">' +
       '<a href="./" class="logo"><img src="medya/amblem.webp" alt=""><span><b>KALKAN LİMON</b><span>Turizm &amp; Seyahat</span></span></a>' +
       '<button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ana-menu">Menü</button>' +
@@ -85,8 +85,8 @@
   };
   /* Kartpostal hangi sayfadan gidiyorsa oradan selam söyler */
   function selam() {
-    var v = /\/villa(\.html)?$/.test(location.pathname) && (KL.villa(KL.param('v')) || KL.villa('zeytin')), b = /\/bolge(\.html)?$/.test(location.pathname) && KL.bolge(KL.param('b'));
-    var ad = v ? v.ad : b ? b.ad : 'Kalkan', yer = v ? v.bolge : ad, unlu = ad.toLocaleLowerCase('tr').replace(/[^aeıioöuü]/g, '').slice(-1);
+    var v = /\/villa(\.html)?$/.test(location.pathname) && (KL.villa(KL.param('v')) || KL.villa('zeytin'));
+    var ad = v ? v.ad : 'Kalkan', yer = v ? v.bolge : ad, unlu = ad.toLocaleLowerCase('tr').replace(/[^aeıioöuü]/g, '').slice(-1);
     return { yazi: ad + '’' + (/[fstkçşhp]$/.test(ad) ? 't' : 'd') + ('aıou'.indexOf(unlu) >= 0 ? 'an' : 'en') + ' selamlar', damga: yer.toLocaleUpperCase('tr') };
   }
   KL.alt = function (kiyisiz) {   /* ana sayfanın kendi kumsalı var, orada kıyı çizilmez */
@@ -98,7 +98,7 @@
       '<div class="kp-sag"><div class="kp-pul" aria-hidden="true"><img src="medya/amblem.webp" alt=""><span class="kp-damga' + (s.damga.length > 6 ? ' uzun' : '') + '">' + s.damga + '</span></div>' +
       '<dl><div><dt>Telefon</dt><dd>Eklenecek</dd></div><div><dt>E-posta</dt><dd>Eklenecek</dd></div><div><dt>Ofis</dt><dd>Kalkan, Kaş / Antalya</dd></div></dl></div></div>' +
       '<div class="alt-sutunlar">' +
-      sutun('Bölgeler', KL.bolgeler.map(function (b) { return ['bolge.html?b=' + b.id, b.ad + ' villaları']; }).concat([['villalar.html', 'Tüm villalar']])) +
+      sutun('Bölgeler', KL.bolgeler.map(function (b) { return ['villalar.html?bolge=' + b.id, b.ad + ' villaları']; }).concat([['villalar.html', 'Tüm villalar']])) +
       sutun('Tatilinize göre', [oz('Balayı', 'Balayı villaları'), oz('Muhafazakar', 'Muhafazakar villalar'), oz('Isıtmalı havuzlu', 'Isıtmalı havuzlu'), oz('Kalabalık aileler', 'Kalabalık aileler'), oz('Denize yakın', 'Denize yakın')]) +
       sutun('Rehber', [['rehber-yazi.html', 'Kalkan’da gezilecek yerler'], ['rehber.html', 'Koylar ve plajlar'], ['rehber.html', 'Ulaşım'], ['rehber.html', 'Tüm yazılar']]) +
       sutun('Kurumsal', [['./#hakkimizda', 'Hakkımızda'], ['./#sss', 'Sık sorulan sorular'], ['iletisim.html', 'İletişim'], ['#yakinda', 'İptal ve iade'], ['#yakinda', 'Satış sözleşmesi']]) +
@@ -108,11 +108,23 @@
       '<nav aria-label="Sosyal medya ve yasal"><a href="#sosyal">Instagram</a><a href="#sosyal">Facebook</a><a href="#yakinda">Gizlilik ve KVKK</a></nav></div></div></footer>';
   };
 
-  KL.kart = function (v, ay) {
+  /* Temmuz ve ağustosa denk gelen konaklama en az 7 gece */
+  KL.enAz = function (a, b) { for (var d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (d.getMonth() === 6 || d.getMonth() === 7) return 7; return 3; };
+  /* Ziyaretçinin seçtiği geçerli tarih aralığı (yoksa null) */
+  KL.secim = function () {
+    function t(x) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(x || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+    var g = t(KL.param('giris')), c = t(KL.param('cikis')), b = new Date(); b.setHours(0, 0, 0, 0);
+    if (!g || !c || g < b || c <= g) return null;
+    var n = Math.round((c - g) / 864e5);
+    return n < KL.enAz(g, c) ? null : { giris: g, cikis: c, gece: n };
+  };
+
+  KL.kart = function (v, ay) {   /* tarih seçiliyse kart toplam fiyatı gösterir */
+    var s = ay == null && KL.secim(), x = s && KL.musait(s.giris, s.cikis, 1).filter(function (y) { return y.v.id === v.id; })[0];
     var f = ay == null ? v.fiyat : KL.ayFiyat(v, ay);
     return '<a class="vkart" href="villa.html?v=' + v.id + '"><div class="foto"><img src="' + v.foto[0] + '" alt="' + v.ad + '" loading="lazy"></div>' +
       '<div><h3>' + v.ad + '</h3><div class="yer">' + v.bolge + ' · ' + v.oda + ' yatak odası · ' + v.kisi + ' kişi</div><div class="oz">' + v.oz.map(function (o) { return '<span>' + o + '</span>'; }).join('') + '</div>' +
-      '<div class="fiyat">' + KL.tl(f) + ' ₺ <small>' + (ay == null ? 'gecelik başlangıç' : 'gecelik, ' + KL.aylar[ay].toLowerCase()) + '</small></div></div></a>';
+      '<div class="fiyat">' + KL.tl(x ? x.t : f) + ' ₺ <small>' + (x ? s.gece + ' gece toplam' : s ? 'gecelik başlangıç, seçtiğiniz tarihte dolu' : ay == null ? 'gecelik başlangıç' : 'gecelik, ' + KL.aylar[ay].toLowerCase()) + '</small></div></div></a>';
   };
 
   /* Seçilen tarih ve kişi sayısı sekme açık kaldıkça sayfadan sayfaya taşınır; adresteki değer her zaman önce gelir */
@@ -153,6 +165,47 @@
       { ad: 'İçmeler', km: 8, konum: [36.8050, 28.2330], foto: 'medya/bolge-marmaris.webp', yazi: 'Uzun sahil yürüyüş yolu ve sığ, temiz bir plaj.' },
       { ad: 'Kızkumu', km: 30, konum: [36.7560, 28.1290], foto: 'medya/durak-kizkumu.webp', yazi: 'Denizin ortasına uzanan kum şeridinde, dize kadar suda yürünür.' },
       { ad: 'Selimiye', km: 45, konum: [36.7120, 28.0890], foto: 'medya/durak-selimiye.webp', yazi: 'Sakin bir koy, ahşap iskeleler ve deniz kıyısında balık lokantaları.' }]
+  };
+
+  /* Harita + numaralı liste. liste: [{ ad, konum, km | kisa }]; ev: { ad, konum } verilirse ondan durağa noktalı çizgi çekilir */
+  KL.geziKutu = function (id, liste, not, icerik) {
+    return '<div class="gunubirlik" id="' + id + '"><div class="gezi-harita"><div class="gezi" role="region" aria-label="Harita"></div><p>' + not + '</p></div>' +
+      '<ol class="duraklar">' + liste.map(function (d, k) {
+        return '<li class="durak' + (k ? '' : ' acik') + '"><button type="button" data-durak="' + k + '" aria-expanded="' + !k + '"><i aria-hidden="true">' + (k + 1) + '</i>' + d.ad + '<small>' + (d.kisa || d.km + ' km') + '</small></button>' +
+          '<div class="durak-ic"><div>' + icerik(d) + '</div></div></li>';
+      }).join('') + '</ol></div>';
+  };
+  KL.gezi = function (kutu, liste, ev) {
+    var harita = null, secili = 0, pinler = [], cizgi = null, yer = kutu.querySelector('.gezi'), sakin = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var pay = { paddingTopLeft: [70, 90], paddingBottomRight: [70, innerWidth < 700 ? 110 : 70] };
+    function goster(oyna) {
+      if (!harita) return;
+      var d = liste[secili], ayar = Object.assign({ maxZoom: ev ? 13 : 14, duration: 1.1, animate: oyna && !sakin }, pay);
+      pinler.forEach(function (p, k) { p.getElement().querySelector('.pin').classList.toggle('on', k === secili); p.setZIndexOffset(k === secili ? 500 : 0); });
+      if (!ev) return oyna ? harita.flyTo(d.konum, 14, ayar) : harita.fitBounds(liste.map(function (x) { return x.konum; }), ayar);
+      if (cizgi) cizgi.remove();
+      cizgi = L.polyline([ev.konum, d.konum], { color: '#00708F', weight: 4, dashArray: '1 10', lineCap: 'round' }).addTo(harita);
+      harita.flyToBounds([ev.konum, d.konum], ayar);
+    }
+    function sec(k) {
+      secili = k;
+      kutu.querySelectorAll('.durak').forEach(function (x, n) { x.classList.toggle('acik', n === k); x.querySelector('button').setAttribute('aria-expanded', n === k); });
+      goster(true);
+    }
+    kutu.querySelector('.duraklar').addEventListener('click', function (e) { var b = e.target.closest('[data-durak]'); if (b) sec(+b.getAttribute('data-durak')); });
+    function kur() {
+      harita = L.map(yer, { scrollWheelZoom: false, zoomSnap: .25, zoomControl: false }).setView(liste[0].konum, 10);
+      L.control.zoom({ position: 'topright', zoomInTitle: 'Yakınlaştır', zoomOutTitle: 'Uzaklaştır' }).addTo(harita);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap' }).addTo(harita);
+      if (ev) L.marker(ev.konum, { interactive: false, keyboard: false, zIndexOffset: 800, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<span class="ev-pin"><img src="medya/amblem.webp" alt="">' + ev.ad + '</span>' }) }).addTo(harita);
+      pinler = liste.map(function (d, k) {
+        return L.marker(d.konum, { title: d.ad, alt: d.ad, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<span class="pin no">' + (k + 1) + '</span>' }) }).addTo(harita).on('click', function () { sec(k); });
+      });
+      goster(false);
+    }
+    /* ekrana yaklaşınca yüklenir */
+    var goz = new IntersectionObserver(function (g) { if (g[0].isIntersecting) { goz.disconnect(); KL.leaflet(kur); } }, { rootMargin: '600px' });
+    goz.observe(yer);
   };
 
   /* Üst menü: aşağı inerken gizlenir, yukarı çıkmaya başlayınca gelir */

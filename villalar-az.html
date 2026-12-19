@@ -10,9 +10,9 @@
 <link rel="icon" href="medya/ikon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
 <link rel="stylesheet" href="ortak.css?v=21">
-<link rel="stylesheet" href="kabuk.css?v=5">
-<link rel="stylesheet" href="villalar.css?v=4">
-<script src="ortak.js?v=22"></script>
+<link rel="stylesheet" href="kabuk.css?v=6">
+<link rel="stylesheet" href="villalar.css?v=5">
+<script src="ortak.js?v=23"></script>
 </head>
 <body data-sayfa="villalar">
 <div class="sayfa">
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var kisiSec = ''; for (var k = 1; k <= KISI_EN; k++) kisiSec += '<option value="' + k + '">' + k + ' kişi</option>';
   document.getElementById('liste').innerHTML =
     '<div class="yol-satir"><nav class="yol" aria-label="Sayfa yolu"><a href="./">Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">Villalar</span></nav><div class="sunum" role="group" aria-label="Tasarım seçeneği"><span>Tasarım:</span><a href="villalar-az.html" aria-current="page">Az villa</a><a href="villalar.html">Çok villa</a></div></div>' +
-    '<div class="bas"><div><h1>Kiralık villalar</h1><div class="ozet"><span id="ozet" aria-live="polite"></span><button type="button" class="temizle" id="temizle" hidden>Tarihi temizle</button></div></div></div>' +
+    '<div class="bas"><div><h1>Kiralık villalar</h1><div class="ozet"><span id="ozet" aria-live="polite"></span><b class="en-az" id="en-az" role="status"></b><button type="button" class="temizle" id="temizle" hidden>Tarihi temizle</button></div></div></div>' +
     '<div class="cubuk az" role="search" aria-label="Tarih ve kişi seç">' +
       '<label class="alan">Giriş<input type="date" id="f-giris" min="' + iso(bugun) + '"></label>' +
       '<label class="alan">Çıkış<input type="date" id="f-cikis"></label>' +
@@ -83,6 +83,8 @@ document.addEventListener('DOMContentLoaded', function () {
       : s.giris ? 'Çıkış gününü de seçince toplam fiyat görünür' : 'Her biri yerinde görülmüş, özel havuzlu ' + l.length + ' villa';
     el('temizle').hidden = !s.giris;
     var p = l.map(tanitim); p.splice(2, 0, SERIT); el('sonuc').innerHTML = p.join('');
+    var az = s.giris && s.cikis ? KL.enAz(s.giris, s.cikis) : 0;
+    el('en-az').textContent = az && Math.round((s.cikis - s.giris) / 864e5) < az ? (az === 7 ? 'Temmuz ve ağustosta en az 7 gece kalınır.' : 'En az 3 gece kalınır.') + ' Çıkış gününü uzatın.' : '';
     KL.hatirla(s.giris && iso(s.giris), s.cikis && iso(s.cikis), s.kisi);
     var q = new URLSearchParams();
     if (s.giris) q.set('giris', iso(s.giris));

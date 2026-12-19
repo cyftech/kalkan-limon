@@ -76,3 +76,29 @@
 .leaflet-marker-icon:hover .pin,.leaflet-marker-icon:focus-visible .pin,.pin.on{background:var(--limon);color:var(--lacivert)}
 /* Harita karoları yarım piksel binsin (karıştırma kapalı olmalı, yoksa binen yer parlar), aralarında çizgi kalmasın */
 .leaflet-container .leaflet-tile{width:257px !important;height:257px !important;mix-blend-mode:normal !important}
+
+/* Harita ve numaralı duraklar birlikte çalışır (KL.gezi) */
+.gunubirlik{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -26px rgba(12,35,68,.5)}
+.gezi-harita{position:relative;min-height:600px;background:#DCEBEE;isolation:isolate}
+.gezi{position:absolute;inset:0;font:inherit}
+.gezi-harita p{position:absolute;left:12px;bottom:12px;z-index:800;background:#fff;padding:8px 12px;border-radius:8px;font-size:14px}
+.ev-pin{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:7px;padding:6px 13px 6px 6px;border-radius:999px;background:var(--lacivert);color:#fff;font:700 15px/1.2 Montserrat,sans-serif;white-space:nowrap;box-shadow:0 4px 12px rgba(12,35,68,.45)}
+.ev-pin img{width:28px;height:28px}
+.duraklar{margin:0;padding:clamp(18px,2vw,30px);list-style:none;display:flex;flex-direction:column;justify-content:center}
+.durak{position:relative;padding-left:44px}
+.durak:before{content:"";position:absolute;left:13px;top:0;bottom:0;border-left:4px dotted rgba(0,112,143,.5)}
+.durak:first-child:before{top:28px}.durak:last-child:before{bottom:auto;height:28px}
+.durak>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:0;border:0;background:none;color:var(--lacivert);font:700 20px/1.25 Montserrat,sans-serif;text-align:left;cursor:pointer}
+.durak>button:hover{color:var(--deniz)}
+.durak>button i{position:absolute;left:0;top:13px;width:30px;height:30px;border-radius:50%;box-sizing:border-box;border:3px solid var(--lacivert);background:#fff;font:700 14px/24px Montserrat,sans-serif;text-align:center;transition:background-color .3s}
+.durak.acik>button i{background:var(--limon)}
+.durak>button small{flex:none;font:500 16px/1 Figtree,sans-serif;color:var(--gri)}
+.durak-ic{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .6s cubic-bezier(.45,.05,.2,1),visibility 0s .6s}
+.durak.acik .durak-ic{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .6s cubic-bezier(.45,.05,.2,1)}
+.durak-ic>div{overflow:hidden}
+.durak-ic img{width:100%;height:clamp(150px,12vw,210px);object-fit:cover;border-radius:12px}
+.durak-ic p{margin:12px 0 4px;font-size:17px}
+.durak-ic a{display:inline-block;padding:6px 0 14px;font-weight:600}
+.pin.no{min-width:32px;box-sizing:border-box;text-align:center}
+@media (max-width:1000px){.gunubirlik{grid-template-columns:minmax(0,1fr)}.gezi-harita{min-height:380px}}
+@media (prefers-reduced-motion:reduce){.durak-ic{transition:none !important}}

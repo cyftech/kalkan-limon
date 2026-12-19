@@ -10,9 +10,9 @@
 <link rel="icon" href="medya/ikon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
 <link rel="stylesheet" href="ortak.css?v=21">
-<link rel="stylesheet" href="kabuk.css?v=5">
-<link rel="stylesheet" href="villalar.css?v=4">
-<script src="ortak.js?v=22"></script>
+<link rel="stylesheet" href="kabuk.css?v=6">
+<link rel="stylesheet" href="villalar.css?v=5">
+<script src="ortak.js?v=23"></script>
 </head>
 <body data-sayfa="villalar">
 <div class="sayfa">
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var kisiSec = ''; for (var k = 1; k <= KISI_EN; k++) kisiSec += '<option value="' + k + '">' + k + ' kişi</option>';
   document.getElementById('liste').innerHTML =
     '<div class="yol-satir"><nav class="yol" aria-label="Sayfa yolu"><a href="./">Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">Villalar</span></nav><div class="sunum" role="group" aria-label="Tasarım seçeneği"><span>Tasarım:</span><a href="villalar-az.html">Az villa</a><a href="villalar.html" aria-current="page">Çok villa</a></div></div>' +
-    '<div class="bas"><div><h1>Kiralık villalar</h1><div class="ozet"><span id="ozet" aria-live="polite"></span><button type="button" class="temizle" id="temizle" hidden>Filtreleri temizle</button></div></div>' +
+    '<div class="bas"><div><h1>Kiralık villalar</h1><div class="ozet"><span id="ozet" aria-live="polite"></span><b class="en-az" id="en-az" role="status"></b><button type="button" class="temizle" id="temizle" hidden>Filtreleri temizle</button></div></div>' +
       '<div class="araclar"><label class="sirala">Sırala<select id="sira"><option value="oneri">Önerilen</option><option value="artan">Fiyat: düşükten yükseğe</option><option value="azalan">Fiyat: yüksekten düşüğe</option></select></label>' +
       '<button type="button" class="harita-dugme" id="harita-dugme" aria-expanded="false" aria-controls="harita-kutu">' + simge('<path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/>') + '<span>Haritada gör</span></button></div></div>' +
     '<div class="cubuk" role="search" aria-label="Villa ara">' +
@@ -155,6 +155,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     sonListe = l; pinCiz(true);
 
+    var az = s.giris && s.cikis ? KL.enAz(s.giris, s.cikis) : 0;
+    el('en-az').textContent = az && Math.round((s.cikis - s.giris) / 864e5) < az ? (az === 7 ? 'Temmuz ve ağustosta en az 7 gece kalınır.' : 'En az 3 gece kalınır.') + ' Çıkış gününü uzatın.' : '';
     KL.hatirla(s.giris && iso(s.giris), s.cikis && iso(s.cikis), s.kisi);
     var q = new URLSearchParams();
     if (s.bolge) q.set('bolge', KL.bolgeler.filter(function (b) { return b.ad === s.bolge; })[0].id);
