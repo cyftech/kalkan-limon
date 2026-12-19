@@ -70,16 +70,24 @@
       '<nav class="menu" id="ana-menu" aria-label="Ana menü">' +
       m.map(function (x) { return '<a href="' + x[0] + '"' + (x[2] === aktif ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') +
       '<span class="dil" role="group" aria-label="Dil">' + ['tr', 'en', 'ru'].map(function (d) { return '<a href="#dil-' + d + '" lang="' + d + '" aria-label="' + dilYazi[d] + '"' + (d === 'tr' ? ' aria-current="true"' : '') + '>' + d.toUpperCase() + '</a>'; }).join('') + '</span>' +
-      '<a href="#whatsapp" class="wa">WhatsApp ile yazın</a>' +
       '</nav></div></header>';
   };
-  KL.alt = function () {
-    return '<div class="kiyi" aria-hidden="true"></div><footer class="alt"><div class="alt-ic">' +
-      '<div class="alt-logo"><img src="medya/amblem.webp" alt=""><div><strong>KALKAN LİMON</strong><span>Turizm &amp; Seyahat</span></div></div>' +
-      '<div class="alt-sutun"><b>Villalar</b>' + KL.bolgeler.map(function (b) { return '<a href="bolge.html?b=' + b.id + '">' + b.ad + ' villaları</a>'; }).join('') + '</div>' +
-      '<div class="alt-sutun"><b>Rehber</b><a href="rehber-yazi.html">Kalkan’da gezilecek yerler</a><a href="rehber.html">Koylar ve plajlar</a><a href="rehber.html">Ulaşım</a><a href="rehber.html">Tüm yazılar</a></div>' +
-      '<div class="alt-sutun"><b>Kurumsal</b><a href="iletisim.html">İletişim</a><a href="./#hakkimizda">Hakkımızda</a><a href="#yakinda">İptal ve iade politikası</a><a href="#yakinda">Mesafeli satış sözleşmesi</a><a href="#yakinda">Gizlilik bildirimi</a></div>' +
-      '</div><p class="alt-not">TÜRSAB belge numarası ve turizm amaçlı kiralama izin belgeleri burada yer alacak.</p></footer>';
+  KL.alt = function (kiyisiz) {   /* ana sayfanın kendi kumsalı var, orada kıyı çizilmez */
+    function sutun(ad, l) { return '<div class="alt-sutun"><b>' + ad + '</b>' + l.map(function (x) { return '<a href="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</div>'; }
+    function oz(o, ad) { return ['villalar.html?ozellik=' + encodeURIComponent(o), ad]; }
+    return (kiyisiz ? '' : '<div class="kiyi" aria-hidden="true"></div>') + '<footer class="alt"><div class="alt-ic">' +
+      '<div class="kartpostal"><div class="kp-sol"><strong>Kalkan’dan selamlar</strong><p>Havuz hazır, deniz yakın. Tarihinizi yazın, size uygun villalar önerilsin.</p><a href="./#talep">Talep oluştur</a></div>' +
+      '<div class="kp-sag"><div class="kp-pul" aria-hidden="true"><img src="medya/amblem.webp" alt=""><span class="kp-damga">KALKAN</span></div>' +
+      '<dl><div><dt>Telefon</dt><dd>Eklenecek</dd></div><div><dt>E-posta</dt><dd>Eklenecek</dd></div><div><dt>Ofis</dt><dd>Kalkan, Kaş / Antalya</dd></div></dl></div></div>' +
+      '<div class="alt-sutunlar">' +
+      sutun('Bölgeler', KL.bolgeler.map(function (b) { return ['bolge.html?b=' + b.id, b.ad + ' villaları']; }).concat([['villalar.html', 'Tüm villalar']])) +
+      sutun('Tatilinize göre', [oz('Balayı', 'Balayı villaları'), oz('Muhafazakar', 'Muhafazakar villalar'), oz('Isıtmalı havuzlu', 'Isıtmalı havuzlu'), oz('Kalabalık aileler', 'Kalabalık aileler'), oz('Denize yakın', 'Denize yakın')]) +
+      sutun('Rehber', [['rehber-yazi.html', 'Kalkan’da gezilecek yerler'], ['rehber.html', 'Koylar ve plajlar'], ['rehber.html', 'Ulaşım'], ['rehber.html', 'Tüm yazılar']]) +
+      sutun('Kurumsal', [['./#hakkimizda', 'Hakkımızda'], ['./#sss', 'Sık sorulan sorular'], ['iletisim.html', 'İletişim'], ['#yakinda', 'İptal ve iade'], ['#yakinda', 'Satış sözleşmesi']]) +
+      '</div></div>' +
+      '<div class="alt-son"><div><a class="alt-logo" href="./"><img src="medya/amblem.webp" alt=""><span><strong>KALKAN LİMON</strong>Turizm &amp; Seyahat</span></a>' +
+      '<p>© ' + new Date().getFullYear() + ' Kalkan Limon Turizm &amp; Seyahat<br>TÜRSAB belge no ve turizm amaçlı kiralama izinleri eklenecek.</p>' +
+      '<nav aria-label="Sosyal medya ve yasal"><a href="#sosyal">Instagram</a><a href="#sosyal">Facebook</a><a href="#yakinda">Gizlilik ve KVKK</a></nav></div></div></footer>';
   };
 
   KL.kart = function (v, ay) {
@@ -119,12 +127,24 @@
     var u = document.getElementById('ust'), a = document.getElementById('alt');
     if (u) u.outerHTML = KL.ust(document.body.getAttribute('data-sayfa'));
     if (a) a.outerHTML = KL.alt();
+    /* ana sayfa: yer React tarafından kuruluyor, yerleşince doldur */
+    if (!a) (function bekle(n) {
+      var y = document.querySelector('.alt-yeri');
+      if (y && Object.keys(y).some(function (k) { return k.indexOf('__react') === 0; })) y.innerHTML = KL.alt(true);
+      else if (n) setTimeout(bekle, 50, n - 1);
+    })(200);
     var d = document.querySelector('.menu-dugme'), m = document.getElementById('ana-menu');
     if (d && m) d.addEventListener('click', function () { var acik = m.classList.toggle('acik'); d.setAttribute('aria-expanded', acik); });
 
+    /* Sağ altta hep duran WhatsApp düğmesi (stili kabuk.css içinde) */
+    var wa = document.createElement('a');
+    wa.className = 'wa-sabit'; wa.href = '#whatsapp'; wa.setAttribute('aria-label', 'WhatsApp’tan yazın'); wa.title = 'WhatsApp’tan yazın';
+    wa.innerHTML = '<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+    document.body.appendChild(wa);
+
     var kutu = document.getElementById('bilgi');
     if (!kutu) { kutu = document.createElement('div'); kutu.id = 'bilgi'; kutu.setAttribute('role', 'status'); document.body.appendChild(kutu); }
-    var sure, yazi = { '#yakinda': 'Bu sayfa tasarım aşamasında.', '#whatsapp': 'WhatsApp numarası eklenince buradan yazılabilecek.', '#dil-en': 'İngilizce sürüm hazırlanıyor.', '#dil-ru': 'Rusça sürüm hazırlanıyor.', '#dil-tr': 'Şu an Türkçe sürümdesiniz.' };
+    var sure, yazi = { '#yakinda': 'Bu sayfa tasarım aşamasında.', '#sosyal': 'Sosyal medya hesapları eklenecek.', '#whatsapp': 'WhatsApp numarası eklenince buradan yazılabilecek.', '#dil-en': 'İngilizce sürüm hazırlanıyor.', '#dil-ru': 'Rusça sürüm hazırlanıyor.', '#dil-tr': 'Şu an Türkçe sürümdesiniz.' };
     KL.bilgi = function (mesaj) { kutu.textContent = mesaj; kutu.classList.add('acik'); clearTimeout(sure); sure = setTimeout(function () { kutu.classList.remove('acik'); }, 2800); };
     document.addEventListener('click', function (e) {
       var l = e.target.closest && e.target.closest('a'), h = l && l.getAttribute('href');
