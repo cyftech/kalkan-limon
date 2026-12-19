@@ -12,10 +12,11 @@
 <meta property="og:locale" content="tr_TR">
 <link rel="icon" href="medya/ikon.png">
 <link rel="apple-touch-icon" href="medya/ikon.png">
-<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+<style>html{scroll-behavior:smooth;scroll-padding-top:90px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #bilgi{position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,20px);opacity:0;visibility:hidden;max-width:calc(100vw - 48px);box-sizing:border-box;padding:14px 22px;border-radius:12px;background:#0C2344;color:#fff;font:600 16px/1.4 Figtree,system-ui,sans-serif;box-shadow:0 12px 30px rgba(12,35,68,.35);transition:opacity .3s,transform .3s,visibility .3s}
 #bilgi.acik{opacity:1;visibility:visible;transform:translate(-50%,0)}</style>
 <script src="./support.js"></script>
+<script src="ortak.js?v=15"></script>
 </head>
 <body>
 <x-dc>
@@ -37,7 +38,7 @@ input,select,textarea,button{font:inherit}
 .dilim-kap.secili{z-index:2;transform:scale(1.1);filter:drop-shadow(0 8px 12px rgba(120,76,0,.42));transition:transform .6s cubic-bezier(.22,.9,.28,1),filter .6s ease,z-index 0s}
 .dilim-kap.secili span{scale:1.14}
 @media (min-width:1000px){.adimlar>li:nth-child(1){margin-top:112px}.adimlar>li:nth-child(2){margin-top:56px}.batis{margin-top:-125px}}
-@media (max-width:999px){.bulut-sag{top:58% !important}.gunes{left:86% !important;top:clamp(148px,24vw,230px) !important}.rota,.bulut-sol{display:none !important}.ucak{width:126px !important;top:-138px !important}}
+@media (max-width:999px){.bulut-sag{top:58% !important}.gunes{left:86% !important;top:clamp(148px,24vw,230px) !important}.rota,.bulut-sol{display:none !important}}
 .su{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 88%,transparent 100%)}
 .su.plaj{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - 60px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - 60px),transparent 100%)}
 @keyframes suzul{0%{transform:translate(0,0)}50%{transform:translate(-30px,20px)}100%{transform:translate(0,0)}}
@@ -48,34 +49,226 @@ input,select,textarea,button{font:inherit}
 .yil-serit{transition:transform .7s cubic-bezier(.25,1,.35,1)}.yil-serit.cekiliyor{transition:none}.yil-rota:active{cursor:grabbing}
 .yil-pencere{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .su-an:hover{background:#00708F !important;color:#ffffff !important}
+/* üst menü: inerken gizlenir, çıkarken gelir (sınıfları ortak.js koyar) */
+.ust-ana{position:fixed;left:0;right:0;top:0;z-index:40;color:#fff;background:rgba(12,35,68,0);transition:transform .85s cubic-bezier(.45,.05,.2,1),background-color .6s,box-shadow .6s}
+.ust-ana .ust-ic{padding:12px clamp(20px,3.5vw,56px);transition:padding .6s cubic-bezier(.22,.8,.3,1)}
+.ust-ana .logo-ana img{width:54px;height:56px;transition:width .6s cubic-bezier(.22,.8,.3,1),height .6s cubic-bezier(.22,.8,.3,1)}
+.menu-liste{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dil{display:flex;gap:2px;margin-left:6px;padding:3px;border:1px solid rgba(255,255,255,.45);border-radius:10px}.dil a{padding:8px 9px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;border-radius:7px}.dil a:hover{background:rgba(255,255,255,.14);color:#fff}.dil a[aria-current=true]{background:rgba(255,255,255,.22)}
+html:not(.ust-tepe) .ust-ana{background:#0C2344;box-shadow:0 12px 30px -12px rgba(6,20,44,.5)}
+.ust-tepe .ust-ana .ust-ic{padding-top:20px;padding-bottom:20px}
+.ust-tepe .ust-ana .logo-ana img{width:68px;height:71px}
+.ust-gizli .ust-ana{transform:translateY(-104%);box-shadow:none !important}
+@media (prefers-reduced-motion:reduce){.ust-ana,.ust-ana *{transition:none !important}}
 .menu-dugme,.mobil-cubuk{display:none !important}
 @media (hover:none){.vnav{opacity:1}}
 .kucuk-fotolar{grid-template-columns:minmax(0,1fr)}
-@media (max-width:820px){.kucuk-fotolar{grid-template-columns:repeat(3,minmax(0,1fr))}.menu-dugme{display:flex !important}.menu-liste{display:none !important}.menu-liste.acik{display:flex !important}.yapiskan{position:static !important}.filtre{display:none !important}.filtre.acik{display:flex !important}.mobil-cubuk{display:flex !important}.perde{background:linear-gradient(180deg,rgba(12,35,68,0.7) 0%,rgba(12,35,68,0.5) 40%,rgba(12,35,68,0.82) 100%) !important}}
-@media (max-width:480px){.ay-sag{gap:18px !important}.ay-ic{padding-top:26px !important;padding-bottom:34px !important}.cark-yan{gap:12px !important;margin-bottom:-14px}.limon-kap{width:274px;max-width:100%;margin:0 auto}.bulut-sag{top:41% !important}.bolge-izgara{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px !important}.bolge-izgara img{height:170px !important}.vcard>div:first-child{aspect-ratio:3/2 !important}.ornek{height:auto !important}.adimlar>li:nth-child(n+2) .ornek{gap:16px !important}.ornek>img{flex:none !important;height:170px !important}.adimlar{gap:40px !important}.alt-izgara{display:grid !important;padding-top:56px !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px !important}.alt-izgara>:first-child{grid-column:1/-1}.logo-ana img{width:54px !important;height:56px !important}.logo-ana{gap:10px !important}.logo-ana span span:first-child{font-size:18px !important}}
+@media (max-width:1080px){.kucuk-fotolar{grid-template-columns:repeat(3,minmax(0,1fr))}.menu-dugme{display:flex !important}.menu-liste{width:100%;flex-direction:column;flex-wrap:nowrap;align-items:stretch;max-height:0;margin-top:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .75s cubic-bezier(.45,.05,.2,1),margin-top .75s cubic-bezier(.45,.05,.2,1),opacity .4s,visibility 0s .75s}.menu-liste.acik{max-height:310px;margin-top:12px;opacity:1;visibility:visible;transition:max-height .75s cubic-bezier(.45,.05,.2,1),margin-top .75s cubic-bezier(.45,.05,.2,1),opacity .5s .08s}.ust-ana .ust-ic{gap:0 12px !important;padding-left:16px;padding-right:16px}.logo-ana{gap:10px !important}.logo-ana span span:first-child{font-size:17px !important}.logo-ana span span:last-child{font-size:15px !important}.ust-ana .logo-ana img{width:44px;height:46px}.ust-ana:has(.menu-liste.acik){background:#0C2344 !important}.dil{margin:8px 0 0;align-self:flex-start}.menu-liste>a:last-child{margin:8px 0 8px !important;text-align:center}.yapiskan{position:static !important}.filtre{display:none !important}.filtre.acik{display:flex !important}.mobil-cubuk{display:flex !important}.perde{background:linear-gradient(180deg,rgba(12,35,68,0.7) 0%,rgba(12,35,68,0.5) 40%,rgba(12,35,68,0.82) 100%) !important}}
+@media (max-width:480px){.ay-sag{gap:18px !important}.ay-ic{padding-top:26px !important;padding-bottom:34px !important}.cark-yan{gap:12px !important;margin-bottom:-14px}.limon-kap{width:274px;max-width:100%;margin:0 auto}.bulut-sag{top:41% !important}.vcard>div:first-child{aspect-ratio:3/2 !important}.adimlar{gap:40px !important}.alt-izgara{display:grid !important;padding-top:56px !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px !important}.alt-izgara>:first-child{grid-column:1/-1}}
+[hidden]{display:none !important}
+.bas-sat{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between}
+.bas-h2{margin:0;font-weight:700;font-size:clamp(28px,3vw,46px);line-height:1.15;letter-spacing:-0.015em}
+.ok-link{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:17px;padding:10px 0}
+.ok-link svg{transition:transform .25s}.ok-link:hover svg{transform:translateX(4px)}
+.hakkinda-foto{--bb:27%}
+.hakkinda-foto>img{clip-path:inset(0 0 4px 0);-webkit-mask:url(medya/bulut-kenar-alt.webp) 0 100%/100% var(--bb) no-repeat,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask:url(medya/bulut-kenar-alt.webp) 0 100%/100% var(--bb) no-repeat,linear-gradient(#000,#000);mask-composite:exclude}
+.foto-bulut{position:absolute;left:0;right:0;bottom:0;height:var(--bb);pointer-events:none;background:url(medya/bulut-kenar-alt.webp) 0 100%/100% 100% no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 92%);mask-image:linear-gradient(180deg,#000 45%,transparent 92%)}
+.hakkinda-foto{margin-left:calc((min(1440px,100vw) - 100vw)/2 - clamp(20px,3.5vw,56px))}
+.hakkinda{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(40px,6vw,88px);align-items:center}
+.olgular{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:4px 0 0}
+.olgular>div{border-top:3px dotted rgba(0,112,143,.5);padding:14px 0 16px;display:flex;flex-direction:column;gap:2px}
+.olgular dt{font-size:15px;color:#4A6172}
+.olgular dd{margin:0;font-family:Montserrat,sans-serif;font-weight:700;font-size:21px;line-height:1.3}
+.rehber-izgara{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 32px}
+.rehber-yan{display:grid;grid-template-rows:1fr 1fr;gap:24px}
+.rkart{color:#0C2344;text-decoration:none}
+.rkart:hover{color:#0C2344}
+.rkart .rfoto{border-radius:14px;overflow:hidden;background:#DCEBEE}
+.rkart .rfoto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.22,.9,.28,1)}
+.rkart:hover .rfoto img{transform:scale(1.04)}
+.rkart:hover h3{color:#00617C}
+.rkart h3{margin:0;transition:color .2s}
+.rkucuk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.rkucuk .rfoto{position:relative;height:100%;min-height:180px}.rkucuk .rfoto img{position:absolute;inset:0}
+.rmeta{font-size:15px;font-weight:600;color:#00617C}
+.yorum-izgara{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px clamp(40px,6vw,104px)}
+.yorum-izgara .yorum:first-child{grid-row:span 2}.yorum-izgara .yorum:first-child p{font-weight:500;font-size:clamp(24px,2.5vw,38px);line-height:1.35;letter-spacing:-.01em;text-wrap:pretty}
+.yorum{margin:0;border-top:3px dotted rgba(0,112,143,.5);padding-top:22px;display:flex;flex-direction:column;gap:14px}
+.yorum p{margin:0;font-size:19px;line-height:1.55}
+.yorum figcaption{margin-top:auto;font-size:16px;color:#4A6172}
+.yorum figcaption b{color:#0C2344}
+.yildiz{color:#E8A600;font-size:19px;letter-spacing:3px}
+.kap{width:100%;max-width:1440px;box-sizing:border-box;margin:0 auto;padding:0 clamp(20px,3.5vw,56px)}
+.gok{position:relative;overflow:hidden;background:linear-gradient(180deg,#E4F2F6 0,#C3E4F6 45%,#7FC3EC 100%)}
+.bulut-alt{position:absolute;left:50%;bottom:-3px;width:max(calc(100% + 12px),900px);height:auto;transform:translateX(-50%) scaleY(-1);display:block;pointer-events:none}
+.bulut-kat{position:relative;overflow:clip}
+.bulut-kat:before{content:"";position:absolute;inset:0;background:url(medya/bulut-doku.webp) 50% 0/max(100%,1300px) auto repeat-y;-webkit-mask-image:linear-gradient(180deg,transparent,#000 260px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(180deg,transparent,#000 260px,#000 calc(100% - 260px),transparent)}
+.bulut-kat>.kap{position:relative;display:flex;flex-direction:column;gap:clamp(64px,7.5vw,128px);padding-top:clamp(28px,3vw,56px);padding-bottom:clamp(8px,1vw,20px)}
+.bulut-kat.son>.kap{padding-bottom:clamp(56px,6vw,96px)}
+.aralik{position:relative;overflow:hidden}
+.kenar{position:absolute;left:50%;width:max(calc(100% + 12px),1100px);height:auto;display:block;pointer-events:none;z-index:2}
+.kenar.ust{top:-2px;transform:translateX(-50%)}
+.kenar.dip{bottom:-2px;transform:translateX(-50%) scale(-1,-1)}
+.bolgeler .kenar{height:max(11.5vw,125px)}
+.bolge-serit{display:flex;height:clamp(560px,50vw,960px)}
+.bolge{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:#fff;transition:flex-grow .7s cubic-bezier(.22,.9,.28,1)}
+.bolge-kalkan{flex-grow:1.7}
+.bolge img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bolge:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,rgba(8,28,56,.72) 62%)}
+.bolge span{position:absolute;z-index:1;left:clamp(16px,2vw,36px);bottom:max(15vw,185px);font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(26px,3vw,52px);line-height:1;letter-spacing:-.025em}
+.bolge:hover{color:#fff}
+.bolge:focus-visible{outline-offset:-6px;outline-color:#FFCB05}
+@media (hover:hover){.bolge-serit:hover .bolge{flex-grow:1}.bolge-serit .bolge:hover{flex-grow:1.7}}
+.talep{background:#04294C;color:#fff}
+.talep-koy{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 60%;display:block}
+.talep-ic{position:relative;z-index:3;padding-top:max(17vw,215px);padding-bottom:max(16.5vw,215px)}
+.talep-sol{max-width:860px}
+.talep:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,32,62,.6) 45%,transparent 78%)}
+.talep-ust{display:flex;flex-direction:column;gap:12px}
+.talep-izgara{margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.talep-izgara label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:15px;font-weight:600}
+.talep-izgara input,.talep-izgara select,.talep-izgara textarea{box-sizing:border-box;width:100%;min-width:0;height:52px;padding:0 14px;border:0;border-radius:10px;background:#ffffff;color:#0C2344;font-size:17px}
+.talep-izgara textarea{padding:14px;line-height:1.4;resize:vertical;min-height:52px}
+.talep-not{grid-column:span 2}
+.talep-dugme{min-height:56px;padding:0 30px;border:0;border-radius:10px;background:#FFCB05;color:#0C2344;font-weight:600;font-size:18px;cursor:pointer}
+.talep-dugme:hover{filter:brightness(1.06)}
+.talep a{color:#ffffff;text-underline-offset:4px}.talep a:hover{color:#FFCB05}
+.talep :focus-visible{outline-color:#FFCB05}
+.sss{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(40px,6vw,88px);align-items:start}
+.sss-yan{position:sticky;top:calc(var(--ust,0px) + 28px);transition:top .85s cubic-bezier(.45,.05,.2,1);display:flex;flex-direction:column;gap:16px}
+.sss details{border-bottom:1px solid #D5E3E8}
+.sss details:first-child{border-top:1px solid #D5E3E8}
+.sss summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;cursor:pointer;font-family:Montserrat,sans-serif;font-weight:600;font-size:19px;line-height:1.3}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary:hover{color:#00617C}
+.arti{flex:none;width:36px;height:36px;border-radius:50%;background:#EEF6F7;display:flex;align-items:center;justify-content:center;transition:transform .3s,background .3s}
+.sss details[open] .arti{transform:rotate(45deg);background:#FFCB05}
+.sss details p{margin:0 0 24px;max-width:62ch;font-size:17px;line-height:1.6;color:#334E60}
+#nasil{overflow-x:clip}
+.haftalar{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.hafta{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border:2px solid transparent;border-radius:12px;background:rgba(255,255,255,.62);color:#0C2344;text-align:left;font-size:15px;line-height:1.35;cursor:pointer;transition:background .2s,border-color .2s}
+.hafta b{font-size:16px;font-weight:600;white-space:nowrap}
+.hafta span{color:#3B5466}
+.hafta:hover:not(:disabled){background:#fff}
+.hafta[aria-pressed=true]{background:#fff;border-color:#FFCB05;box-shadow:0 8px 18px -10px rgba(12,55,80,.5)}
+.hafta:disabled{cursor:default;opacity:.55}
+.akart{height:312px;box-sizing:border-box;border-radius:16px;background:#fff;color:#0C2344;overflow:hidden;display:flex;flex-direction:column;outline:none;transition:opacity .45s,box-shadow .45s}
+.adim{display:flex;flex-direction:column;gap:24px}
+.adim-yazi{display:flex;gap:18px}
+.adim-yazi>div{display:flex;flex-direction:column;gap:8px}
+.adim-yazi h3{margin:0;font-weight:700;font-size:24px;line-height:1.2}
+.adim-yazi p{margin:0;font-size:18px;line-height:1.5}
+.adim-no{flex:none;font-family:Montserrat,sans-serif;font-weight:800;font-size:72px;line-height:.8;letter-spacing:-.04em}
+.akart.sirada{box-shadow:0 0 0 4px #FFCB05,0 22px 44px -18px rgba(8,40,80,.5)}
+.akart.bekliyor>*{opacity:.5}
+.adugme{flex:none;min-height:50px;width:100%;padding:0 16px;border:0;border-radius:10px;background:#E4F2F6;color:#0C2344;font-weight:600;font-size:17px;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.sirada .adugme{background:#FFCB05}
+.adugme:hover{filter:brightness(1.04);color:#0C2344}
+.a1{padding:20px;flex:1;display:flex;flex-direction:column;gap:12px}
+.a1 .a1-ust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.a1 label{min-width:0;padding:9px 14px;border-radius:10px;background:#EEF6F7;display:flex;flex-direction:column;font-size:15px;color:#4A6172}
+.a1 input,.a1 select{box-sizing:border-box;width:100%;min-width:0;height:30px;padding:0;border:0;background:transparent;color:#0C2344;font-size:17px;font-weight:600;cursor:pointer}
+.a1 .uyari{margin:auto 0 0;font-size:15px;line-height:1.35;color:#4A6172}
+.a1 .uyari.hata{color:#A3260C;font-weight:600}
+.a2-foto{position:relative;flex:1;min-height:0;background:#DCEBEE}
+.a2-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.a2-ok{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#0C2344;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.a2-ok.g{left:10px}.a2-ok.i{right:10px}
+.a2-sayi{position:absolute;left:12px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(12,35,68,.82);color:#fff;font-size:14px;font-weight:600}
+.a2-alt{padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.a2-satir{display:flex;justify-content:space-between;gap:12px;line-height:1.3}
+.a2-satir>span{display:flex;flex-direction:column}
+.a2-satir b{font-size:18px;font-weight:600}
+.a2-satir small{font-size:15px;color:#4A6172}
+.a2-satir>span:last-child{text-align:right;white-space:nowrap}
+.a3-bas{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 18px;background:#0C2344;color:#fff;font-family:Montserrat,sans-serif;font-weight:700;font-size:17px}
+.a3-bas small{font:600 13px Figtree,sans-serif;letter-spacing:.1em;opacity:.8}
+.a3{flex:1;padding:12px 18px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+.a3-yol{display:flex;align-items:center;gap:12px;font-family:Montserrat,sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
+.a3-yol i{flex:1;border-top:3px dotted rgba(0,112,143,.5)}
+.a3-yol small{font:500 15px Figtree,sans-serif;color:#4A6172}
+.a3-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:9px;border-top:2px dashed #D5E3E8;font-size:15px;color:#4A6172}
+.a3-top b{font-family:Montserrat,sans-serif;font-weight:800;font-size:23px;color:#0C2344;white-space:nowrap}
+.a3-kisi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.a3-kisi input{box-sizing:border-box;width:100%;min-width:0;height:46px;padding:0 12px;border:1px solid #8AA3AF;border-radius:10px;background:#fff;color:#0C2344;font-size:16px}
+.a3-kisi input::placeholder{color:#4A6172;opacity:1}
+.a4{flex:1;padding:22px;display:flex;flex-direction:column;gap:6px}
+.a4 .tik{width:56px;height:56px;border-radius:50%;background:#FFCB05;display:flex;align-items:center;justify-content:center;margin-bottom:8px;animation:tik .5s cubic-bezier(.3,1.5,.5,1)}
+.a4 b{font-family:Montserrat,sans-serif;font-size:22px;line-height:1.2}
+.a4 p{margin:0;font-size:16px;line-height:1.45;color:#4A6172}
+.a4 div{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.a4 button.adugme{background:#E4F2F6}
+@keyframes tik{from{transform:scale(.3);opacity:0}}
+@keyframes gelis{from{opacity:0;transform:translateY(10px)}}
+.yeni>*{animation:gelis .45s cubic-bezier(.22,.9,.28,1) backwards}
+.ucak-yol{position:absolute;width:200px;left:20%;top:-34px;transition:left 1.1s cubic-bezier(.45,.05,.25,1),top 1.1s cubic-bezier(.45,.05,.25,1),opacity .5s .5s}
+#akis[data-adim="2"] .ucak-yol{left:50%;top:-112px}
+#akis[data-adim="3"] .ucak-yol{left:calc(100% - 232px);top:-176px}
+#akis[data-adim="4"] .ucak-yol{left:118%;top:-330px;opacity:0}
+.rota{clip-path:inset(0 78% 0 0);transition:clip-path 1.1s cubic-bezier(.45,.05,.25,1)}
+#akis[data-adim="2"] .rota{clip-path:inset(0 48% 0 0)}
+#akis[data-adim="3"] .rota,#akis[data-adim="4"] .rota{clip-path:inset(0 0 0 0)}
+@media (max-width:999px){.ucak-yol,#akis[data-adim] .ucak-yol{left:auto;right:0;top:-232px;width:120px;opacity:1}}
+@media (max-width:999px){input[type=date]{position:relative}input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}}
+@media (max-width:480px){.a1 label{padding:9px 10px}.a1 input{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.yeni>*,.a4 .tik{animation:none}.ucak-yol,.rota,.akart{transition:none}}
+@media (max-width:999px){.talep-koy{object-position:74% 50%}.talep:after{background:rgba(4,32,62,.62)}.talep-sol{max-width:none}}
+@media (max-width:900px){.hakkinda,.rehber-izgara,.sss{grid-template-columns:minmax(0,1fr)}.sss-yan{position:static}.yorum-izgara{grid-template-columns:minmax(0,1fr)}.yorum-izgara .yorum:first-child{grid-row:auto}.talep-izgara{grid-template-columns:repeat(2,minmax(0,1fr))}.rehber-yan{grid-template-rows:none}.rkucuk .rfoto{height:170px;min-height:0}}
+@media (max-width:480px){.talep-izgara{gap:14px 12px}.talep-izgara input[type=date]{padding:0 8px;font-size:16px}.talep-izgara textarea{min-height:84px}.talep-not,.talep-alt,.talep-tam{grid-column:1/-1}.olgular{gap:0 18px}.olgular dd{font-size:18px}.rkucuk{grid-template-columns:120px minmax(0,1fr);gap:16px}.rkucuk .rfoto{height:110px}.rkucuk h3{font-size:18px !important}.hakkinda-foto img{height:260px !important}}
+@media (prefers-reduced-motion:reduce){.bolge{transition:none}}
+@media (max-width:700px){.bolge-serit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.bolge{height:290px}.kenar{width:760px}.talep-ic{padding-top:160px;padding-bottom:150px}.bolge span{bottom:22px}.bolge:nth-child(n+3){height:330px}.bolge:nth-child(n+3) span{bottom:138px}.bolge:nth-child(-n+2) img{object-position:50% 80%}}
 @media (prefers-reduced-motion:reduce){.dilim,.vnav{transition:none}.suzul,.ucak{animation:none}.dilim-kap,.dilim-kap.secili,.dilim-kap span,.limon-cark,.yil-ucak,.yil-ucak img,.yil-serit{transition:none}}
+/* BULUT HAREKETİ: bu blok silinirse bulutlar sabit kalır */
+.gezen{display:none}
+@media (prefers-reduced-motion:no-preference){
+.gok,.aralik{overflow:clip}
+.kenar,.bulut-alt{width:max(112%,1180px);will-change:transform}
+.kenar{box-shadow:0 -100px 0 0 #fff}
+@keyframes esU{from{transform:translateX(-53.8%)}to{transform:translateX(-46.2%)}}
+@keyframes esD{from{transform:translateX(-46.2%) scale(-1,-1)}to{transform:translateX(-53.8%) scale(-1,-1)}}
+@keyframes esA{from{transform:translateX(-53.8%) scaleY(-1)}to{transform:translateX(-46.2%) scaleY(-1)}}
+@keyframes esK{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+@keyframes gezS{0%{transform:translateX(52vw);opacity:0}25%,75%{opacity:.6}100%{transform:translateX(88vw);opacity:0}}@keyframes gez{from{transform:translateX(-110%)}to{transform:translateX(100vw)}}
+@keyframes acU{from{translate:0 30%}to{translate:0 0}}
+.kenar.ust{animation:esU 26s ease-in-out infinite alternate}
+.kenar.dip{animation:esD 32s ease-in-out infinite alternate}
+.bulut-alt{animation:esA 30s ease-in-out infinite alternate}
+.bulut-kat:before{inset:0 -5%;animation:esK 40s ease-in-out infinite alternate}
+.bolge span{bottom:max(12.6vw,140px)}.bolge-serit{height:clamp(600px,52vw,1000px)}
+.talep-ic{padding-top:max(19.5vw,235px);padding-bottom:max(18.5vw,230px)}
+.gezen{display:block;position:absolute;left:0;height:auto;pointer-events:none;will-change:transform}
+.gok .gezen{top:9%;width:clamp(150px,17vw,330px);animation:gez 80s linear -30s infinite}
+.talep .gezen{z-index:1;top:38%;width:clamp(170px,22vw,420px);opacity:0;animation:gezS 46s linear -14s infinite}
+@supports (animation-timeline:view()){
+.kenar.ust{animation:esU 26s ease-in-out infinite alternate,acU linear both;animation-timeline:auto,view();animation-range:normal,entry 0% cover 55%}
+}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:700px){.kenar{width:860px}.bolge-serit{height:auto}.talep-ic{padding-top:180px;padding-bottom:170px}.bolge span{bottom:22px}.bolgeler .kenar{height:96px}.bolge:nth-child(n+3){height:340px}.bolge:nth-child(n+3) span{bottom:112px}}
+/* BULUT HAREKETİ SONU */
 </style>
 </helmet>
 <div style="min-height: 100vh; display: flex; flex-direction: column; background: #ffffff; color: #0C2344; font-family: Figtree, system-ui, sans-serif">
 <section style="position: relative; min-height: 760px; display: flex; flex-direction: column; color: #ffffff; overflow: hidden; background: #0C2344">
 <video ref="{{ setVideo }}" src="{{ src }}" poster="medya/giris.jpg" autoPlay="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" preload="auto" onEnded="{{ next }}" onCanPlay="{{ ensurePlay }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0C2344"></video>
 <div aria-hidden="true" class="perde" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(12,35,68,0.62) 0%, rgba(12,35,68,0.12) 24%, rgba(12,35,68,0.42) 48%, rgba(12,35,68,0.84) 100%)"></div>
-<header style="position: relative">
-<div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between">
-<a href="./" class="logo-ana" style="display: flex; align-items: center; gap: 14px; color: #ffffff; text-decoration: none"><img src="medya/amblem.webp" alt="" style="width: 68px; height: 71px; display: block"><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1">KALKAN LİMON</span><span style="font-size: 16px; font-weight: 500">Turizm &amp; Seyahat</span></span></a>
+<header class="ust-ana">
+<div class="ust-ic" style="max-width: 1440px; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between">
+<a href="./" class="logo-ana" style="display: flex; align-items: center; gap: 14px; color: #ffffff; text-decoration: none"><img src="medya/amblem.webp" alt="" style="display: block"><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1">KALKAN LİMON</span><span style="font-size: 16px; font-weight: 500">Turizm &amp; Seyahat</span></span></a>
 <button type="button" class="menu-dugme" aria-expanded="{{ menuAcik }}" onClick="{{ menuDegis }}" style="height: 44px; padding: 0 18px; align-items: center; border: 1px solid #ffffff; border-radius: 10px; background: rgba(12,35,68,0.4); color: #ffffff; font-weight: 600; cursor: pointer">Menü</button>
-<nav class="{{ menuSinif }}" aria-label="Ana menü" style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center">
-<a href="#villalar" style="padding: 12px 14px; color: #ffffff; text-decoration: none; font-weight: 500">Villalar</a>
+<nav class="{{ menuSinif }}" aria-label="Ana menü">
+<a href="villalar.html" style="padding: 12px 14px; color: #ffffff; text-decoration: none; font-weight: 500">Villalar</a>
 <a href="#bolgeler" style="padding: 12px 14px; color: #ffffff; text-decoration: none; font-weight: 500">Bölgeler</a>
-<a href="#nasil" style="padding: 12px 14px; color: #ffffff; text-decoration: none; font-weight: 500">Nasıl çalışır</a>
+<a href="rehber.html" style="padding: 12px 14px; color: #ffffff; text-decoration: none; font-weight: 500">Rehber</a>
+<a href="iletisim.html" style="padding: 12px 14px; color: #ffffff; text-decoration: none; font-weight: 500">İletişim</a>
+<span class="dil" role="group" aria-label="Dil"><a href="#dil-tr" lang="tr" aria-label="Türkçe" aria-current="true">TR</a><a href="#dil-en" lang="en" aria-label="English">EN</a><a href="#dil-ru" lang="ru" aria-label="Русский">RU</a></span>
 <a href="#whatsapp" style="margin-left: 8px; padding: 12px 18px; background: #ffffff; color: #0C2344; text-decoration: none; font-weight: 600; border-radius: 10px">WhatsApp ile yazın</a>
 </nav>
 </div>
 </header>
-<div style="position: relative; margin-top: auto; width: 100%; max-width: 1240px; box-sizing: border-box; margin-left: auto; margin-right: auto; padding: 40px 24px 48px; display: flex; flex-direction: column; gap: 28px">
+<div style="position: relative; margin-top: auto; width: 100%; max-width: 1440px; box-sizing: border-box; margin-left: auto; margin-right: auto; padding: 140px clamp(20px, 3.5vw, 56px) 48px; display: flex; flex-direction: column; gap: 28px">
 <div style="max-width: 780px; display: flex; flex-direction: column; gap: 14px">
 <h1 style="margin: 0; font-weight: 800; font-size: clamp(36px, 5.2vw, 66px); line-height: 1.04; letter-spacing: -0.025em">Elle seçilmiş villalarda, size ait bir tatil</h1>
-<p style="margin: 0; max-width: 600px; font-size: 20px; line-height: 1.5; color: #ffffff">Tarihinizi seçin, müsait villaları görün, talebinizi gönderin. Gerisini ekibimiz sizinle birlikte halleder.</p>
+<p style="margin: 0; max-width: 600px; font-size: 20px; line-height: 1.5; color: #ffffff">Tarihinizi seçin, müsait villaları görün, talebinizi gönderin. Gerisi sizinle birlikte adım adım halledilir.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: -8px">
 <sc-for list="{{ clips }}" as="c" hint-placeholder-count="6">
 <button type="button" aria-label="{{ c.label }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="{{ c.bar }}"></span></button>
@@ -96,13 +289,14 @@ input,select,textarea,button{font:inherit}
 <select style="height: 36px; padding: 0; border: 0; background: #ffffff; color: #0C2344; font-size: 17px">
 <option>2 kişi</option><option>4 kişi</option><option>6 kişi</option><option>8 kişi</option><option>10+ kişi</option>
 </select></label>
-<a href="#villalar" style="flex: 1 0 180px; min-height: 60px; display: flex; align-items: center; justify-content: center; background: #FFCB05; color: #0C2344; font-weight: 600; font-size: 18px; text-decoration: none; border-radius: 10px">Villa ara</a>
+<a href="villalar.html" class="villa-ara" style="flex: 1 0 180px; min-height: 60px; display: flex; align-items: center; justify-content: center; background: #FFCB05; color: #0C2344; font-weight: 600; font-size: 18px; text-decoration: none; border-radius: 10px">Villa ara</a>
 </form>
 </div>
 </section>
 
-<section style="background: #E4F2F6; overflow: hidden">
-<div class="ay-ic" style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: clamp(40px, 5.3vw, 72px) 24px; display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 6vw, 88px); align-items: center">
+<section class="gok">
+<img class="gezen" src="medya/bulut-a.webp" alt="" aria-hidden="true">
+<div class="ay-ic" style="position: relative; z-index: 1; max-width: 1440px; box-sizing: border-box; margin: 0 auto; padding: clamp(40px, 5.3vw, 72px) clamp(20px, 3.5vw, 56px) clamp(120px, 15vw, 290px); display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 6vw, 88px); align-items: center">
 <div class="cark-yan" style="flex: 1 1 320px; max-width: 520px; min-width: 0; display: flex; flex-direction: column; gap: 30px">
 <div class="limon-kap" style="border-radius: 50%; box-shadow: 0 24px 46px -14px rgba(12,55,80,.42), 0 4px 10px rgba(12,55,80,.16)"><div class="limon-cark" role="group" aria-label="Tatil ayını seçin" style="position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; background: url(medya/cark.webp) 0 0 / 100% 100%; transform: {{ limonDon }}; font-size: clamp(15px, 1.5vw, 20px)">
 <sc-for list="{{ dilimler }}" as="d" hint-placeholder-count="12">
@@ -125,24 +319,29 @@ input,select,textarea,button{font:inherit}
 <div ref="{{ yumusak0 }}" aria-live="polite" style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: clamp(56px, 7.4vw, 100px); line-height: 0.95; letter-spacing: -0.04em">{{ ayAdi }}</div>
 </div>
 <p ref="{{ yumusak1 }}" aria-live="polite" style="margin: -8px 0 0; font-size: 20px; line-height: 1.45">{{ ayOzet }}</p>
+<div class="haftalar" role="group" aria-label="Hafta seçin">
+<sc-for list="{{ haftalar }}" as="h" hint-placeholder-count="4"><button type="button" class="hafta" aria-pressed="{{ h.on }}" disabled="{{ h.yok }}" onClick="{{ h.sec }}"><b>{{ h.ad }}</b><span>{{ h.bos }}</span><span>{{ h.fiyat }}</span></button></sc-for>
+</div>
 <div ref="{{ yumusak2 }}" style="display: flex; flex-direction: column; gap: 10px; min-height: 272px">
 <sc-for list="{{ ayVillalar }}" as="a" hint-placeholder-count="3">
-<a href="#yakinda" style="display: flex; align-items: center; gap: 16px; padding: 8px 20px 8px 8px; background: #ffffff; border-radius: 12px; color: #0C2344; text-decoration: none"><img src="{{ a.img }}" alt="" style="width: 92px; height: 68px; object-fit: cover; border-radius: 8px; display: block; flex: none"><span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 18px">{{ a.ad }}</span><span style="font-size: 15px; color: #4A6172">{{ a.yer }}</span></span><span style="font-weight: 600; font-size: 18px; white-space: nowrap">{{ a.fiyat }} ₺</span></a>
+<a href="{{ a.link }}" style="display: flex; align-items: center; gap: 16px; padding: 8px 20px 8px 8px; background: #ffffff; border-radius: 12px; color: #0C2344; text-decoration: none"><img src="{{ a.img }}" alt="" style="width: 92px; height: 68px; object-fit: cover; border-radius: 8px; display: block; flex: none"><span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 18px">{{ a.ad }}</span><span style="font-size: 15px; color: #4A6172">{{ a.yer }}</span></span><span style="display: flex; flex-direction: column; text-align: right; white-space: nowrap"><span style="font-weight: 600; font-size: 18px">{{ a.fiyat }} ₺</span><span style="font-size: 15px; color: #4A6172">7 gece</span></span></a>
 </sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
-<a href="#villalar" style="padding: 17px 26px; background: #0C2344; color: #ffffff; font-weight: 600; font-size: 18px; text-decoration: none; border-radius: 10px">{{ ayDugme }}</a>
+<a href="{{ ayLink }}" style="padding: 17px 26px; background: #0C2344; color: #ffffff; font-weight: 600; font-size: 18px; text-decoration: none; border-radius: 10px">{{ ayDugme }}</a>
 <span style="flex: 1 1 200px; font-size: 16px; line-height: 1.4">{{ ayNot }}</span>
 </div>
 </div>
 </div>
+<img class="bulut-alt" src="medya/bulut-ust.webp" alt="" aria-hidden="true">
 </section>
 
-<main style="max-width: 1240px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: clamp(56px, 7vw, 88px) 24px clamp(64px, 7vw, 96px); display: flex; flex-direction: column; gap: clamp(60px, 7vw, 96px)">
+<main>
+<div class="bulut-kat"><div class="kap">
 <section id="villalar" style="display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between">
-<h2 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.015em">Nasıl bir villa arıyorsunuz?</h2>
-<a href="#villalar" style="font-weight: 600; font-size: 17px; padding: 10px 0">Tüm villaları gör</a>
+<h2 class="bas-h2">Nasıl bir villa arıyorsunuz?</h2>
+<a href="villalar.html" style="font-weight: 600; font-size: 17px; padding: 10px 0">Tüm villaları gör</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <sc-for list="{{ secenekler }}" as="s" hint-placeholder-count="6">
@@ -153,13 +352,13 @@ input,select,textarea,button{font:inherit}
 <sc-for list="{{ villas }}" as="v" hint-placeholder-count="8">
 <article class="vcard" style="display: flex; flex-direction: column; gap: 12px">
 <div style="position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #DCEBEE">
-<a href="#yakinda" aria-label="{{ v.ad }} detayları" style="position: absolute; inset: 0"><img src="{{ v.img }}" alt="{{ v.alt }}" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<a href="{{ v.link }}" aria-label="{{ v.ad }} detayları" style="position: absolute; inset: 0"><img src="{{ v.img }}" alt="{{ v.alt }}" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
 <button type="button" class="vnav" aria-label="Önceki fotoğraf" onClick="{{ v.prev }}" style="position: absolute; left: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 32px; height: 32px; border-radius: 999px; background: #ffffff; color: #0C2344; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></span></button>
 <button type="button" class="vnav" aria-label="Sonraki fotoğraf" onClick="{{ v.next }}" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 32px; height: 32px; border-radius: 999px; background: #ffffff; color: #0C2344; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></span></button>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 6px; pointer-events: none"><sc-for list="{{ v.noktalar }}" as="n" hint-placeholder-count="4"><span style="{{ n.stil }}"></span></sc-for></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px">
-<h3 style="margin: 0; font-size: 19px; line-height: 1.25"><a href="#yakinda" style="color: #0C2344; text-decoration: none">{{ v.ad }}</a></h3>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.25"><a href="{{ v.link }}" style="color: #0C2344; text-decoration: none">{{ v.ad }}</a></h3>
 <div style="color: #4A6172; font-size: 16px">{{ v.yer }}</div>
 <div style="color: #00617C; font-size: 15px">{{ v.oz }}</div>
 <div style="font-weight: 600; font-size: 18px; margin-top: 4px">{{ v.fiyatYazi }} ₺ <span style="font-weight: 400; font-size: 15px; color: #4A6172">{{ v.fiyatNot }}</span></div>
@@ -169,15 +368,131 @@ input,select,textarea,button{font:inherit}
 </div>
 </section>
 
-<section id="bolgeler" style="display: flex; flex-direction: column; gap: 28px">
-<h2 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.015em">Bölgeler</h2>
-<div class="bolge-izgara" style="display: flex; flex-wrap: wrap; gap: 24px 16px">
-<a href="#yakinda" style="flex: 2.4 1 300px; display: flex; flex-direction: column; gap: 12px; color: #0C2344; text-decoration: none"><img src="medya/bolge-kalkan.webp" alt="Kalkan bölgesinden bir manzara" style="width: 100%; height: clamp(230px, 30vw, 400px); object-fit: cover; border-radius: 14px; display: block; background: #DCEBEE"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 24px">Kalkan</span></a>
-<a href="#yakinda" style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; color: #0C2344; text-decoration: none"><img src="medya/bolge-kas.webp" alt="Kaş bölgesinden bir manzara" style="width: 100%; height: clamp(230px, 30vw, 400px); object-fit: cover; border-radius: 14px; display: block; background: #DCEBEE"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 24px">Kaş</span></a>
-<a href="#yakinda" style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; color: #0C2344; text-decoration: none"><img src="medya/bolge-fethiye.webp" alt="Fethiye bölgesinden bir manzara" style="width: 100%; height: clamp(230px, 30vw, 400px); object-fit: cover; border-radius: 14px; display: block; background: #DCEBEE"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 24px">Fethiye</span></a>
-<a href="#yakinda" style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; color: #0C2344; text-decoration: none"><img src="medya/bolge-marmaris.webp" alt="Marmaris bölgesinden bir manzara" style="width: 100%; height: clamp(230px, 30vw, 400px); object-fit: cover; border-radius: 14px; display: block; background: #DCEBEE"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 24px">Marmaris</span></a>
+<section id="hakkimizda" class="hakkinda">
+<div class="hakkinda-foto" style="position: relative">
+<img src="medya/villa-begonvil-4.webp" alt="Taş avlulu, begonvilli bir villa bahçesi" style="position: relative; width: 100%; height: clamp(320px, 36vw, 640px); object-fit: cover; object-position: 50% 78%; border-radius: 0 18px 0 0; display: block; background: #DCEBEE">
+<span style="position: absolute; right: 16px; top: 16px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #0C2344; font-size: 15px; font-weight: 600">Ofis fotoğrafı eklenecek</span><div class="foto-bulut" aria-hidden="true"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 class="bas-h2">Kimden kiralıyorsunuz</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Kalkan Limon Turizm &amp; Seyahat, Kalkan’da yerleşik, TÜRSAB belgeli bir seyahat acentesidir. Sitedeki her villa ilana alınmadan önce yerinde görülür; fotoğraflar ve bilgiler o ziyarette hazırlanır.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Gönderdiğiniz talep aynı gün yanıtlanır. Ödeme yapmadan önce villa, tarih ve iptal koşullarını içeren sözleşme size gönderilir.</p>
+<dl class="olgular">
+<div><dt>TÜRSAB belge no</dt><dd>Eklenecek</dd></div>
+<div><dt>Kalkan’da ofis</dt><dd>Adres eklenecek</dd></div>
+<div><dt>Kalkan’da</dt><dd>00 yıldır</dd></div>
+<div><dt>İlandaki villa</dt><dd>00 villa</dd></div>
+</dl>
+<a href="iletisim.html" class="ok-link" style="align-self: flex-start">İletişim bilgileri<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 </section>
+
+<h2 id="bolgeler" class="bas-h2">Bölgeler</h2>
+</div></div>
+
+<section class="aralik bolgeler" aria-labelledby="bolgeler">
+<div class="bolge-serit">
+<a href="bolge.html?b=kalkan" class="bolge bolge-kalkan"><img src="medya/bolge-kalkan.webp" alt="Kalkan bölgesinden bir manzara" loading="lazy"><span>Kalkan</span></a>
+<a href="bolge.html?b=kas" class="bolge bolge-kas"><img src="medya/bolge-kas.webp" alt="Kaş bölgesinden bir manzara" loading="lazy"><span>Kaş</span></a>
+<a href="bolge.html?b=fethiye" class="bolge bolge-fethiye"><img src="medya/bolge-fethiye.webp" alt="Fethiye bölgesinden bir manzara" loading="lazy"><span>Fethiye</span></a>
+<a href="bolge.html?b=marmaris" class="bolge bolge-marmaris"><img src="medya/bolge-marmaris.webp" alt="Marmaris bölgesinden bir manzara" loading="lazy"><span>Marmaris</span></a>
+</div>
+<img class="kenar ust" src="medya/bulut-kenar.webp" alt="" aria-hidden="true"><img class="kenar dip" src="medya/bulut-kenar.webp" alt="" aria-hidden="true">
+</section>
+
+<div class="bulut-kat"><div class="kap">
+<section id="rehber" style="display: flex; flex-direction: column; gap: 28px">
+<div class="bas-sat">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 class="bas-h2">Kalkan’da nereye gidilir</h2>
+<p style="margin: 0; font-size: 18px; color: #4A6172">Koylar, antik kentler ve ulaşım: yola çıkmadan önce bilmeniz gerekenler.</p>
+</div>
+<a href="rehber.html" class="ok-link">Tüm rehber<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="rehber-izgara">
+<a href="rehber-yazi.html?y=kalkan-gezilecek-yerler" class="rkart" style="display: flex; flex-direction: column; gap: 10px">
+<div class="rfoto" style="aspect-ratio: 16 / 10"><img src="medya/rehber-kanyon-plaj.webp" alt="" loading="lazy"></div>
+<span class="rmeta" style="margin-top: 6px">Gezilecek yerler · 9 dk okuma</span>
+<h3 style="font-weight: 700; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.01em">Kalkan’da gezilecek 8 yer</h3>
+<span style="font-size: 17px; line-height: 1.5; color: #4A6172">Kaputaş’tan Patara’ya, Kalkan’dan bir saatte ulaşabileceğiniz koylar, antik kentler ve köyler.</span>
+</a>
+<div class="rehber-yan">
+<a href="rehber-yazi.html?y=dalaman-kalkan-ulasim" class="rkart rkucuk">
+<div class="rfoto"><img src="medya/rehber-sahil-yolu.webp" alt="" loading="lazy"></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="rmeta">Ulaşım · 4 dk okuma</span><h3 style="font-weight: 700; font-size: 20px; line-height: 1.25">Dalaman Havalimanı’ndan Kalkan’a nasıl gidilir?</h3><span style="font-size: 16px; line-height: 1.5; color: #4A6172">Transfer, otobüs ve araç kiralama seçenekleri, yol süresi.</span></div>
+</a>
+<a href="rehber-yazi.html?y=kas-koylar" class="rkart rkucuk">
+<div class="rfoto"><img src="medya/bolge-kas.webp" alt="" loading="lazy"></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="rmeta">Koylar ve plajlar · 7 dk okuma</span><h3 style="font-weight: 700; font-size: 20px; line-height: 1.25">Kaş’ta denize girilecek en güzel koylar</h3><span style="font-size: 16px; line-height: 1.5; color: #4A6172">Kalabalıktan uzak, berrak sulu küçük koylar ve nasıl gidileceği.</span></div>
+</a>
+</div>
+</div>
+</section>
+
+<section id="yorumlar" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px">
+<h2 class="bas-h2">Misafirler ne dedi</h2>
+<span style="font-size: 15px; color: #4A6172">Örnek yorumlardır; gerçek misafir yorumları eklenecek.</span>
+</div>
+<div class="yorum-izgara">
+<figure class="yorum"><div class="yildiz" role="img" aria-label="5 üzerinden 5 yıldız">★★★★★</div><p>Fotoğraflarda ne gördüysek o. Havuz tertemizdi, girişte her şey hazırdı. Sorduğumuz her soruya aynı gün cevap aldık.</p><figcaption><b>A. K.</b> · İstanbul, temmuz</figcaption></figure>
+<figure class="yorum"><div class="yildiz" role="img" aria-label="5 üzerinden 5 yıldız">★★★★★</div><p>Çocuklarla çok rahat ettik. Merkeze yakın ama akşamları sessiz. Seneye aynı haftayı şimdiden ayırttık.</p><figcaption><b>S. D.</b> · Ankara, ağustos</figcaption></figure>
+<figure class="yorum"><div class="yildiz" role="img" aria-label="5 üzerinden 5 yıldız">★★★★★</div><p>Rezervasyondan anahtar teslimine kadar her adım anlatıldı. Depozito çıkış günü iade edildi.</p><figcaption><b>M. T.</b> · İzmir, eylül</figcaption></figure>
+</div>
+</section>
+
+</div></div>
+
+<section id="talep" class="aralik talep" aria-labelledby="talep-baslik">
+<img class="talep-koy" src="medya/koy-kusbakisi.webp" alt="" aria-hidden="true" loading="lazy">
+<img class="gezen" src="medya/bulut-a.webp" alt="" aria-hidden="true">
+<img class="kenar ust" src="medya/bulut-kenar.webp" alt="" aria-hidden="true"><img class="kenar dip" src="medya/bulut-kenar.webp" alt="" aria-hidden="true">
+<div class="kap talep-ic"><div class="talep-sol">
+<div class="talep-ust">
+<h2 id="talep-baslik" style="margin: 0; font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em">Aradığınız villayı bulamadınız mı?</h2>
+<p style="margin: 0; max-width: 560px; font-size: 19px; line-height: 1.5; color: rgba(255,255,255,0.88)">Tarihinizi ve ne aradığınızı yazın; size uygun villalar aynı gün gönderilir.</p>
+</div>
+<div hidden="{{ talepBitti }}">
+<form class="talep-izgara" onSubmit="{{ talepGonder }}">
+<label>Giriş tarihi<input type="date" name="giris" min="{{ bugun }}"></label>
+<label>Çıkış tarihi<input type="date" name="cikis" min="{{ bugun }}"></label>
+<label>Kişi sayısı<select name="kisi"><option>Seçin</option><option>1–2 kişi</option><option>3–4 kişi</option><option>5–6 kişi</option><option>7–8 kişi</option><option>9 kişi ve üstü</option></select></label>
+<label>Bütçe<select name="butce"><option>Fark etmez</option><option>Gecelik 10.000 ₺’ye kadar</option><option>Gecelik 10.000–20.000 ₺</option><option>Gecelik 20.000 ₺ üstü</option></select></label>
+<label class="talep-tam">Adınız<input type="text" name="ad" required></label>
+<label class="talep-tam">Telefon<input type="tel" name="telefon" required inputMode="tel"></label>
+<label class="talep-not">Kısa not<textarea name="not" rows="1" placeholder="Ör. deniz manzaralı, korunaklı havuz"></textarea></label>
+<div class="talep-alt" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 8px">
+<button type="submit" class="talep-dugme">Talep oluştur</button>
+<a href="#whatsapp" style="font-weight: 600; font-size: 17px">ya da WhatsApp’tan yazın</a>
+<span style="font-size: 16px; color: rgba(255,255,255,0.75)">Yalnızca ad ve telefon zorunlu. Talep için ödeme alınmaz.</span>
+</div>
+</form>
+</div>
+<div id="talep-onay" tabIndex="-1" role="status" hidden="{{ talepAcik }}" style="position: relative; z-index: 1; margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; outline: none">
+<span aria-hidden="true" style="flex: none; width: 60px; height: 60px; border-radius: 50%; background: #FFCB05; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0C2344" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 22px">Talebiniz alındı (örnek).</span><span style="font-size: 17px; color: rgba(255,255,255,0.82)">Bu form, panel kurulunca çalışacak.</span></div>
+<button type="button" onClick="{{ talepYeni }}" style="min-height: 48px; padding: 0 20px; border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; background: transparent; color: #ffffff; font-weight: 600; font-size: 16px; cursor: pointer">Yeni talep</button>
+</div>
+</div></div>
+</section>
+
+<div class="bulut-kat son"><div class="kap">
+<section id="sss" class="sss">
+<div class="sss-yan">
+<h2 class="bas-h2">Sık sorulan sorular</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A6172">Oranlar ve süreler örnektir; acentenin kesin koşullarıyla güncellenecek.</p>
+<p style="margin: 8px 0 0; font-size: 18px; line-height: 1.5">Başka sorunuz mu var?<br><a href="iletisim.html" class="ok-link" style="padding-top: 4px">İletişim<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+<div>
+<details name="sss"><summary>Ödeme nasıl yapılır?<span class="arti" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C2344" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>Villa ve tarihler teyit edildikten sonra sözleşme ve hesap bilgileri size gönderilir. Ön ödeme havale ya da EFT ile yapılır, kalan tutar girişten önce ödenir.</p></details>
+<details name="sss"><summary>Ön ödeme ne kadar?<span class="arti" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C2344" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>Toplam konaklama bedelinin %30’u ön ödeme olarak alınır. Talep gönderirken hiçbir ödeme alınmaz.</p></details>
+<details name="sss"><summary>Depozito alınıyor mu?<span class="arti" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C2344" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>Evet, 5.000 ₺ hasar depozitosu alınır. Çıkış günü villa kontrol edildikten sonra iade edilir.</p></details>
+<details name="sss"><summary>İptal edersem ücret iade edilir mi?<span class="arti" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C2344" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>Girişe 30 gün kalana kadar iptal ederseniz ön ödemenin tamamı, 30 ile 15 gün arasında yarısı iade edilir. Son 15 günde iade yapılmaz; tarih değişikliği sorulabilir.</p></details>
+<details name="sss"><summary>Havuz ısıtılıyor mu?<span class="arti" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C2344" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>Isıtmalı havuzlu villalarda havuz istek üzerine ısıtılır; nisan, mayıs, ekim ve kasım gibi serin aylarda işe yarar. Ücreti villaya göre değişir ve talep sırasında bildirilir.</p></details>
+<details name="sss"><summary>Havalimanı transferi var mı?<span class="arti" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C2344" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>Dalaman Havalimanı Kalkan’a 115 km, yol yaklaşık iki saat sürer. İstenirse özel transfer ayarlanır; ücreti kişi sayısına göre talep sırasında bildirilir.</p></details>
+</div>
+</section>
+</div></div>
 </main>
 <section id="nasil" style="position: relative; z-index: 1; margin-top: -2px; color: #0C2344">
 <div aria-hidden="true" style="position: absolute; inset: 0 0 60px; overflow: hidden; background: linear-gradient(180deg, #ffffff 8px, #2E9BE0 48px, #3CA4E5 30%, #4AADE9 60%)">
@@ -187,23 +502,24 @@ input,select,textarea,button{font:inherit}
 <img class="bulut-sag" src="medya/bulut-b.webp" alt="" style="position: absolute; right: -5%; top: 38%; width: clamp(190px, 24vw, 420px); height: auto; display: block">
 </div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -2px; height: 8px; background: #ffffff"></div>
-<div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; position: relative; z-index: 2; padding: clamp(116px, 17vw, 330px) 24px clamp(12px, 2vw, 32px)">
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(42px, 6vw, 80px); line-height: 1; letter-spacing: -0.035em">Nasıl çalışır</h2>
-<div style="position: relative; margin-top: clamp(32px, 2vw, 40px)">
+<div style="max-width: 1440px; box-sizing: border-box; margin: 0 auto; position: relative; z-index: 2; padding: clamp(116px, 17vw, 330px) clamp(20px, 3.5vw, 56px) clamp(12px, 2vw, 32px)">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(42px, 6vw, 80px); line-height: 1; letter-spacing: -0.035em">Hızlı kirala</h2>
+<p style="margin: 14px 0 0; font-size: 20px; line-height: 1.45; font-weight: 500">Üç adımda talebinizi gönderin. Bu aşamada ödeme alınmaz.</p>
+<div id="akis" style="position: relative; margin-top: clamp(32px, 2vw, 40px)">
 <div class="suzul" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><svg class="rota" aria-hidden="true" viewBox="0 0 1192 260" preserveAspectRatio="none" style="position: absolute; left: 0; top: -130px; width: 100%; height: 260px; filter: blur(1.5px)"><defs><linearGradient id="iz" gradientUnits="userSpaceOnUse" x1="180" y1="0" x2="975" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"></stop><stop offset="1" stop-color="#ffffff" stop-opacity="0.9"></stop></linearGradient></defs><path d="M180 238C330 120 450 196 600 150S840 78 975 64" fill="none" stroke="url(#iz)" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg>
-<img class="ucak" src="medya/ucak.webp" alt="" style="position: absolute; right: 0; top: -140px; width: 240px; height: auto; display: block"></div>
+<div class="ucak-yol"><img class="ucak" src="medya/ucak.webp" alt="" style="width: 100%; height: auto; display: block"></div></div>
 <ol class="adimlar" style="position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 56px 36px; align-items: start">
-<li style="display: flex; flex-direction: column; gap: 24px">
-<div class="ornek" aria-hidden="true" style="height: 250px; border-radius: 16px; overflow: hidden; background: #ffffff; color: #0C2344; display: flex; flex-direction: column"><img src="medya/villa-zeytin-1.webp" alt="" style="flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; display: block"><div style="padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-weight: 600; font-size: 18px">Villa Zeytin</span><span style="font-size: 16px; color: #00617C; font-weight: 500">Müsait</span></div></div>
-<div style="display: flex; gap: 18px"><span style="flex: none; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 72px; line-height: 0.8; letter-spacing: -0.04em; color: #0C2344">1</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-weight: 700; font-size: 24px; line-height: 1.2">Villanızı seçin</h3><p style="margin: 0; font-size: 18px; line-height: 1.5">Bölge, tarih ve özelliklere göre filtreleyin; müsaitlik takvimini anında görün.</p></div></div>
+<li class="adim" id="adim-1">
+<div class="akart" id="akis-1" tabIndex="-1" role="group" aria-label="1. adım: Tarihinizi seçin"></div>
+<div class="adim-yazi"><span class="adim-no">1</span><div><h3>Tarihinizi seçin</h3><p>Giriş, çıkış ve kişi sayısını girin. Limondan seçtiğiniz hafta hazır gelir, dilerseniz değiştirin.</p></div></div>
 </li>
-<li style="display: flex; flex-direction: column; gap: 24px">
-<div class="ornek" aria-hidden="true" style="height: 250px; box-sizing: border-box; border-radius: 16px; background: #ffffff; color: #0C2344; padding: 20px; display: flex; flex-direction: column; gap: 12px; justify-content: space-between"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><span style="padding: 10px 14px; border-radius: 10px; background: #EEF6F7; display: flex; flex-direction: column"><span style="font-size: 15px; color: #4A6172">Giriş</span><span style="font-weight: 600; font-size: 18px">12 Haziran</span></span><span style="padding: 10px 14px; border-radius: 10px; background: #EEF6F7; display: flex; flex-direction: column"><span style="font-size: 15px; color: #4A6172">Çıkış</span><span style="font-weight: 600; font-size: 18px">19 Haziran</span></span></div><div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px; font-size: 17px"><span>7 gece, 4 kişi</span><span style="font-weight: 600; font-size: 20px">106.400 ₺</span></div><span style="height: 56px; border-radius: 10px; background: #FFCB05; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 18px">Talep gönder</span></div>
-<div style="display: flex; gap: 18px"><span style="flex: none; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 72px; line-height: 0.8; letter-spacing: -0.04em; color: #0C2344">2</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-weight: 700; font-size: 24px; line-height: 1.2">Talebinizi gönderin</h3><p style="margin: 0; font-size: 18px; line-height: 1.5">Formu doldurun ya da WhatsApp'tan yazın. Bu aşamada ödeme alınmaz.</p></div></div>
+<li class="adim" id="adim-2">
+<div class="akart" id="akis-2" tabIndex="-1" role="group" aria-label="2. adım: Villanızı seçin"></div>
+<div class="adim-yazi"><span class="adim-no">2</span><div><h3>Villanızı seçin</h3><p>O tarihlerde boş olan villalar, kalacağınız gecelerin toplam fiyatıyla gelir.</p></div></div>
 </li>
-<li style="display: flex; flex-direction: column; gap: 24px">
-<div class="ornek" aria-hidden="true" style="height: 250px; box-sizing: border-box; border-radius: 16px; background: #ffffff; color: #0C2344; padding: 22px; display: flex; flex-direction: column; justify-content: space-between"><span style="width: 64px; height: 64px; border-radius: 50%; background: #FFCB05; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0C2344" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2">Tarihleriniz onaylandı</span><span style="font-size: 17px; line-height: 1.45; color: #4A6172">Villa Zeytin, 12 Haziran ile 19 Haziran arası sizin için ayrıldı.</span></div></div>
-<div style="display: flex; gap: 18px"><span style="flex: none; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 72px; line-height: 0.8; letter-spacing: -0.04em; color: #0C2344">3</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-weight: 700; font-size: 24px; line-height: 1.2">Onay ve ödeme</h3><p style="margin: 0; font-size: 18px; line-height: 1.5">Ekibimiz müsaitliği teyit eder, ön ödeme için bilgileri size iletir.</p></div></div>
+<li class="adim" id="adim-3">
+<div class="akart" id="akis-3" tabIndex="-1" role="group" aria-label="3. adım: Talebinizi gönderin"></div>
+<div class="adim-yazi"><span class="adim-no">3</span><div><h3>Talebinizi gönderin</h3><p>Bu aşamada ödeme alınmaz. Müsaitlik teyit edilince ön ödeme bilgileri size iletilir.</p></div></div>
 </li>
 </ol>
 </div>
@@ -211,11 +527,13 @@ input,select,textarea,button{font:inherit}
 <div class="batis" aria-hidden="true" style="position: relative; z-index: 1; height: clamp(350px, 49vw, 1000px); margin-bottom: -60px"><div style="position: absolute; inset: 0; overflow: hidden"><div class="su plaj" style="position: absolute; inset: 0 -2px"><img src="medya/plaj-gok.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 90% 100%; display: block"></div></div><img class="bulut-sol" src="medya/bulut-a.webp" alt="" style="position: absolute; left: 5%; top: 16%; width: 25%; height: auto; display: block"><img class="bulut-sol" src="medya/bulut-c.webp" alt="" style="position: absolute; left: 37%; top: 12%; width: 11%; height: auto; display: block"></div>
 </section>
 <footer style="position: relative; margin-top: -2px; background: #ECCC9F url(medya/kum.webp) 0 0 / 827px auto; color: #0C2344">
-<div class="alt-izgara" style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 72px 24px 56px; display: flex; flex-wrap: wrap; gap: 40px 72px; justify-content: space-between; font-size: 16px; line-height: 1.5">
+<div class="alt-izgara" style="max-width: 1440px; box-sizing: border-box; margin: 0 auto; padding: 72px clamp(20px, 3.5vw, 56px) 56px; display: flex; flex-wrap: wrap; gap: 40px 72px; justify-content: space-between; font-size: 16px; line-height: 1.5">
 <div style="display: flex; align-items: center; gap: 20px"><img src="medya/amblem.webp" alt="" style="width: 104px; height: 108px; display: block"><div style="display: flex; flex-direction: column; gap: 2px"><strong style="color: #0C2344; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1">KALKAN LİMON</strong><span style="font-size: 17px">Turizm &amp; Seyahat</span></div></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><span>İletişim bilgileri ve TÜRSAB belge numarası burada yer alacak.</span></div>
 <div style="display: flex; flex-direction: column">
-<a href="#yakinda" style="color: #0C2344; padding: 8px 0">Hakkımızda</a>
+<a href="iletisim.html" style="color: #0C2344; padding: 8px 0">İletişim</a>
+<a href="rehber.html" style="color: #0C2344; padding: 8px 0">Gezi rehberi</a>
+<a href="#hakkimizda" style="color: #0C2344; padding: 8px 0">Hakkımızda</a>
 <a href="#yakinda" style="color: #0C2344; padding: 8px 0">İptal ve iade politikası</a>
 <a href="#yakinda" style="color: #0C2344; padding: 8px 0">Mesafeli satış sözleşmesi</a>
 <a href="#yakinda" style="color: #0C2344; padding: 8px 0">Gizlilik bildirimi</a>
@@ -226,7 +544,7 @@ input,select,textarea,button{font:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-state = { i: 0, paused: false, foto: {}, ay: 5, yil: new Date().getFullYear() + (new Date().getMonth() > 5 ? 1 : 0), tip: '', tur: 0 };
+state = { i: 0, paused: false, foto: {}, ay: 5, yil: new Date().getFullYear() + (new Date().getMonth() > 5 ? 1 : 0), tip: '', tur: 0, hafta: null, talep: false };
 componentDidMount() { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ paused: true }); if (this.video) this.video.pause(); } }
 aylar() { return ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık']; }
 carpan() { return [1, 1, 1, 1.15, 1.3, 1.6, 2.1, 2.1, 1.6, 1.25, 1, 1]; }
@@ -247,10 +565,22 @@ return [
 kart(v, ay) {
 var self = this, f = (this.state.foto || {})[v.ad] || 0, n = v.foto.length;
 var git = function (d) { var o = Object.assign({}, self.state.foto); o[v.ad] = ((o[v.ad] || 0) + d + n) % n; self.setState({ foto: o }); };
-return { ad: v.ad, yer: v.bolge + ', ' + v.oda + ' yatak odası, ' + v.kisi + ' kişi', oz: v.oz.join(', '),
+return { link: 'villa.html?v=' + v.foto[0].split('villa-')[1].replace(/-1\.webp$/, ''), ad: v.ad, yer: v.bolge + ', ' + v.oda + ' yatak odası, ' + v.kisi + ' kişi', oz: v.oz.join(', '),
 fiyatYazi: this.tl(ay == null ? v.fiyat : this.ayFiyat(v, ay)), fiyatNot: ay == null ? 'gecelik başlangıç' : 'gecelik, ' + this.aylar()[ay].toLowerCase(),
 img: v.foto[f], alt: v.ad + ' fotoğrafı ' + (f + 1), prev: function () { git(-1); }, next: function () { git(1); },
 noktalar: v.foto.map(function (x, k) { return { stil: 'display:block;width:7px;height:7px;border-radius:999px;background:' + (k === f ? '#ffffff' : 'rgba(255,255,255,0.55)') }; }) };
+}
+iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+haftaListe(yil, ay) {
+var d = this.hafiza = this.hafiza || {}, k = yil + '-' + ay;
+if (d[k]) return d[k];
+var l = [], b = new Date(); b.setHours(0, 0, 0, 0);
+for (var g = new Date(yil, ay, 1); g.getMonth() === ay; g.setDate(g.getDate() + 1)) {
+if (g.getDay() !== 6 || g < b) continue;
+var c = new Date(yil, ay, g.getDate() + 7), A = this.aylar(), m = KL.musait(g, c, 1);
+l.push({ giris: this.iso(g), cikis: this.iso(c), villa: m, ad: g.getDate() + (c.getMonth() === ay ? '' : ' ' + A[ay].slice(0, 3)) + '–' + c.getDate() + ' ' + A[c.getMonth()].slice(0, 3), uzun: g.getDate() + (c.getMonth() === ay ? '' : ' ' + A[ay]) + '–' + c.getDate() + ' ' + A[c.getMonth()] });
+}
+return d[k] = l;
 }
 menuVals() { var self = this, a = !!this.state.menu; return { menuAcik: a, menuSinif: 'menu-liste' + (a ? ' acik' : ''), menuDegis: function () { self.setState({ menu: !a }); } }; }
 dilimSekli() {
@@ -274,11 +604,11 @@ var t = k * Math.PI / 6, cs = Math.cos(t), sn = Math.sin(t), on = k === secili, 
 var pol = taban.map(function (p) { var x = p[0] - 50, y = p[1] - 50; return (50 + x * cs - y * sn).toFixed(2) + '% ' + (50 + x * sn + y * cs).toFixed(2) + '%'; }).join(',');
 var bg = eski ? 'rgba(255,253,243,0.8)' : on ? '#00708F url(medya/cark-mavi.webp) 0 0 / 100% 100%' : o < 0.5 ? 'rgba(255,250,214,' + (0.38 * (1 - o * 2)).toFixed(2) + ')' : 'rgba(255,140,0,' + (0.44 * (o * 2 - 1)).toFixed(2) + ')';
 if (bosSayi && !eski) {
-var d = 1 - bosSayi[k] / toplam, renk = d ? 'rgba(255,128,0,' + (0.68 * Math.pow(d, 1.5)).toFixed(2) + ')' : 'rgba(255,250,214,0.3)';
+var bx = Math.max.apply(null, bosSayi), bn = Math.min.apply(null, bosSayi), d = (bx - bosSayi[k]) / ((bx - bn) || 1), renk = d ? 'rgba(255,128,0,' + (0.68 * Math.pow(d, 1.5)).toFixed(2) + ')' : 'rgba(255,250,214,0.3)';
 bg = 'linear-gradient(' + renk + ',' + renk + '),url(medya/cark.webp) 0 0 / 100% 100%';
 }
 return { sinif: 'dilim-kap' + (on ? ' secili' : ''),
-ad: ad, kisa: kisa[k], on: on, gecti: eski, sec: function () { if (!eski) sec(k); }, etiket: eski ? ad + ', geçti' : ad + (bosSayi ? ', ' + bosSayi[k] + ' villa boş' : '') + ', gecelik ' + self.tl(fiyatlar[k]) + ' liradan' + (kapali && kapali[k] ? ', dolu' : ''),
+ad: ad, kisa: kisa[k], on: on, gecti: eski, sec: function () { if (!eski) sec(k); }, etiket: eski ? ad + ', geçti' : ad + (bosSayi ? ', haftada ortalama ' + bosSayi[k] + ' villa boş' : '') + ', gecelik ' + self.tl(fiyatlar[k]) + ' liradan' + (kapali && kapali[k] ? ', dolu' : ''),
 stil: 'position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:' + (eski ? 'default' : 'pointer') + ';color:' + (eski ? 'rgba(12,35,68,0.42)' : on && !bosSayi ? '#ffffff' : '#0C2344') + ';pointer-events:auto;background:' + bg + ';clip-path:polygon(' + pol + ')',
 yer: 'position:absolute;left:' + (50 + 31.5 * sn).toFixed(2) + '%;top:' + (50 - 31.5 * cs).toFixed(2) + '%;transform:translate(-50%,-50%);font-weight:' + (on && bosSayi ? '700;' : '600;') + (kapali && kapali[k] ? 'text-decoration:line-through;' : '') };
 });
@@ -287,8 +617,7 @@ renderVals() {
 var self = this, s = this.state, V = this.tumVillalar();
 var srcs = ['medya/giris-1.mp4', 'medya/giris-2.mp4', 'medya/giris-3.mp4', 'medya/giris-4.mp4', 'medya/giris-5.mp4', 'medya/giris-6.mp4'];
 var play = function () { var v = self.video; if (!v) return; v.muted = true; if (!self.state.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } };
-var bos = function (a) { return V.filter(function (v) { return v.dolu.indexOf(a) < 0; }).sort(function (x, y) { return x.fiyat - y.fiyat; }); };
-var taban = this.aylar().map(function (x, a) { return self.ayFiyat(bos(a)[0], a); });
+var taban = this.aylar().map(function (x, a) { return self.haftaListe(s.yil, a).reduce(function (m, h) { return h.villa.length ? Math.min(m, h.villa[0].t / 7) : m; }, Infinity); }).map(function (t, a) { return t < Infinity ? t : self.ayFiyat(V[5], a); });
 var simdi = new Date(), buYil = simdi.getFullYear(), buAy = simdi.getMonth();
 var gecti = this.aylar().map(function (x, a) { return s.yil === buYil && a < buAy; });
 var yumusat = function () {
@@ -301,16 +630,24 @@ var st = self.state, yeni = Math.max(buYil, y), a = ay == null ? st.ay : ay;
 if (yeni === buYil) a = Math.max(buAy, a);
 if (yeni === st.yil && a === st.ay) return;
 self.oncekiYil = st.yil;
-self.setState({ yil: yeni, ay: a, tur: st.tur + (yeni > st.yil ? 1 : yeni < st.yil ? -1 : 0) }, a !== st.ay ? yumusat : undefined);
+self.setState({ yil: yeni, ay: a, hafta: null, tur: st.tur + (yeni > st.yil ? 1 : yeni < st.yil ? -1 : 0) }, a !== st.ay ? yumusat : undefined);
 };
 var seritYer = function (kayma) { return 'translateX(' + ((buYil - self.state.yil) * ARA + (kayma || 0)) + '%)'; };
 var ilkYil = Math.max(buYil - 1, Math.min(s.yil, self.oncekiYil || s.yil) - 5), sonYil = Math.max(s.yil, self.oncekiYil || s.yil) + 5, yilListe = [];
 for (var q = Math.max(ilkYil, sonYil - 80); q <= sonYil; q++) yilListe.push(q);
 self.yilGit = yilSec;
 var suAnda = s.yil === buYil && s.ay === buAy;
-var acik = bos(s.ay), ad = this.aylar()[s.ay];
+var ad = this.aylar()[s.ay], H = this.haftaListe(s.yil, s.ay), secili = s.hafta;
+if (secili == null) { secili = -1; H.forEach(function (h, n) { if (h.villa.length && (secili < 0 || h.villa[0].t < H[secili].villa[0].t || (h.villa[0].t === H[secili].villa[0].t && h.villa.length > H[secili].villa.length))) secili = n; }); }
+var hf = H[secili], ucuz = H.reduce(function (x, h) { return h.villa.length ? Math.min(x, h.villa[0].t) : x; }, Infinity);
+/* seçilen haftayı aşağıdaki Hızlı kirala'ya ilet */
+if (hf && self.iletilen !== hf.giris) { self.iletilen = hf.giris; KL.secilenHafta = hf; setTimeout(function () { document.dispatchEvent(new Event('kl-hafta')); }, 0); }
 return Object.assign(this.menuVals(), {
-dilimler: this.limon(s.ay, function (k) { if (k === self.state.ay) return; self.setState({ ay: k }, yumusat); }, taban, null, gecti, this.aylar().map(function (x, a) { return bos(a).length; }), V.length),
+bugun: buYil + '-' + String(buAy + 1).padStart(2, '0') + '-' + String(simdi.getDate()).padStart(2, '0'),
+talepBitti: s.talep, talepAcik: !s.talep,
+talepGonder: function (e) { e.preventDefault(); self.setState({ talep: true }, function () { var o = document.getElementById('talep-onay'); if (o) o.focus(); }); },
+talepYeni: function () { self.setState({ talep: false }); },
+dilimler: this.limon(s.ay, function (k) { if (k === self.state.ay) return; self.setState({ ay: k, hafta: null }, yumusat); }, taban, null, gecti, this.aylar().map(function (x, a) { var l = self.haftaListe(s.yil, a); return l.length ? Math.round(l.reduce(function (t, h) { return t + h.villa.length; }, 0) / l.length) : 0; }), V.length),
 limonDon: 'rotate(' + s.tur * 360 + 'deg)',
 yumusak0: tut(0), yumusak1: tut(1), yumusak2: tut(2),
 yilMin: buYil, yilSimdi: s.yil,
@@ -361,9 +698,11 @@ yilSec(hedef); setTimeout(function () { self.kaydi = false; }, 60);
 yilTus: function (e) { var d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0; if (d) { e.preventDefault(); yilSec(self.state.yil + d); } else if (e.key === 'Home') { e.preventDefault(); yilSec(buYil, buAy); } },
 ayNot: gecti[0] ? 'Soluk aylar geçti. Koyu dilimlerde az yer kaldı.' : 'Dilim ne kadar koyuysa o ay o kadar dolu.',
 ayAdi: ad,
-ayOzet: acik.length + ' villamızda yer var. Gecelik fiyatlar ' + this.tl(taban[s.ay]) + ' ₺ ile başlıyor.',
-ayDugme: ad + ' ' + s.yil + ' için villalara bak',
-ayVillalar: acik.slice(0, 3).map(function (v) { return { ad: v.ad, yer: v.bolge + ', ' + v.kisi + ' kişi', img: v.foto[0], fiyat: self.tl(self.ayFiyat(v, s.ay)) }; }),
+ayOzet: ucuz < Infinity ? 'Bir haftalık konaklama ' + this.tl(ucuz) + ' ₺ ile başlıyor. Haftanızı seçin.' : 'Bu ayda boş hafta kalmamış. Limondan başka bir ay seçin.',
+haftalar: H.map(function (h, n) { var b = h.villa.length; return { ad: h.ad, on: n === secili, yok: !b, bos: b ? b + ' villa boş' : 'Dolu', fiyat: b ? self.tl(h.villa[0].t) + ' ₺’den' : '', sec: function () { self.setState({ hafta: n }, function () { var el = (self.yumusak || [])[2]; if (el && el.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{ opacity: 0.35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,.8,.3,1)' }); }); } }; }),
+ayDugme: hf ? hf.uzun + ': ' + hf.villa.length + ' villayı gör' : 'Tüm villaları gör',
+ayLink: 'villalar.html' + (hf ? '?giris=' + hf.giris + '&cikis=' + hf.cikis : ''),
+ayVillalar: hf ? hf.villa.slice(0, 3).map(function (x) { return { link: 'villa.html?v=' + x.v.id + '&giris=' + hf.giris + '&cikis=' + hf.cikis, ad: x.v.ad, yer: x.v.bolge + ', ' + x.v.kisi + ' kişi', img: x.v.foto[0], fiyat: self.tl(x.t) }; }) : [],
 secenekler: ['Muhafazakar', 'Balayı', 'Deniz manzaralı', 'Isıtmalı havuzlu', 'Kalabalık aileler', 'Denize yakın'].map(function (t) {
 var on = s.tip === t;
 return { ad: t, on: on, sec: function () { self.setState({ tip: on ? '' : t }); }, stil: 'min-height:46px;padding:0 18px;border-radius:10px;cursor:pointer;font-weight:500;font-size:16px;border:1px solid ' + (on ? '#00708F' : '#8AA3AF') + ';background:' + (on ? '#00708F' : '#ffffff') + ';color:' + (on ? '#ffffff' : '#0C2344') };
@@ -387,11 +726,112 @@ clips: srcs.map(function (x, k) { var on = k === s.i; return { label: 'Video ' +
   var kutu = document.getElementById('bilgi'), sure;
   var yazi = { '#yakinda': 'Bu sayfa tasarım aşamasında.', '#whatsapp': 'WhatsApp numarası eklenince buradan yazılabilecek.' };
   document.addEventListener('click', function (e) {
+    var ara = e.target.closest && e.target.closest('.villa-ara');
+    if (ara) {
+      var f = ara.closest('form'), q = new URLSearchParams(), ids = { 'Kalkan': 'kalkan', 'Kaş': 'kas', 'Fethiye': 'fethiye', 'Marmaris': 'marmaris' };
+      var sec = f.querySelectorAll('select'), tarih = f.querySelectorAll('input[type=date]');
+      if (ids[sec[0].value]) q.set('bolge', ids[sec[0].value]);
+      if (tarih[0].value) q.set('giris', tarih[0].value);
+      if (tarih[1].value) q.set('cikis', tarih[1].value);
+      var k = parseInt(sec[1].value, 10); if (k && k !== 2) q.set('kisi', k);
+      e.preventDefault(); location.href = 'villalar.html' + (q.toString() ? '?' + q : ''); return;
+    }
     var a = e.target.closest && e.target.closest('a'), m = a && yazi[a.getAttribute('href')];
     if (!m) return;
     e.preventDefault(); kutu.textContent = m; kutu.classList.add('acik');
     clearTimeout(sure); sure = setTimeout(function () { kutu.classList.remove('acik'); }, 2800);
   });
+})();
+</script>
+<script>
+/* "Hızlı kirala": üç kart tek akış. Veri ve doluluk ortak.js'ten gelir; panel kurulunca sunucuya bağlanacak. */
+(function () {
+  var GUN = 864e5, TEMIZLIK = 2500, yil = new Date().getFullYear() + (new Date().getMonth() > 4 ? 1 : 0);
+  var s = { adim: 1, giris: yil + '-06-12', cikis: yil + '-06-19', kisi: 4, sira: 0, hata: '' }, kok;
+  function el(n) { return document.getElementById('akis-' + n); }
+  function tarih(x) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(x || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+  function kisa(x) { var d = tarih(x); return d.getDate() + ' ' + KL.aylar[d.getMonth()].slice(0, 3); }
+  function gece() { return Math.round((tarih(s.cikis) - tarih(s.giris)) / GUN); }
+  function kontrol() {
+    var g = tarih(s.giris), c = tarih(s.cikis), b = new Date(); b.setHours(0, 0, 0, 0);
+    if (!g || !c) return 'Giriş ve çıkış gününü seçin.';
+    if (g < b) return 'Giriş günü geçmişte kalmış.';
+    if (c <= g) return 'Çıkış günü girişten sonra olmalı.';
+    if (gece() < 3) return 'En az 3 gece konaklama gerekiyor.';
+    return '';
+  }
+  /* Seçilen gecelerde boş ve yeterince büyük villalar, ucuzdan pahalıya */
+  function liste() {
+    return KL.musait(tarih(s.giris), tarih(s.cikis), s.kisi);
+  }
+  function ok(y) { return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + y + '"/></svg>'; }
+  function bilgiYaz() { var u = kok.querySelector('.uyari'); var n = kontrol() ? 0 : liste().length; u.textContent = s.hata || (kontrol() ? 'En az 3 gece seçin.' : n ? 'Bu tarihlerde ' + n + ' villa boş.' : 'Bu tarihlerde boş villa yok.'); u.className = 'uyari' + (s.hata ? ' hata' : ''); }
+  function ciz1() {
+    var o = ''; for (var k = 1; k <= 10; k++) o += '<option value="' + k + '"' + (k === s.kisi ? ' selected' : '') + '>' + k + ' kişi</option>';
+    el(1).innerHTML = '<form class="a1" novalidate><div class="a1-ust"><label>Giriş<input type="date" name="giris" value="' + s.giris + '"></label><label>Çıkış<input type="date" name="cikis" value="' + s.cikis + '"></label></div>' +
+      '<label>Kişi sayısı<select name="kisi">' + o + '</select></label><p class="uyari" role="status"></p><button type="submit" class="adugme">Villaları göster</button></form>';
+    bilgiYaz();
+  }
+  function ciz2() {
+    var l = liste(), x = l[s.sira];
+    if (!x) { el(2).innerHTML = '<div class="a4"><b>Bu tarihlerde boş villa kalmamış</b><p>Tarihi ya da kişi sayısını değiştirin. Dilerseniz talep bırakın, size uygun villalar gönderilsin.</p><div style="grid-template-columns:1fr"><a class="adugme" href="#talep">Talep bırak</a></div></div>'; return; }
+    el(2).innerHTML = '<div class="a2-foto"><img src="' + x.v.foto[0] + '" alt="' + x.v.ad + '">' +
+      (l.length > 1 ? '<button type="button" class="a2-ok g" data-git="-1" aria-label="Önceki villa">' + ok('M15 18l-6-6 6-6') + '</button><button type="button" class="a2-ok i" data-git="1" aria-label="Sonraki villa">' + ok('M9 18l6-6-6-6') + '</button>' : '') +
+      '<span class="a2-sayi" aria-live="polite">' + (s.sira + 1) + ' / ' + l.length + ' boş villa</span></div>' +
+      '<div class="a2-alt"><div class="a2-satir"><span><b>' + x.v.ad + '</b><small>' + x.v.bolge + ', ' + x.v.kisi + ' kişilik</small></span><span><b>' + KL.tl(x.t) + ' ₺</b><small>' + gece() + ' gece</small></span></div>' +
+      '<button type="button" class="adugme" data-sec>Bunu seç</button></div>';
+  }
+  function ciz3() {
+    var x = liste()[s.sira]; if (!x) { el(3).innerHTML = ''; return; }
+    if (s.adim === 4) {
+      el(3).innerHTML = '<div class="a4"><span class="tik"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0C2344" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Talebiniz alındı (örnek)</b><p>' + x.v.ad + ', ' + kisa(s.giris) + ' ile ' + kisa(s.cikis) + ' arası. Bu form, panel kurulunca çalışacak.</p>' +
+        '<div><a class="adugme" href="villa.html?v=' + x.v.id + '&giris=' + s.giris + '&cikis=' + s.cikis + '">Villayı incele</a><button type="button" class="adugme" data-bas>Baştan dene</button></div></div>';
+      return;
+    }
+    el(3).innerHTML = '<div class="a3-bas"><small>TATİL BİLETİ</small>' + x.v.ad + '</div><form class="a3">' +
+      '<div class="a3-yol">' + kisa(s.giris) + '<i></i><small>' + gece() + ' gece, ' + s.kisi + ' kişi</small><i></i>' + kisa(s.cikis) + '</div>' +
+      '<div class="a3-top"><span>' + KL.tl(TEMIZLIK) + ' ₺ temizlik dahil</span><b>' + KL.tl(x.t + TEMIZLIK) + ' ₺</b></div>' +
+      '<div class="a3-kisi"><input name="ad" required autocomplete="name" placeholder="Adınız" aria-label="Adınız"><input name="telefon" type="tel" required autocomplete="tel" placeholder="Telefon" aria-label="Telefon"></div>' +
+      '<button type="submit" class="adugme">Talep gönder</button></form>';
+  }
+  function durum() {
+    kok.setAttribute('data-adim', s.adim);
+    [1, 2, 3].forEach(function (n) {
+      var bekle = n > s.adim; el(n).classList.toggle('sirada', n === Math.min(3, s.adim)); el(n).classList.toggle('bekliyor', bekle); el(n).inert = bekle;
+    });
+  }
+  function canlandir(n) { var k = el(n); k.classList.remove('yeni'); void k.offsetWidth; k.classList.add('yeni'); }
+  function gec(n) {
+    s.adim = n; ciz3(); durum(); var h = el(Math.min(3, n)); canlandir(Math.min(3, n)); h.focus({ preventScroll: true });
+    h.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function kur() {
+    kok = document.getElementById('akis'); /* şablon yerleşmeden doldurma */
+    if (!kok || !el(3) || !Object.keys(kok).some(function (k) { return k.indexOf('__react') === 0; })) return setTimeout(kur, 30);
+    /* limondan seçilen hafta buraya hazır gelir */
+    function haftaAl() { var h = KL.secilenHafta; if (!h) return; s.giris = h.giris; s.cikis = h.cikis; s.sira = 0; s.adim = 1; s.hata = ''; }
+    haftaAl(); document.addEventListener('kl-hafta', function () { haftaAl(); ciz1(); ciz2(); ciz3(); durum(); });
+    ciz1(); ciz2(); ciz3(); durum();
+    kok.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (e.target.matches('.a3')) return gec(4);
+      s.hata = kontrol(); bilgiYaz(); if (s.hata) return;
+      s.sira = 0; ciz2(); gec(2);
+    });
+    kok.addEventListener('change', function (e) {
+      var a = e.target.name; if (!e.target.closest('.a1')) return;
+      s[a] = a === 'kisi' ? +e.target.value : e.target.value;
+      s.hata = s.giris && s.cikis ? kontrol() : ''; bilgiYaz();
+      s.sira = 0; s.adim = 1; if (!kontrol()) { ciz2(); ciz3(); } durum();
+    });
+    kok.addEventListener('click', function (e) {
+      var g = e.target.closest('[data-git]');
+      if (g) { var y = g.getAttribute('data-git'), n = liste().length; s.sira = (s.sira + +y + n) % n; s.adim = 2; ciz2(); ciz3(); durum(); el(2).querySelector('[data-git="' + y + '"]').focus({ preventScroll: true }); }
+      else if (e.target.closest('[data-sec]')) gec(3);
+      else if (e.target.closest('[data-bas]')) { s.sira = 0; ciz2(); gec(1); }
+    });
+  }
+  kur();
 })();
 </script>
 </body>
